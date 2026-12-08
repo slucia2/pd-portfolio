@@ -95,7 +95,7 @@
   color: var(--card-ink);
   font-family: var(--font-display);
   font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-display);
   letter-spacing: var(--tracking-display);
   line-height: var(--lh-tight);
 }
@@ -605,8 +605,8 @@
   max-width: 15em;
   font-family: var(--font-display);
   font-size: var(--fs-4xl);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.035em;
+  font-weight: var(--fw-display);
+  letter-spacing: calc(var(--tracking-display) - 0.01em);
   line-height: 1.04;
   text-wrap: balance;
 }

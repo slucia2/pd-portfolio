@@ -3,45 +3,14 @@
  * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
  */
 
-/* Display type: section headings, work card titles, contact line, intro greeting. */
-:root[data-sx-type='heavy'] {
-  --sx-weight: 800;
-  --sx-tracking: -0.035em;
-}
-:root[data-sx-type='heaviest'] {
-  --sx-weight: 800;
-  --sx-tracking: -0.05em;
-}
-:root[data-sx-type] .section-heading,
-:root[data-sx-type] .work-card__title,
-:root[data-sx-type] .intro-screen__hi {
-  font-weight: var(--sx-weight);
-  letter-spacing: var(--sx-tracking);
-}
-:root[data-sx-type] .contact__line {
-  font-weight: var(--sx-weight);
-  letter-spacing: calc(var(--sx-tracking) - 0.01em);
-}
-
-/* Corners: cards, screenshots, panels. */
-:root[data-sx-radius='softer'] {
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 28px;
-}
-:root[data-sx-radius='softest'] {
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 36px;
-}
+/* Softer display fonts to compare against Plus Jakarta Sans (loaded from Google Fonts in dev only). */
+:root[data-sx-font='rubik'] { --font-display: 'Rubik', var(--font-sans); }
+:root[data-sx-font='nunito'] { --font-display: 'Nunito', var(--font-sans); }
+:root[data-sx-font='figtree'] { --font-display: 'Figtree', var(--font-sans); }
+:root[data-sx-font='outfit'] { --font-display: 'Outfit', var(--font-sans); }
 
 /* Logo blue carried into the page. */
-:root:is([data-sx-blue='button'], [data-sx-blue='both']) .menu__button {
-  border-color: var(--c-brand-ink);
-  background: var(--c-brand-ink);
-  color: #fff;
-}
-:root:is([data-sx-blue='contact'], [data-sx-blue='both']) .contact__line {
+:root[data-sx-blue='contact'] .contact__line {
   color: var(--c-brand-ink);
 }
 

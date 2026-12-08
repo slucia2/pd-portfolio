@@ -127,32 +127,26 @@ const STAR =
     {
       dev && (
         <>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@800&family=Nunito:wght@800&family=Figtree:wght@800&family=Outfit:wght@800&display=swap" />
           <style is:inline set:html={devOptionsCss} />
           <div class="dev-options" role="group" aria-label="Style options, dev only">
             <div class="dev-options__head">
               <span>Style options (dev only)</span>
               <button type="button" data-sx-reset>Reset</button>
             </div>
-            <label>Headings
-              <select data-sx="type">
-                <option value="">Current (bold)</option>
-                <option value="heavy">Heavier</option>
-                <option value="heaviest">Heavier, tighter</option>
-              </select>
-            </label>
-            <label>Corners
-              <select data-sx="radius">
-                <option value="">Current</option>
-                <option value="softer">Softer</option>
-                <option value="softest">Softest</option>
+            <label>Heading font
+              <select data-sx="font">
+                <option value="">Plus Jakarta Sans (current)</option>
+                <option value="rubik">Rubik</option>
+                <option value="nunito">Nunito</option>
+                <option value="figtree">Figtree</option>
+                <option value="outfit">Outfit</option>
               </select>
             </label>
             <label>Blue
               <select data-sx="blue">
                 <option value="">Logo only</option>
-                <option value="button">Menu button</option>
                 <option value="contact">Contact line</option>
-                <option value="both">Both</option>
               </select>
             </label>
           </div>
@@ -411,7 +405,7 @@ const STAR =
     color: var(--c-ink);
     font-family: var(--font-display);
     font-size: var(--fs-2xl);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-display);
     letter-spacing: var(--tracking-display);
     animation: intro-hi 700ms 400ms var(--ease) both;
   }
