@@ -21,7 +21,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 - Tokens: `site/src/styles/tokens.css`. Base styles: `base.css`. Home layout: `home.css`.
 - Type: Plus Jakarta Sans only for section headings, work card titles, the contact line and the intro greeting. Inter for everything else, including metrics, labels and names inside lists. Sam found mixed fonts inside a section jarring, so keep to this rule.
 - Color: logo blue `--c-brand` (#1f79fa) for the logo, star, focus rings and selections. `--c-brand-ink` (#165fcc) for blue text. Links in body copy are quiet ink with a grey underline, not blue (Sam didn't want the intro pulling the first click).
-- Work cards follow Sam's reference (Sam's Club / Tinder / North Face style): each card in the client's color (T-Mobile pink or yellow for Enterprise Permissions, slate, indigo; Sam found the darker muted set too dark), white text, real client logo on top (no fake text wordmarks), no dot texture, no meta line with middle dots. T-Mobile shows only its T mark until Sam provides the official wordmark file. Metrics only on the feature card. Sam rejected an all-blue card set, pastel cards with dark text, and dotted meta lines.
+- Work cards follow Sam's reference (Sam's Club / Tinder / North Face style): each card in the client's color (T-Mobile pink for Enterprise Permissions, slate, indigo; Sam found the darker muted set too dark), white text, real client logo on top (no fake text wordmarks), no dot texture, no meta line with middle dots. T-Mobile shows only its T mark until Sam provides the official wordmark file. Metrics only on the feature card. Sam rejected an all-blue card set, pastel cards with dark text, and dotted meta lines.
 - Experience: compact rows (logo, name, role, dates). Hover with a mouse, or click/tap, opens the summary and a link to the company site. Education is the last row of the same list (University of Washington, M.S. expected 2027, B.S. 2023).
 - Components: `site/src/components/ui/` (Logo, Screenshot covers, Selection, Hat, SectionHeading, InlineText) and `site/src/components/home/`.
 - Logo: `ui/Logo.astro`, inline SVG from Figma node 262:2. The star is its own group (`.logo__star`).
@@ -39,12 +39,12 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 
 ## Open items
 
-0a. Enterprise Permissions card color: pink (`--c-card-magenta`) or yellow (`--c-card-yellow`, dark text, real T-Mobile logo tile). Dev-only toggle bottom right. Once Sam picks, delete the other option, the `data-ep` CSS and the toggle.
+0a. Done (Dec 8): Enterprise Permissions card is pink (`--c-card-magenta`). Yellow option, `data-ep` CSS and the dev toggle are gone.
 0b. How I work: back to Sam's v7 lines minus the résumé numbers. Sam may rewrite as fuller prose; my earlier prose draft read too AI.
 0. Positioning: Sam has an external content and positioning audit (saved in the claude.ai project as `claude/positioning-audit-2026-12.md`). It's context for headline, CTAs, capabilities, project order and SEO. Not applied yet; evaluate it critically, don't implement wholesale.
 
 1. Intro opener: keep ClaimRunner first (v7) or lead with T-Mobile. Sam deciding.
-2. Résumé PDF: Sam adding `site/public/resume.pdf`.
+2. Résumé PDF: added locally as `site/public/resume.pdf` and shows in the "Let's work together" menu. Not committed yet: it includes Sam's phone number and the repo is public, so waiting on Sam.
 3. How I work: Sam to rewrite the draft prose in his words.
 4. Experience section: Sam says "not terrible" but doesn't love it. Worth another pass.
 5. Covers: reusing the live site's compositions for now. Later idea Sam liked: Figma-style selection boxes over real screenshots with an outcome tag (`ui/Selection.astro` and `Shot.select` are ready for it).

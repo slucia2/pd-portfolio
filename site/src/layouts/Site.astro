@@ -116,12 +116,9 @@ const STAR =
     </footer>
 
     {
-      dev && (
+      dev && intro && (
         <div class="dev-replay" role="group" aria-label="Dev only">
-          <span>EP color</span>
-          <button type="button" data-ep="">Pink</button>
-          <button type="button" data-ep="yellow">Yellow</button>
-          {intro && <button type="button" data-replay>Replay intro</button>}
+          <button type="button" data-replay>Replay intro</button>
         </div>
       )
     }
@@ -193,15 +190,6 @@ const STAR =
     {
       dev && (
         <script is:inline>
-          try { var e = localStorage.getItem('ep'); if (e) document.documentElement.dataset.ep = e; } catch (x) {}
-          document.querySelectorAll('[data-ep]').forEach(function (b) {
-            if (b === document.documentElement) return;
-            b.addEventListener('click', function () {
-              var v = b.dataset.ep;
-              if (v) document.documentElement.dataset.ep = v; else delete document.documentElement.dataset.ep;
-              try { localStorage.setItem('ep', v); } catch (x) {}
-            });
-          });
           var r = document.querySelector('[data-replay]');
           if (r) r.addEventListener('click', function () {
             try { sessionStorage.removeItem('intro-seen'); } catch (e) {}
@@ -442,9 +430,6 @@ const STAR =
     font-size: var(--fs-xs);
   }
 
-  .dev-replay span {
-    opacity: 0.7;
-  }
 
   .dev-replay button {
     padding: var(--sp-1) var(--sp-2);

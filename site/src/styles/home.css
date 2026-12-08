@@ -58,16 +58,6 @@
 }
 
 .work-card--magenta { --card-bg: var(--c-card-magenta); }
-
-/* Enterprise Permissions color option B: yellow with dark text (dev toggle while choosing). */
-[data-ep='yellow'] .work-card--magenta {
-  --card-bg: var(--c-card-yellow);
-  --card-ink: var(--c-on-yellow);
-}
-
-.work-card__logo--light { display: none; }
-[data-ep='yellow'] .work-card--magenta .work-card__logo--dark { display: none; }
-[data-ep='yellow'] .work-card--magenta .work-card__logo--light { display: block; }
 .work-card--charcoal { --card-bg: var(--c-card-charcoal); }
 .work-card--indigo { --card-bg: var(--c-card-indigo); }
 
