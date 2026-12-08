@@ -8,10 +8,15 @@
 :root[data-sx-font='nunito'] { --font-display: 'Nunito', var(--font-sans); }
 :root[data-sx-font='figtree'] { --font-display: 'Figtree', var(--font-sans); }
 :root[data-sx-font='outfit'] { --font-display: 'Outfit', var(--font-sans); }
+:root[data-sx-font='manrope'] { --font-display: 'Manrope', var(--font-sans); }
+:root[data-sx-font='dmsans'] { --font-display: 'DM Sans', var(--font-sans); }
 
-/* Logo blue carried into the page. */
-:root[data-sx-blue='contact'] .contact__line {
-  color: var(--c-brand-ink);
+/* Quiet logo-blue accents. */
+:root:is([data-sx-blue='border'], [data-sx-blue='both']) .menu__button {
+  border-color: var(--c-brand);
+}
+:root:is([data-sx-blue='links'], [data-sx-blue='both']) main :is(.link, .link--quiet) {
+  text-decoration-color: var(--c-brand);
 }
 
 /* The panel itself. */

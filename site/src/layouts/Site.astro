@@ -127,7 +127,7 @@ const STAR =
     {
       dev && (
         <>
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@800&family=Nunito:wght@800&family=Figtree:wght@800&family=Outfit:wght@800&display=swap" />
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@800&family=Nunito:wght@800&family=Figtree:wght@800&family=Outfit:wght@800&family=Manrope:wght@800&family=DM+Sans:wght@800&display=swap" />
           <style is:inline set:html={devOptionsCss} />
           <div class="dev-options" role="group" aria-label="Style options, dev only">
             <div class="dev-options__head">
@@ -141,12 +141,16 @@ const STAR =
                 <option value="nunito">Nunito</option>
                 <option value="figtree">Figtree</option>
                 <option value="outfit">Outfit</option>
+                <option value="manrope">Manrope</option>
+                <option value="dmsans">DM Sans</option>
               </select>
             </label>
-            <label>Blue
+            <label>Blue accent
               <select data-sx="blue">
                 <option value="">Logo only</option>
-                <option value="contact">Contact line</option>
+                <option value="border">Menu button border</option>
+                <option value="links">Link underlines</option>
+                <option value="both">Both</option>
               </select>
             </label>
           </div>
