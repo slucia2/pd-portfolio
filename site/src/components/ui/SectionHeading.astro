@@ -1,0 +1,24 @@
+---
+/** Small, quiet section heading. One level below the intro, never louder than the work. */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+<h2 class="section-heading" id={id}><slot /></h2>
+
+<style>
+  .section-heading {
+    margin-bottom: var(--sp-6);
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--tracking-display);
+    scroll-margin-top: var(--sp-6);
+  }
+
+  :global([data-direction='b']) .section-heading {
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-medium);
+  }
+</style>

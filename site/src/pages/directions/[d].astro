@@ -1,0 +1,19 @@
+---
+/** Direction review pages. Delete this folder once a direction is picked. */
+import Site from '../../layouts/Site.astro';
+import Home from '../../components/home/Home.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { d: 'a' }, props: { layout: 'column', name: 'A · Notebook' } },
+    { params: { d: 'b' }, props: { layout: 'wide', name: 'B · Editorial' } },
+    { params: { d: 'c' }, props: { layout: 'split', name: 'C · Split' } },
+  ] as const;
+}
+
+const { d } = Astro.params as { d: 'a' | 'b' | 'c' };
+const { layout, name } = Astro.props;
+---
+<Site direction={d} bareNav={layout === 'split'} title={`${name} · Sam Lucia direction review`}>
+  <Home layout={layout} showDrafts />
+</Site>

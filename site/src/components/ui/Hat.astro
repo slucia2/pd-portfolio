@@ -1,0 +1,23 @@
+---
+/** Role tag ("hat") for the process steps. Colored text on a soft tint, AA contrast. */
+interface Props {
+  color: 'blue' | 'purple' | 'yellow' | 'green';
+}
+const { color } = Astro.props;
+---
+<span class={`hat hat--${color}`}><slot /></span>
+
+<style>
+  .hat {
+    display: inline-block;
+    padding: 0.125rem var(--sp-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    line-height: 1.5;
+  }
+  .hat--blue { background: var(--c-hat-blue-bg); color: var(--c-hat-blue-ink); }
+  .hat--purple { background: var(--c-hat-purple-bg); color: var(--c-hat-purple-ink); }
+  .hat--yellow { background: var(--c-hat-yellow-bg); color: var(--c-hat-yellow-ink); }
+  .hat--green { background: var(--c-hat-green-bg); color: var(--c-hat-green-ink); }
+</style>

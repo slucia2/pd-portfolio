@@ -1,0 +1,41 @@
+---
+/** Home page composition. Section order follows Figma v7. */
+import '../../styles/home.css';
+import Intro from './Intro.astro';
+import WorkList from './WorkList.astro';
+import ExperienceList from './ExperienceList.astro';
+import AiDraft from './AiDraft.astro';
+import ProcessList from './ProcessList.astro';
+import BuildGrid from './BuildGrid.astro';
+import Contact from './Contact.astro';
+import { contact } from '../../data/home';
+
+interface Props {
+  layout?: 'column' | 'wide' | 'split';
+  showDrafts?: boolean;
+}
+const { layout = 'column', showDrafts } = Astro.props;
+const split = layout === 'split';
+---
+<main id="main" class={`home home--${layout}`}>
+  <div class="home__lead">
+    <Intro showName={split} />
+    {
+      split && (
+        <ul class="home__rail-links">
+          <li><a class="link" href="#work">Work</a></li>
+          <li><a class="link" href="/about">About</a></li>
+          <li><a class="link" href={`mailto:${contact.email}`}>Email</a></li>
+        </ul>
+      )
+    }
+  </div>
+  <div class="home__body">
+    <WorkList />
+    <ExperienceList />
+    <AiDraft show={showDrafts} />
+    <ProcessList />
+    <BuildGrid />
+    <Contact />
+  </div>
+</main>

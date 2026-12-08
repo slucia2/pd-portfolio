@@ -1,0 +1,27 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { builds } from '../../data/home';
+---
+<section class="builds" aria-labelledby="built">
+  <SectionHeading id="built">Things I built end to end</SectionHeading>
+  <ul class="builds__grid">
+    {
+      builds.map((b) => (
+        <li class="build">
+          <a class="build__thumb" href={b.href} tabindex="-1" aria-hidden="true" {...(b.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <img src={b.image} alt="" loading="lazy" decoding="async" style={b.focus ? `object-position:${b.focus}` : undefined} />
+          </a>
+          <h3 class="build__name">
+            <a href={b.href} {...(b.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              {b.name}
+              {b.external && <span class="build__ext" aria-hidden="true">↗</span>}
+              {b.external && <span class="visually-hidden"> (opens in a new tab)</span>}
+            </a>
+          </h3>
+          <p class="build__kind">{b.kind}</p>
+          <p class="build__summary">{b.summary}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

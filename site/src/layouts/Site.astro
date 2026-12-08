@@ -1,0 +1,124 @@
+---
+/**
+ * New base layout. Shared by the redesigned home and, later, case studies.
+ */
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { site, contact } from '../data/home';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Direction review only. Remove once a direction is picked. */
+  direction?: 'a' | 'b' | 'c';
+  /** Hide the top nav (direction C puts the name in its rail). */
+  bareNav?: boolean;
+}
+
+const { title = site.title, description = site.description, direction = 'a', bareNav = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" data-direction={direction}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f8f6" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {
+      !bareNav && (
+        <header class="site-nav">
+          <a class="site-nav__name" href="/">
+            {site.name}
+          </a>
+          <nav aria-label="Main">
+            <ul class="site-nav__links">
+              <li><a href="/#work">Work</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href={`mailto:${contact.email}`}>Email</a></li>
+            </ul>
+          </nav>
+        </header>
+      )
+    }
+    <slot />
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>© {year} {site.name}, {site.location}</p>
+        <p>Built in Astro</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--sp-5) var(--gutter);
+    font-size: var(--fs-sm);
+  }
+
+  :global([data-direction='b']) .site-nav {
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+  }
+
+  .site-nav__name {
+    color: var(--c-ink);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+  }
+
+  .site-nav__links {
+    display: flex;
+    gap: var(--sp-5);
+  }
+
+  .site-nav__links a {
+    color: var(--c-ink-2);
+    text-decoration: none;
+  }
+
+  .site-nav__links a:hover {
+    color: var(--c-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :global([data-direction='a']) .site-nav {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+  }
+
+  .site-footer {
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--sp-7);
+    color: var(--c-ink-3);
+    font-size: var(--fs-xs);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-5);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--c-line);
+  }
+
+  :global([data-direction='a']) .site-footer {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+  }
+</style>

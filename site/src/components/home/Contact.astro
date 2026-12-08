@@ -1,0 +1,19 @@
+---
+import { contact } from '../../data/home';
+---
+<section class="contact" aria-labelledby="contact">
+  <h2 class="contact__line" id="contact">{contact.heading}</h2>
+  <p class="contact__avail">{contact.availability}</p>
+  <ul class="contact__links">
+    <li><a class="link" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+    {
+      contact.links.map((l) => (
+        <li>
+          <a class="link" href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label}<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

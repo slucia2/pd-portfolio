@@ -1,0 +1,36 @@
+---
+import Screenshot from '../ui/Screenshot.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { work } from '../../data/home';
+---
+<section class="work" aria-labelledby="work">
+  <SectionHeading id="work">Selected work</SectionHeading>
+  <ol class="work__list">
+    {
+      work.map((w, i) => (
+        <li class="work__item">
+          <a class="work__media" href={w.href} tabindex="-1" aria-hidden="true">
+            <Screenshot media={w.media} tint={w.tint} eager={i === 0} />
+          </a>
+          <div class="work__text">
+            <h3 class="work__title">
+              <a href={w.href}>{w.title}</a>
+            </h3>
+            <p class="work__meta">
+              {w.role}, {w.org}, {w.years}
+            </p>
+            <p class="work__summary">{w.summary}</p>
+            <dl class="work__metrics">
+              {w.metrics.map((m) => (
+                <div class="work__metric">
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

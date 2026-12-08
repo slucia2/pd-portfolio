@@ -1,0 +1,21 @@
+---
+/** Renders a run of Inline parts (plain text and links) from the data files. */
+import type { Inline } from '../../data/home';
+interface Props {
+  parts: Inline[];
+}
+const { parts } = Astro.props;
+---
+{
+  parts.map((p) =>
+    typeof p === 'string' ? (
+      p
+    ) : 'nowrap' in p ? (
+      <span style="white-space:nowrap">{p.text}</span>
+    ) : (
+      <a class="link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {p.text}
+      </a>
+    ),
+  )
+}

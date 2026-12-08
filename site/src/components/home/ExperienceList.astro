@@ -1,0 +1,36 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { experience } from '../../data/home';
+---
+<section class="exp" aria-labelledby="experience">
+  <SectionHeading id="experience">Experience</SectionHeading>
+  <ol class="exp__list">
+    {
+      experience.map((e) => (
+        <li class="exp__item">
+          <p class="exp__years">{e.years}</p>
+          <div class="exp__who">
+            <h3 class="exp__org">
+              {e.href ? (
+                <a class="link link--quiet" href={e.href} target="_blank" rel="noopener noreferrer">
+                  {e.org}
+                </a>
+              ) : (
+                e.org
+              )}
+            </h3>
+            <ul class="exp__roles">
+              {e.roles.map((r) => (
+                <li>
+                  {r.title}
+                  {r.years && <span class="exp__role-years">{r.years}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="exp__summary">{e.summary}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

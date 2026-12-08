@@ -1,0 +1,85 @@
+---
+/**
+ * Real product screenshot in a soft tinted frame.
+ * desktop: one wide shot, bleeding off the bottom of the frame.
+ * phones: a row of phone screens, middle one raised.
+ */
+import type { WorkItem } from '../../data/home';
+interface Props {
+  media: WorkItem['media'];
+  tint?: WorkItem['tint'] | 'neutral';
+  eager?: boolean;
+}
+const { media, tint = 'neutral', eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+<div class={`shot shot--${media.kind} shot--${tint}`}>
+  {
+    media.kind === 'desktop' ? (
+      <img
+        class="shot__desktop"
+        src={media.src}
+        alt={media.alt}
+        width={media.width}
+        height={media.height}
+        loading={loading}
+        decoding="async"
+      />
+    ) : (
+      <div class="shot__phones">
+        {media.screens.map((s) => (
+          <img class="shot__phone" src={s.src} alt={s.alt} width="402" height="874" loading={loading} decoding="async" />
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .shot {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    aspect-ratio: 16 / 10;
+  }
+
+  .shot--yellow { background: var(--c-tint-yellow); }
+  .shot--blue { background: var(--c-tint-blue); }
+  .shot--lavender { background: var(--c-tint-lavender); }
+  .shot--neutral { background: var(--c-tint-neutral); }
+
+  .shot__desktop {
+    position: absolute;
+    left: 7%;
+    top: 9%;
+    width: 93%;
+    height: auto;
+    max-width: none;
+    border-radius: var(--radius-md) 0 0 0;
+    box-shadow: var(--shadow-shot);
+  }
+
+  .shot__phones {
+    position: absolute;
+    inset: 9% 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 4%;
+  }
+
+  .shot__phone {
+    width: 26%;
+    height: auto;
+    align-self: flex-start;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    box-shadow: var(--shadow-shot);
+  }
+
+  .shot__phone:nth-child(2) {
+    margin-top: -3%;
+  }
+
+  .shot__phone:not(:nth-child(2)) {
+    margin-top: 5%;
+  }
+</style>
