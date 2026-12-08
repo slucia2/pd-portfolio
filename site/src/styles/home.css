@@ -28,9 +28,8 @@
 }
 
 .intro__p .link {
-  color: var(--c-ink);
+  color: var(--c-brand-ink);
   font-weight: var(--fw-medium);
-  text-decoration-color: var(--c-ink);
 }
 
 .intro__p .link:hover {
@@ -144,29 +143,20 @@
 }
 
 .work-card__media {
-  padding-left: var(--sp-6);
-}
-
-.work-card__media .shot {
-  aspect-ratio: 16 / 9;
-  min-height: 0;
+  align-self: end;
+  padding: var(--sp-2) var(--sp-6) var(--sp-8);
 }
 
 .work-card--lavender .work-card__media {
-  padding-left: 0;
+  padding-inline: var(--sp-7);
 }
 
-.work-card .shot__desktop {
+.work-card .shot {
   transition: transform var(--dur) var(--ease);
 }
 
-.work-card:hover .shot__desktop,
-.work-card:hover .shot__phones {
-  transform: translateY(-4px);
-}
-
-.work-card .shot__phones {
-  transition: transform var(--dur) var(--ease);
+.work-card:hover .shot {
+  transform: translateY(-3px);
 }
 
 /* Feature card: full width, text left, screenshot right */
@@ -176,14 +166,13 @@
 
 @media (min-width: 56rem) {
   .work-card--feature {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: none;
-    min-height: 26rem;
+    align-items: center;
   }
 
   .work-card--feature .work-card__text {
-    padding: var(--sp-7) var(--sp-6) var(--sp-7) var(--sp-7);
-    align-content: center;
+    padding: var(--sp-7) var(--sp-5) var(--sp-7) var(--sp-7);
   }
 
   .work-card--feature .work-card__title {
@@ -191,12 +180,8 @@
   }
 
   .work-card--feature .work-card__media {
-    padding: var(--sp-7) 0 0 0;
-  }
-
-  .work-card--feature .work-card__media .shot {
-    aspect-ratio: auto;
-    height: 100%;
+    align-self: center;
+    padding: var(--sp-8) var(--sp-7) var(--sp-8) var(--sp-3);
   }
 }
 
@@ -209,36 +194,86 @@
     padding: var(--sp-5) var(--sp-5) var(--sp-4);
   }
 
-  .work-card__media {
-    padding-left: var(--sp-5);
+  .work-card__media,
+  .work-card--lavender .work-card__media {
+    padding: var(--sp-2) var(--sp-5) var(--sp-8);
   }
 }
 
 /* ---------- Experience ---------- */
 
 .exp__list {
-  border-top: 1px solid var(--c-line);
+  display: grid;
+  gap: var(--sp-3);
 }
 
 .exp__item {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 4fr);
-  gap: var(--sp-2) var(--sp-6);
-  padding: var(--sp-6) 0;
-  border-bottom: 1px solid var(--c-line);
+  grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--sp-2) var(--sp-5);
+  align-items: start;
+  padding: var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
 }
 
-.exp__years {
-  padding-top: 0.2em;
-  color: var(--c-ink-3);
-  font-variant-numeric: tabular-nums;
+.exp__item--current {
+  border-color: var(--c-brand);
+  box-shadow: inset 4px 0 0 var(--c-brand);
+}
+
+.exp__logo {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+.exp__logo img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.exp__logo img.wide {
+  width: 84%;
+}
+
+.exp__mark {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--c-brand-soft);
+  color: var(--c-brand-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
 }
 
 .exp__org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
   font-family: var(--font-display);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
   letter-spacing: var(--tracking-display);
+}
+
+.exp__now {
+  padding: 0.0625rem var(--sp-2);
+  border-radius: 999px;
+  background: var(--c-brand-ink);
+  color: #fff;
+  font-family: var(--font-label);
+  font-weight: var(--fw-semibold);
 }
 
 .link--quiet {
@@ -262,29 +297,50 @@
   font-variant-numeric: tabular-nums;
 }
 
+.exp__years {
+  margin-top: var(--sp-2);
+  color: var(--c-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
 .exp__summary {
   color: var(--c-ink-2);
   font-size: var(--fs-sm);
   text-wrap: pretty;
 }
 
+.exp__summary strong {
+  color: var(--c-ink);
+  font-weight: var(--fw-semibold);
+  background: linear-gradient(transparent 62%, var(--c-brand-soft) 62%);
+}
+
 @media (max-width: 52rem) {
   .exp__item {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .exp__logo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .exp__summary {
+    grid-column: 2;
   }
 }
 
-/* ---------- AI section (draft slot in dev, real section later) ---------- */
+/* ---------- AI section (draft slot in dev, real section later) ----------
+   Same card language as How I work: white surface, line border, large radius. */
 
 .ai {
   padding: var(--sp-7);
+  border: 1px solid var(--c-line);
   border-radius: var(--radius-lg);
-  background: var(--c-dark);
-  color: var(--c-on-dark);
+  background: var(--c-surface);
 }
 
 .ai__heading {
-  color: var(--c-on-dark);
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
   letter-spacing: var(--tracking-display);
@@ -293,20 +349,21 @@
 .ai__p {
   max-width: var(--measure);
   margin-top: var(--sp-4);
-  color: var(--c-on-dark);
 }
 
 .ai--draft {
-  outline: 2px dashed var(--c-on-dark-2);
-  outline-offset: -10px;
+  border-style: dashed;
+  border-color: var(--c-brand);
+  background: var(--c-brand-soft);
 }
 
 .ai__draft-label {
-  color: var(--c-on-dark-2);
+  color: var(--c-brand-ink);
 }
 
 .ai__draft-title {
   margin-top: var(--sp-2);
+  color: var(--c-ink);
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
@@ -315,7 +372,7 @@
 .ai__draft-note {
   max-width: var(--measure);
   margin-top: var(--sp-2);
-  color: var(--c-on-dark-2);
+  color: var(--c-ink-2);
   font-size: var(--fs-sm);
 }
 
@@ -332,13 +389,13 @@
   gap: var(--sp-3);
   align-content: start;
   padding: var(--sp-5);
-  border: 1px solid var(--c-line-strong);
+  border: 1px solid var(--c-line);
   border-radius: var(--radius-lg);
   background: var(--c-surface);
 }
 
 .process__num {
-  color: var(--c-ink-3);
+  color: var(--c-brand);
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
   font-weight: var(--fw-regular);
@@ -497,10 +554,9 @@
 }
 
 .contact__email {
-  color: var(--c-ink);
+  color: var(--c-brand-ink);
   font-size: var(--fs-lg);
   font-weight: var(--fw-medium);
-  text-decoration-color: var(--c-ink);
 }
 
 .contact__ext {

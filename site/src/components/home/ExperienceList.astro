@@ -1,37 +1,55 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
 import { experience } from '../../data/home';
+
+/** Split a summary around its highlight phrase so the outcome can be emphasized. */
+function parts(summary: string, highlight?: string) {
+  if (!highlight || !summary.includes(highlight)) return [summary, '', ''];
+  const i = summary.indexOf(highlight);
+  return [summary.slice(0, i), highlight, summary.slice(i + highlight.length)];
+}
 ---
 <section class="exp" aria-labelledby="experience">
   <SectionHeading id="experience">Experience</SectionHeading>
   <ol class="exp__list">
     {
-      experience.map((e) => (
-        <li class="exp__item">
-          <p class="exp__years label">{e.years}</p>
-          <div class="exp__who">
-            <h3 class="exp__org">
-              {e.href ? (
-                <a class="link link--quiet" href={e.href} target="_blank" rel="noopener noreferrer">
-                  {e.org}
-                  <span class="visually-hidden"> (opens in a new tab)</span>
-                </a>
+      experience.map((e) => {
+        const [before, hl, after] = parts(e.summary, e.highlight);
+        return (
+          <li class:list={['exp__item', { 'exp__item--current': e.current }]}>
+            <div class="exp__logo" aria-hidden="true">
+              {'src' in e.logo ? (
+                <img src={e.logo.src} alt="" class:list={{ wide: e.logo.wide }} loading="lazy" />
               ) : (
-                e.org
+                <span class="exp__mark">{e.logo.mark}</span>
               )}
-            </h3>
-            <ul class="exp__roles">
-              {e.roles.map((r) => (
-                <li>
-                  {r.title}
-                  {r.years && <span class="exp__role-years"> · {r.years}</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p class="exp__summary">{e.summary}</p>
-        </li>
-      ))
+            </div>
+            <div class="exp__who">
+              <h3 class="exp__org">
+                {e.href ? (
+                  <a class="link link--quiet" href={e.href} target="_blank" rel="noopener noreferrer">
+                    {e.org}
+                    <span class="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  e.org
+                )}
+                {e.current && <span class="exp__now label">Now</span>}
+              </h3>
+              <ul class="exp__roles">
+                {e.roles.map((r) => (
+                  <li>
+                    {r.title}
+                    {r.years && <span class="exp__role-years"> · {r.years}</span>}
+                  </li>
+                ))}
+              </ul>
+              <p class="exp__years label">{e.years}</p>
+            </div>
+            <p class="exp__summary">{before}{hl && <strong>{hl}</strong>}{after}</p>
+          </li>
+        );
+      })
     }
   </ol>
 </section>

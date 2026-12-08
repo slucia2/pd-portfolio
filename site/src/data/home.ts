@@ -40,6 +40,29 @@ export interface Metric {
   label: string;
 }
 
+/**
+ * A Figma-style selection drawn over a screenshot: box position in % of the image,
+ * a layer name above it, and an outcome tag below it (Sam's résumé wording).
+ */
+export interface Selection {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  layer: string;
+  tag: string;
+  /** Which edge the tag lines up with. */
+  align?: 'left' | 'center' | 'right';
+}
+
+export interface Shot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  select?: Selection;
+}
+
 export interface WorkItem {
   slug: string;
   title: string;
@@ -49,10 +72,10 @@ export interface WorkItem {
   summary: string;
   metrics: Metric[];
   href: string;
-  /** Screenshot layout: one wide browser shot, or a row of phone screens. */
+  /** Screenshots shown whole (never cropped), with an optional Figma-style selection. */
   media:
-    | { kind: 'desktop'; src: string; alt: string; width: number; height: number }
-    | { kind: 'phones'; screens: { src: string; alt: string }[] };
+    | { kind: 'desktop'; shot: Shot; frame: 'browser' | 'none' }
+    | { kind: 'phones'; screens: Shot[] };
   /** Card fill, from the Figma v7 cards. */
   tint: 'yellow' | 'blue' | 'lavender';
   /** First item renders as the full-width feature card. */
@@ -77,10 +100,14 @@ export const work: WorkItem[] = [
     href: '/work/enterprise-permissions/',
     media: {
       kind: 'desktop',
-      src: '/images/enterprise-permissions/ep-home-stack-front.png',
-      alt: 'Group Management table listing permission groups with type, member count, owner and modified date',
-      width: 2880,
-      height: 1698,
+      frame: 'browser',
+      shot: {
+        src: '/images/enterprise-permissions/ep-apply-permissions-list.png',
+        alt: 'Apply Permissions: a filterable table of intranet pages with publish status, permission status, last modified date, and a Manage button on each row',
+        width: 2456,
+        height: 1696,
+        select: { x: 57.6, y: 26.5, w: 38.4, h: 67.8, layer: 'Permission status', tag: 'Access changes: days to minutes', align: 'right' },
+      },
     },
     tint: 'yellow',
     feature: true,
@@ -100,10 +127,14 @@ export const work: WorkItem[] = [
     href: '/work/site-architecture/',
     media: {
       kind: 'desktop',
-      src: '/images/explorations/v3/sa/hero2-frame.png',
-      alt: 'Magenta Pulse navigation beside content journey steps and T-Nation section volume charts',
-      width: 1336,
-      height: 908,
+      frame: 'none',
+      shot: {
+        src: '/images/site-architecture/sa-nav-spec.png',
+        alt: 'Magenta Pulse navigation spec on a tablet: left menu with a Customer support flyout open to a two-column list of Accounts topics, annotated for hover and tap',
+        width: 1600,
+        height: 1019,
+        select: { x: 3.4, y: 9.6, w: 45.4, h: 84.2, layer: 'Side navigation', tag: 'Shipped for MVP launch in one month', align: 'left' },
+      },
     },
     tint: 'blue',
   },
@@ -120,9 +151,25 @@ export const work: WorkItem[] = [
     media: {
       kind: 'phones',
       screens: [
-        { src: '/images/scamranger/learn-hub.png', alt: 'ScamRanger Learning Lab' },
-        { src: '/images/scamranger/home.png', alt: 'ScamRanger home with a scan button and a fake friends warning' },
-        { src: '/images/scamranger/onb-paywall.png', alt: 'ScamRanger onboarding plan screen' },
+        {
+          src: '/images/scamranger/onb-setup.png',
+          alt: "ScamRanger setup: Let's get you protected, with three steps to enable message filtering, text reporting, and notifications",
+          width: 402,
+          height: 874,
+          select: { x: 3.5, y: 52.5, w: 93, h: 20.5, layer: 'Setup steps', tag: 'Signup: 15 steps to 8 or fewer', align: 'left' },
+        },
+        {
+          src: '/images/scamranger/system/home-light.png',
+          alt: 'ScamRanger home in light mode: protection status, a daily tip, and a Scan a message button',
+          width: 750,
+          height: 1624,
+        },
+        {
+          src: '/images/scamranger/system/learn-types.png',
+          alt: 'ScamRanger scam types: an A to Z list of scams explained in plain words',
+          width: 750,
+          height: 1624,
+        },
       ],
     },
     tint: 'lavender',
@@ -131,6 +178,11 @@ export const work: WorkItem[] = [
 
 export interface ExperienceItem {
   org: string;
+  /** Logo file in public/images/logos, or a two-letter mark when there's no logo file. */
+  logo: { src: string; wide?: boolean } | { mark: string };
+  current?: boolean;
+  /** Exact phrase from summary to emphasize (the outcome). */
+  highlight?: string;
   years: string;
   /** Most recent first. Multiple entries show a promotion path. */
   roles: { title: string; years?: string }[];
@@ -141,6 +193,9 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     org: 'ClaimRunner',
+    logo: { mark: 'CR' },
+    current: true,
+    highlight: '5 guided phases',
     years: '2026 – now',
     roles: [{ title: 'Co-founder, product design' }],
     summary: 'LLM-guided small claims filing, broken into 5 guided phases. Built the first signup funnel.',
@@ -148,6 +203,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     org: 'Rangers AI',
+    logo: { src: '/images/logos/rangers-ai.svg', wide: true },
+    highlight: 'ScamRanger onboarding from 15 to 8 steps',
     years: 'Apr – Jul 2026',
     roles: [{ title: 'Product design consultant' }],
     summary:
@@ -156,6 +213,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     org: 'T-Mobile',
+    logo: { src: '/images/logos/tmobile.svg' },
+    highlight: 'innovation finalist, 1 of 3',
     years: '2023 – 2026',
     roles: [
       { title: 'Product analyst, Commissions ops', years: '2025–26' },
@@ -167,6 +226,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     org: 'UW-IT',
+    logo: { src: '/images/logos/uw.svg' },
+    highlight: 'Cut content in half.',
     years: '2021 – 2023',
     roles: [{ title: 'Web designer' }],
     summary: 'Supervisors Hub, from 20 interviews and 120 surveys to CIO approval. Cut content in half.',
@@ -183,8 +244,14 @@ export const ai = {
   body: [] as string[],
 };
 
-/** Nav call to action (v7: "Let's work together"). */
-export const navCta = { label: "Let's work together", href: '#contact' };
+/**
+ * Nav call to action (v7: "Let's work together"). Opens a small menu.
+ * Résumé shows up once resume.pdf is in site/public/.
+ */
+export const navCta = {
+  label: "Let's work together",
+  resume: null as string | null, // set to '/resume.pdf' when the file is added
+};
 
 export interface ProcessStep {
   hat: string;

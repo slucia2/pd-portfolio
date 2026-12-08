@@ -1,0 +1,76 @@
+---
+/**
+ * Figma-style selection over a screenshot: blue box with corner handles,
+ * the layer name above, and an outcome tag below. Position is % of the image.
+ */
+import type { Selection } from '../../data/home';
+interface Props {
+  select: Selection;
+}
+const { select: s } = Astro.props;
+const style = `--x:${s.x}%;--y:${s.y}%;--w:${s.w}%;--h:${s.h}%`;
+---
+<div class={`sel sel--${s.align ?? 'center'}`} style={style}>
+  <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+  <span class="sel__layer" aria-hidden="true">{s.layer}</span>
+  <span class="sel__tag">{s.tag}</span>
+</div>
+
+<style>
+  .sel {
+    position: absolute;
+    z-index: 2;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    border: 1.5px solid var(--c-brand);
+    pointer-events: none;
+  }
+
+  .sel i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--c-brand);
+    background: var(--c-surface);
+  }
+
+  .sel i:nth-child(1) { left: -4.5px; top: -4.5px; }
+  .sel i:nth-child(2) { right: -4.5px; top: -4.5px; }
+  .sel i:nth-child(3) { left: -4.5px; bottom: -4.5px; }
+  .sel i:nth-child(4) { right: -4.5px; bottom: -4.5px; }
+
+  .sel__layer {
+    position: absolute;
+    left: -1px;
+    bottom: calc(100% + 6px);
+    padding: 0 var(--sp-1);
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.94);
+    color: var(--c-brand-ink);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .sel__tag {
+    position: absolute;
+    top: calc(100% + 10px);
+    width: max-content;
+    max-width: min(20rem, 80vw);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius-sm);
+    background: var(--c-brand-ink);
+    color: #fff;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    box-shadow: 0 4px 12px -4px rgb(22 95 204 / 0.5);
+  }
+
+  .sel--center .sel__tag { left: 50%; transform: translateX(-50%); text-align: center; }
+  .sel--left .sel__tag { left: -1px; }
+  .sel--right .sel__tag { right: -1px; text-align: right; }
+</style>

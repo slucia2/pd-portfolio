@@ -13,7 +13,12 @@
   --c-ink-3: #5f696f;       /* meta, captions */
   --c-line: #dde2e0;
   --c-line-strong: #b9c1be;
-  --c-focus: #1a1f22;
+  --c-focus: #1f79fa;
+
+  /* Color: brand (from the logo) */
+  --c-brand: #1f79fa;       /* logo, star, selection boxes, focus. Non-text or large only (3.8:1) */
+  --c-brand-ink: #165fcc;   /* brand blue for text and filled labels (5.6:1 on bg, white on it 5.9:1) */
+  --c-brand-soft: #e3eefe;  /* tint behind brand elements */
 
   /* Color: work cards (v7 fills). Text on them uses --c-on-card / --c-on-card-2. */
   --c-card-yellow: #f5c94f;
@@ -38,9 +43,9 @@
   --c-hat-green-bg: #d6ecdf;
   --c-hat-green-ink: #1e5639;
 
-  /* Type: Inter body, Space Grotesk display, JetBrains Mono for labels (optional) */
+  /* Type: Inter body; heading family under review (dev toggle), Figtree by default */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Space Grotesk Variable', var(--font-sans);
+  --font-display: 'Figtree Variable', var(--font-sans);
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --font-label: var(--font-sans);
 
@@ -94,6 +99,11 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
 }
+
+/* Heading font options (dev toggle while choosing). Delete the losers once picked. */
+[data-heading='jakarta'] { --font-display: 'Plus Jakarta Sans Variable', var(--font-sans); --tracking-display: -0.025em; }
+[data-heading='schibsted'] { --font-display: 'Schibsted Grotesk Variable', var(--font-sans); --tracking-display: -0.025em; }
+[data-heading='inter'] { --font-display: var(--font-sans); --tracking-display: -0.03em; }
 
 /* Label style option (dev toggle): v7's uppercase mono labels. */
 [data-labels='mono'] {

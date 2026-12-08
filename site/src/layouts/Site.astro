@@ -1,22 +1,30 @@
 ---
 /**
  * New base layout. Shared by the redesigned home and, later, case studies.
+ * Includes the logo nav, the "Let's work together" menu, and the once-per-visit intro.
  */
 import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/tokens.css';
 import '../styles/base.css';
-import { site, navCta } from '../data/home';
+import Logo from '../components/ui/Logo.astro';
+import { site, navCta, contact } from '../data/home';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Play the intro (home only). */
+  intro?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const { title = site.title, description = site.description, intro = false } = Astro.props;
 const year = new Date().getFullYear();
 const dev = import.meta.env.DEV;
+const STAR =
+  'M54.8377 0.0148326C71.7269 -0.611167 70.9271 18.7248 80.9579 30.1515C89.3159 39.6635 109.924 42.1055 113.237 51.9922C119.202 69.8202 91.8619 71.9255 82.1177 81.9595C71.8535 92.5262 73.8863 108.388 59.0166 113.272C40.6344 113.572 42.4806 90.9608 30.1037 80.1868C21.7657 72.9248 3.05695 70.3728 0.377609 60.1415C-3.36814 41.8122 21.739 42.2528 32.1032 31.0282C41.8941 20.4262 41.1677 4.0815 54.8377 0.0148326Z';
 ---
 
 <!doctype html>
@@ -28,24 +36,85 @@ const dev = import.meta.env.DEV;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f8f6" />
     {
+      intro && (
+        <script is:inline>
+          (function () {
+            try {
+              var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              if (!reduce && !sessionStorage.getItem('intro-seen')) {
+                document.documentElement.classList.add('is-intro');
+              }
+            } catch (e) {}
+          })();
+        </script>
+      )
+    }
+    {
       dev && (
         <script is:inline>
           try {
             var l = localStorage.getItem('labels');
             if (l) document.documentElement.dataset.labels = l;
+            var h = localStorage.getItem('heading');
+            if (h) document.documentElement.dataset.heading = h;
           } catch (e) {}
         </script>
       )
     }
   </head>
   <body>
+    {
+      intro && (
+        <div class="intro-screen" aria-hidden="true">
+          <svg class="intro-screen__star" viewBox="0 0 115 114">
+            <path d={STAR} fill="currentColor" />
+          </svg>
+          <p class="intro-screen__hi">Hi, I'm Sam</p>
+        </div>
+      )
+    }
+
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-nav">
-      <a class="site-nav__home" href="/">
-        <span class="site-nav__badge" aria-hidden="true">SL</span>
-        <span class="site-nav__name">{site.name}</span>
+      <a class="site-nav__home" href="/" aria-label="Sam Lucia, home">
+        <Logo label="" />
       </a>
-      <a class="site-nav__cta" href={navCta.href}>{navCta.label}</a>
+
+      <div class="menu">
+        <button class="menu__button" type="button" aria-expanded="false" aria-controls="work-menu">
+          {navCta.label}
+          <svg class="menu__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <ul class="menu__list" id="work-menu" hidden>
+          <li>
+            <a href={`mailto:${contact.email}`}>
+              <span class="menu__label">Email</span>
+              <span class="menu__detail">{contact.email}</span>
+            </a>
+          </li>
+          {
+            navCta.resume && (
+              <li>
+                <a href={navCta.resume} target="_blank" rel="noopener noreferrer">
+                  <span class="menu__label">Résumé</span>
+                  <span class="menu__detail">PDF</span>
+                </a>
+              </li>
+            )
+          }
+          {
+            contact.links.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  <span class="menu__label">{l.label}</span>
+                  <span class="menu__detail" aria-hidden="true">↗</span>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </header>
 
     <slot />
@@ -59,23 +128,111 @@ const dev = import.meta.env.DEV;
 
     {
       dev && (
-        <div class="dev-toggle" role="group" aria-label="Label style (dev only)">
-          <span>Labels</span>
-          <button type="button" data-set="">Sentence</button>
-          <button type="button" data-set="mono">Mono caps</button>
+        <div class="dev-panel" aria-label="Design review controls (dev only)">
+          <div class="dev-panel__row" role="group" aria-label="Headings">
+            <span>Headings</span>
+            <button type="button" data-heading="">Figtree</button>
+            <button type="button" data-heading="jakarta">Jakarta</button>
+            <button type="button" data-heading="schibsted">Schibsted</button>
+            <button type="button" data-heading="inter">Inter</button>
+          </div>
+          <div class="dev-panel__row" role="group" aria-label="Labels">
+            <span>Labels</span>
+            <button type="button" data-labels="">Sentence</button>
+            <button type="button" data-labels="mono">Mono caps</button>
+            {intro && <button type="button" data-replay>Replay intro</button>}
+          </div>
         </div>
       )
     }
+
+    <script>
+      // "Let's work together" menu: disclosure button with Escape and outside-click to close.
+      const button = document.querySelector<HTMLButtonElement>('.menu__button');
+      const list = document.getElementById('work-menu');
+      if (button && list) {
+        const setOpen = (open: boolean) => {
+          button.setAttribute('aria-expanded', String(open));
+          list.hidden = !open;
+        };
+        button.addEventListener('click', () => setOpen(list.hidden));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !list.hidden) {
+            setOpen(false);
+            button.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!list.hidden && !(e.target as Element).closest('.menu')) setOpen(false);
+        });
+      }
+
+      // Intro: star spins with "Hi, I'm Sam", then flies into the logo's star while the page fades in.
+      const root = document.documentElement;
+      const screen = document.querySelector<HTMLElement>('.intro-screen');
+      const flyer = document.querySelector<SVGElement>('.intro-screen__star');
+      const target = document.querySelector<SVGGElement>('.site-nav .logo__star');
+      if (root.classList.contains('is-intro') && screen && flyer && target) {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          root.classList.remove('is-intro');
+          root.classList.add('intro-done');
+          try {
+            sessionStorage.setItem('intro-seen', '1');
+          } catch {}
+        };
+        const fly = () => {
+          if (done) return;
+          const from = flyer.getBoundingClientRect();
+          const to = target.getBoundingClientRect();
+          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+          const scale = to.width / from.width;
+          root.classList.add('intro-flying');
+          const anim = flyer.animate(
+            [
+              { transform: 'translate(0, 0) scale(1) rotate(180deg)' },
+              { transform: `translate(${dx}px, ${dy}px) scale(${scale}) rotate(360deg)` },
+            ],
+            { duration: 620, easing: 'cubic-bezier(0.65, 0, 0.25, 1)', fill: 'forwards' },
+          );
+          anim.onfinish = finish;
+        };
+        const timer = window.setTimeout(fly, 1050);
+        const skip = () => {
+          window.clearTimeout(timer);
+          finish();
+        };
+        screen.addEventListener('click', skip);
+        window.addEventListener('keydown', skip, { once: true });
+      }
+    </script>
+
     {
       dev && (
         <script is:inline>
-          document.querySelectorAll('.dev-toggle button').forEach(function (b) {
+          document.querySelectorAll('.dev-panel [data-heading]').forEach(function (b) {
             b.addEventListener('click', function () {
-              var v = b.dataset.set;
+              var v = b.dataset.heading;
+              if (v) document.documentElement.dataset.heading = v;
+              else delete document.documentElement.dataset.heading;
+              try { localStorage.setItem('heading', v); } catch (e) {}
+            });
+          });
+          document.querySelectorAll('.dev-panel [data-labels]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var v = b.dataset.labels;
               if (v) document.documentElement.dataset.labels = v;
               else delete document.documentElement.dataset.labels;
               try { localStorage.setItem('labels', v); } catch (e) {}
             });
+          });
+          var r = document.querySelector('.dev-panel [data-replay]');
+          if (r) r.addEventListener('click', function () {
+            try { sessionStorage.removeItem('intro-seen'); } catch (e) {}
+            location.reload();
           });
         </script>
       )
@@ -85,6 +242,8 @@ const dev = import.meta.env.DEV;
 
 <style>
   .site-nav {
+    position: relative;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -96,48 +255,89 @@ const dev = import.meta.env.DEV;
 
   .site-nav__home {
     display: inline-flex;
+    padding: var(--sp-1) 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .site-nav__home :global(.logo) {
+    height: 2rem;
+  }
+
+  /* Menu */
+  .menu {
+    position: relative;
+  }
+
+  .menu__button {
+    display: inline-flex;
     align-items: center;
-    gap: var(--sp-3);
-    color: var(--c-ink);
-    text-decoration: none;
-  }
-
-  .site-nav__badge {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: var(--c-ink);
-    color: var(--c-bg);
-    font-family: var(--font-display);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.02em;
-  }
-
-  .site-nav__name {
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-semibold);
-  }
-
-  .site-nav__cta {
-    padding: var(--sp-2) var(--sp-4);
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
     border: 1px solid var(--c-line-strong);
     border-radius: 999px;
     background: var(--c-surface);
     color: var(--c-ink);
+    font: inherit;
     font-size: var(--fs-sm);
     font-weight: var(--fw-medium);
-    text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
     transition: border-color var(--dur) var(--ease);
   }
 
-  .site-nav__cta:hover {
-    border-color: var(--c-ink);
+  .menu__button:hover,
+  .menu__button[aria-expanded='true'] {
+    border-color: var(--c-brand);
   }
 
+  .menu__chev {
+    width: 0.75rem;
+    height: 0.75rem;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .menu__button[aria-expanded='true'] .menu__chev {
+    transform: rotate(180deg);
+  }
+
+  .menu__list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + var(--sp-2));
+    min-width: 17rem;
+    padding: var(--sp-2);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-md);
+    background: var(--c-surface);
+    box-shadow: 0 16px 40px -16px rgb(26 31 34 / 0.3);
+  }
+
+  .menu__list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-sm);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+
+  .menu__list a:hover {
+    background: var(--c-brand-soft);
+  }
+
+  .menu__label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+
+  .menu__detail {
+    color: var(--c-ink-3);
+    font-size: var(--fs-xs);
+  }
+
+  /* Footer */
   .site-footer {
     max-width: calc(var(--page-max) + 2 * var(--gutter));
     margin: 0 auto;
@@ -155,32 +355,130 @@ const dev = import.meta.env.DEV;
     border-top: 1px solid var(--c-line);
   }
 
-  .dev-toggle {
+  /* Intro */
+  .intro-screen {
+    display: none;
+  }
+
+  :global(.is-intro) .intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--sp-5);
+    background: var(--c-bg);
+    color: var(--c-brand);
+    cursor: pointer;
+    transition: background-color 400ms var(--ease);
+  }
+
+  :global(.intro-flying) .intro-screen {
+    background-color: transparent;
+    pointer-events: none;
+  }
+
+  .intro-screen__star {
+    width: 4.5rem;
+    height: 4.5rem;
+    animation: intro-spin 1000ms cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+
+  .intro-screen__hi {
+    color: var(--c-ink);
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tracking-display);
+    animation: intro-hi 500ms 250ms var(--ease) both;
+  }
+
+  :global(.intro-flying) .intro-screen__hi {
+    opacity: 0;
+    transition: opacity 200ms var(--ease);
+  }
+
+  @keyframes intro-spin {
+    from { transform: scale(0.4) rotate(-90deg); opacity: 0; }
+    40% { opacity: 1; }
+    to { transform: scale(1) rotate(180deg); opacity: 1; }
+  }
+
+  @keyframes intro-hi {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* While the intro plays: page hidden, nav star hidden until the flyer lands. */
+  :global(.is-intro) :global(main),
+  :global(.is-intro) .site-footer,
+  :global(.is-intro) .menu {
+    opacity: 0;
+  }
+
+  :global(.is-intro) .site-nav :global(.logo__word) {
+    opacity: 0;
+  }
+
+  :global(.is-intro) .site-nav :global(.logo__star) {
+    opacity: 0;
+  }
+
+  :global(.intro-flying) .site-nav :global(.logo__word),
+  :global(.intro-flying) .menu {
+    opacity: 1;
+    transition: opacity 400ms var(--ease);
+  }
+
+  :global(.intro-done) :global(main),
+  :global(.intro-done) .site-footer {
+    animation: page-in 500ms var(--ease) both;
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Dev review panel */
+  .dev-panel {
     position: fixed;
     right: var(--sp-4);
     bottom: var(--sp-4);
     z-index: 50;
-    display: flex;
-    align-items: center;
+    display: grid;
     gap: var(--sp-1);
-    padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3);
-    border-radius: 999px;
+    padding: var(--sp-2);
+    border-radius: var(--radius-md);
     background: var(--c-ink);
     color: var(--c-bg);
     font-size: var(--fs-xs);
   }
 
-  .dev-toggle button {
-    padding: var(--sp-1) var(--sp-3);
+  .dev-panel__row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+  }
+
+  .dev-panel__row span {
+    min-width: 4.5rem;
+    padding-left: var(--sp-2);
+    opacity: 0.7;
+  }
+
+  .dev-panel button {
+    padding: var(--sp-1) var(--sp-2);
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: transparent;
     color: inherit;
     font: inherit;
     cursor: pointer;
   }
 
-  .dev-toggle button:hover {
+  .dev-panel button:hover {
     background: rgb(255 255 255 / 0.15);
   }
 </style>
