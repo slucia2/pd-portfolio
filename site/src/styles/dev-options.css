@@ -1,0 +1,86 @@
+/*
+ * Dev only: style options Sam can flip on localhost. Loaded only in `npm run dev`.
+ * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
+ */
+
+/* Display type: section headings, work card titles, contact line, intro greeting. */
+:root[data-sx-type='heavy'] {
+  --sx-weight: 800;
+  --sx-tracking: -0.035em;
+}
+:root[data-sx-type='heaviest'] {
+  --sx-weight: 800;
+  --sx-tracking: -0.05em;
+}
+:root[data-sx-type] .section-heading,
+:root[data-sx-type] .work-card__title,
+:root[data-sx-type] .intro-screen__hi {
+  font-weight: var(--sx-weight);
+  letter-spacing: var(--sx-tracking);
+}
+:root[data-sx-type] .contact__line {
+  font-weight: var(--sx-weight);
+  letter-spacing: calc(var(--sx-tracking) - 0.01em);
+}
+
+/* Corners: cards, screenshots, panels. */
+:root[data-sx-radius='softer'] {
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+}
+:root[data-sx-radius='softest'] {
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 36px;
+}
+
+/* Logo blue carried into the page. */
+:root:is([data-sx-blue='button'], [data-sx-blue='both']) .menu__button {
+  border-color: var(--c-brand-ink);
+  background: var(--c-brand-ink);
+  color: #fff;
+}
+:root:is([data-sx-blue='contact'], [data-sx-blue='both']) .contact__line {
+  color: var(--c-brand-ink);
+}
+
+/* The panel itself. */
+.dev-options {
+  position: fixed;
+  left: var(--sp-4);
+  bottom: var(--sp-4);
+  z-index: 50;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--sp-3);
+  background: var(--c-ink);
+  color: var(--c-bg);
+  font-size: var(--fs-xs);
+}
+.dev-options label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.dev-options select {
+  font: inherit;
+  color: var(--c-ink);
+}
+.dev-options__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-weight: var(--fw-semibold);
+}
+.dev-options button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

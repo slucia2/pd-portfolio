@@ -11,6 +11,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Logo from '../components/ui/Logo.astro';
 import { site, navCta, contact } from '../data/home';
+import devOptionsCss from '../styles/dev-options.css?raw';
 
 interface Props {
   title?: string;
@@ -120,6 +121,66 @@ const STAR =
         <div class="dev-replay" role="group" aria-label="Dev only">
           <button type="button" data-replay>Replay intro</button>
         </div>
+      )
+    }
+
+    {
+      dev && (
+        <>
+          <style is:inline set:html={devOptionsCss} />
+          <div class="dev-options" role="group" aria-label="Style options, dev only">
+            <div class="dev-options__head">
+              <span>Style options (dev only)</span>
+              <button type="button" data-sx-reset>Reset</button>
+            </div>
+            <label>Headings
+              <select data-sx="type">
+                <option value="">Current (bold)</option>
+                <option value="heavy">Heavier</option>
+                <option value="heaviest">Heavier, tighter</option>
+              </select>
+            </label>
+            <label>Corners
+              <select data-sx="radius">
+                <option value="">Current</option>
+                <option value="softer">Softer</option>
+                <option value="softest">Softest</option>
+              </select>
+            </label>
+            <label>Blue
+              <select data-sx="blue">
+                <option value="">Logo only</option>
+                <option value="button">Menu button</option>
+                <option value="contact">Contact line</option>
+                <option value="both">Both</option>
+              </select>
+            </label>
+          </div>
+          <script is:inline>
+            (function () {
+              var root = document.documentElement;
+              var selects = document.querySelectorAll('[data-sx]');
+              function apply(key, value) {
+                if (value) root.setAttribute('data-sx-' + key, value);
+                else root.removeAttribute('data-sx-' + key);
+                try { localStorage.setItem('sx-' + key, value); } catch (e) {}
+              }
+              selects.forEach(function (sel) {
+                var key = sel.dataset.sx;
+                var saved = '';
+                try { saved = localStorage.getItem('sx-' + key) || ''; } catch (e) {}
+                sel.value = saved;
+                apply(key, saved);
+                sel.addEventListener('change', function () { apply(key, sel.value); });
+                sel.addEventListener('keydown', function (e) { e.stopPropagation(); });
+              });
+              var reset = document.querySelector('[data-sx-reset]');
+              if (reset) reset.addEventListener('click', function () {
+                selects.forEach(function (sel) { sel.value = ''; apply(sel.dataset.sx, ''); });
+              });
+            })();
+          </script>
+        </>
       )
     }
 

@@ -40,6 +40,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 ## Open items
 
 0a. Done (Dec 8): Enterprise Permissions card is pink (`--c-card-magenta`). Yellow option, `data-ep` CSS and the dev toggle are gone.
+0c. Logo match (Dec 8): Sam wants the site and logo to feel closer. The star stays in the logo only (it's an AI nod), never repeated on the page. Dev-only "Style options" panel bottom left (`src/styles/dev-options.css`) compares heavier headings, softer corners and logo blue on the menu button or contact line. Once Sam picks, fold the winners into tokens and delete the panel and that file. Intro rewrite is paused until then.
 0b. How I work: back to Sam's v7 lines minus the résumé numbers. Sam may rewrite as fuller prose; my earlier prose draft read too AI.
 0. Positioning: Sam has an external content and positioning audit (saved in the claude.ai project as `claude/positioning-audit-2026-12.md`). It's context for headline, CTAs, capabilities, project order and SEO. Not applied yet; evaluate it critically, don't implement wholesale.
 
