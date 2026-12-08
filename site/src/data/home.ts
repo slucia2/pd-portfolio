@@ -142,7 +142,7 @@ export const experience: ExperienceItem[] = [
   {
     org: 'ClaimRunner',
     years: '2026 – now',
-    roles: [{ title: 'Founding product designer' }],
+    roles: [{ title: 'Co-founder, product design' }],
     summary: 'LLM-guided small claims filing, broken into 5 guided phases. Built the first signup funnel.',
     href: 'https://www.claimrunner.ai/',
   },

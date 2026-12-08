@@ -16,7 +16,8 @@ Every word on the site is Sam's voice. Follow these for any copy, alt text, comm
 - No filler or corporate phrasing ("leverage", "passionate about", "drive impact", "seamless", "robust", "in today's world").
 - Don't change Sam's wording beyond what's needed (typos, a fact fix, fitting a layout). If a line needs a real rewrite, propose it and ask.
 - Intro is message-driven, not metric-driven. No year counts in the intro. Metrics belong in work cards and case studies.
-- Facts to keep straight: 9,000 to 3,000 pages is 67% fewer. ClaimRunner role is "co-founder and design lead".
+- Facts to keep straight: 9,000 to 3,000 pages is 67% fewer. ClaimRunner title is "Co-founder, product design" (intro wording: "co-founder and design lead").
+- Source of truth for résumé facts: Sam's "Resume Bases" artifact (Product Design Base), not Google Drive.
 
 ## Design direction
 
