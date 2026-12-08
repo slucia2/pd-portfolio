@@ -370,6 +370,6 @@ export const contact = {
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/samlucia' },
     { label: 'GitHub', href: 'https://github.com/slucia2' },
-    // Résumé: add { label: 'Résumé', href: '/resume.pdf' } once the PDF is in public/.
+    // Resume: add { label: 'Resume', href: '/resume.pdf' } once the PDF is in public/.
   ],
 };

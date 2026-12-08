@@ -29,7 +29,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 ## Behavior
 
 - Intro (home only): star spins with "Hi, I'm Sam", flies into the logo star, then sections fade in one after another. Once per browser session, skipped for reduced motion, click or any key skips. Dev-only "Replay intro" button bottom right.
-- "Let's work together" opens a menu: Email, LinkedIn, GitHub, and Résumé once `site/public/resume.pdf` exists (detected at build).
+- "Let's work together" opens a menu: Email, LinkedIn, GitHub, and Resume once `site/public/resume.pdf` exists (detected at build).
 - AI section is a draft slot: dashed card in dev, renders nothing in production until `ai.draft` is false and `ai.body` has text.
 
 ## Content
@@ -44,7 +44,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 0. Positioning: Sam has an external content and positioning audit (saved in the claude.ai project as `claude/positioning-audit-2026-12.md`). It's context for headline, CTAs, capabilities, project order and SEO. Not applied yet; evaluate it critically, don't implement wholesale.
 
 1. Intro opener: keep ClaimRunner first (v7) or lead with T-Mobile. Sam deciding.
-2. Résumé PDF: added locally as `site/public/resume.pdf` and shows in the "Let's work together" menu. Not committed yet: it includes Sam's phone number and the repo is public, so waiting on Sam.
+2. Resume PDF: Sam wants no phone number on the public PDF. Waiting on a version without it for `site/public/resume.pdf`. The menu label is now "Resume" (no accents).
 3. How I work: Sam to rewrite the draft prose in his words.
 4. Experience section: Sam says "not terrible" but doesn't love it. Worth another pass.
 5. Covers: reusing the live site's compositions for now. Later idea Sam liked: Figma-style selection boxes over real screenshots with an outcome tag (`ui/Selection.astro` and `Shot.select` are ready for it).
