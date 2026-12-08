@@ -38,6 +38,10 @@
 
 /* ---------- Selected work ---------- */
 
+.intro + .work {
+  margin-top: calc(var(--intro-gap) - var(--section-gap));
+}
+
 .work__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
