@@ -30,6 +30,7 @@ Every word on the site is Sam's voice. Follow these for any copy, alt text, comm
 ## Design system
 
 - Tokens live in `site/src/styles/tokens.css`. Use tokens, never raw hex, px font sizes or one-off spacing in components.
+- Type rule: Plus Jakarta Sans only for section headings, work card titles, the contact line and the intro greeting. Inter for everything else.
 - Shared components live in `site/src/components/ui/`. Home-specific sections live in `site/src/components/home/`.
 - Case study pages still use the old layouts (`Base.astro`, `CaseStudy.astro`). Porting them to the new system is a separate project.
 - Quality floor on every change: works down to 360px wide, WCAG AA contrast, visible keyboard focus, respects reduced motion.
@@ -39,6 +40,10 @@ Every word on the site is Sam's voice. Follow these for any copy, alt text, comm
 - All home page content lives in `site/src/data/home.ts`. Components only render it. To change copy, edit the data file, not the markup.
 - Case study metadata lives in `site/src/data/cases.ts` (old system, still used by case pages).
 - The AI section is a draft slot (`ai.draft = true`). It only renders when `PUBLIC_SHOW_DRAFTS=true`. Sam will write it as a short first-person piece.
+
+## Status
+
+See `docs/redesign-status.md` for where the home redesign stands, decisions made so far, and open items.
 
 ## Commands
 

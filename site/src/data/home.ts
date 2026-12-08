@@ -79,8 +79,8 @@ export interface WorkItem {
     | { kind: 'stack'; front: Shot; detail: Shot; back: Shot }
     | { kind: 'image'; shot: Shot }
     | { kind: 'fan'; screens: [Shot, Shot, Shot] };
-  /** Card fill: deep brand blue, soft brand tint, or plain white. */
-  tint: 'brand' | 'soft' | 'plain';
+  /** Card fill: each case study keeps its own color. */
+  tint: 'gold' | 'sky' | 'lilac';
   /** First item renders as the full-width feature card. */
   feature?: boolean;
 }
@@ -112,7 +112,7 @@ export const work: WorkItem[] = [
       detail: { src: '/images/enterprise-permissions/ep-home-stack-detail.png', alt: '', width: 0, height: 0 },
       back: { src: '/images/enterprise-permissions/ep-home-stack-back.png', alt: '', width: 0, height: 0 },
     },
-    tint: 'brand',
+    tint: 'gold',
     feature: true,
   },
   {
@@ -137,7 +137,7 @@ export const work: WorkItem[] = [
         height: 908,
       },
     },
-    tint: 'soft',
+    tint: 'sky',
   },
   {
     slug: 'scamranger',
@@ -157,7 +157,7 @@ export const work: WorkItem[] = [
         { src: '/images/scamranger/onb-paywall.png', alt: 'ScamRanger onboarding plan screen', width: 402, height: 874 },
       ],
     },
-    tint: 'plain',
+    tint: 'lilac',
   },
 ];
 
@@ -218,6 +218,32 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
+export interface EducationItem {
+  school: string;
+  degree: string;
+  detail: string;
+  years: string;
+  logo: { src: string };
+}
+
+/** From the current résumé (Resume Bases artifact, Product Design Base). */
+export const education: EducationItem[] = [
+  {
+    school: 'University of Washington Information School',
+    degree: 'M.S., Information Management',
+    detail: 'AI and UX specializations',
+    years: 'Expected June 2027',
+    logo: { src: '/images/logos/uw.svg' },
+  },
+  {
+    school: 'University of Washington',
+    degree: 'B.S., Informatics',
+    detail: 'Human-Computer Interaction focus',
+    years: '2023',
+    logo: { src: '/images/logos/uw.svg' },
+  },
+];
+
 /**
  * AI section: draft slot. Sam will write a short first-person opinion piece on AI
  * for people and technology. Renders only when PUBLIC_SHOW_DRAFTS=true.
@@ -244,30 +270,33 @@ export interface ProcessStep {
   body: string;
 }
 
+/**
+ * DRAFT prose, written from Sam's v7 lines. Sam to rewrite in his own words.
+ */
 export const process: ProcessStep[] = [
   {
     hat: 'Research',
     hatColor: 'blue',
     title: 'Find the real problem',
-    body: "Sit with the people who run the process. Interviews, surveys, card sorts. 39 people sorted T-Mobile's intranet.",
+    body: "I sit with the people who run the process before I design anything. The request is usually a symptom, and interviews, surveys, and card sorts get me to what's actually broken.",
   },
   {
     hat: 'PM / Ops',
     hatColor: 'purple',
     title: 'Write it down',
-    body: 'Requirements, rules, edge cases. I built an Airtable intake that handles 40+ requests a week.',
+    body: 'Then I write it down: requirements, rules, edge cases. When everyone is reading the same page, the team builds the same thing.',
   },
   {
     hat: 'Design + build',
     hatColor: 'yellow',
     title: 'Design it, then build it',
-    body: "Figma when it's cheaper, code when it's truer. React, Supabase, Claude Code, Cursor.",
+    body: "I work in Figma when that's cheaper and in code when that's truer. A lot of what I design, I build myself.",
   },
   {
     hat: 'QA',
     hatColor: 'green',
     title: 'Ship it and check it',
-    body: 'Design QA, training, follow-up. My QA workstream logged 50+ defects before launch.',
+    body: "Launch isn't the finish line. I run design QA, help train the people using it, and follow up to see what actually changed.",
   },
 ];
 

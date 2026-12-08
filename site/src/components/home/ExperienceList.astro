@@ -1,6 +1,6 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
-import { experience } from '../../data/home';
+import { experience, education } from '../../data/home';
 
 /** Split a summary around its highlight phrase so the outcome can be emphasized. */
 function parts(summary: string, highlight?: string) {
@@ -50,6 +50,27 @@ function parts(summary: string, highlight?: string) {
           </li>
         );
       })
+    }
+  </ol>
+
+  <h3 class="exp__subhead">Education</h3>
+  <ol class="exp__list">
+    {
+      education.map((ed) => (
+        <li class="exp__item exp__item--edu">
+          <div class="exp__logo" aria-hidden="true">
+            <img src={ed.logo.src} alt="" loading="lazy" />
+          </div>
+          <div class="exp__who">
+            <p class="exp__org">{ed.degree}</p>
+            <ul class="exp__roles">
+              <li>{ed.school}</li>
+            </ul>
+            <p class="exp__years label">{ed.years}</p>
+          </div>
+          <p class="exp__summary">{ed.detail}</p>
+        </li>
+      ))
     }
   </ol>
 </section>

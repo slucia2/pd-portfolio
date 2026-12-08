@@ -1,0 +1,49 @@
+# Home redesign: status and handoff (Dec 8, 2026)
+
+Read this with `CLAUDE.md` before changing anything. This file covers the work done in the claude.ai chat so a Claude Code session can pick it up.
+
+## Where things are
+
+- Branch `redesign`. Main is untouched; `v1-live` tags the old cartridge site (local tag, push it with the branch).
+- Nothing is pushed yet. First push from Sam's machine: `git push -u origin redesign && git push origin v1-live`.
+- Vercel deploys with root `site`. Pushing the branch should give a preview URL; then open a PR to main. Don't merge; Sam merges.
+- Run locally: `cd site && npm install && npm run dev`, then localhost:4321.
+
+## What's built
+
+- `/` is the new home. Section order follows Figma v7 (file `Y9Z2r5LRSsVMd7JC37aJ1N`, node 254:259):
+  intro, Selected work, Experience (with Education), AI slot, How I work, Designed and built, contact.
+- `/explorations/fresh/` is a from-scratch comparison page (static HTML in `site/public/explorations/fresh/`). Not linked. Delete before launch.
+- About and case study pages still use the old layouts. Porting them is a separate project.
+
+## Design system
+
+- Tokens: `site/src/styles/tokens.css`. Base styles: `base.css`. Home layout: `home.css`.
+- Type: Plus Jakarta Sans only for section headings, work card titles, the contact line and the intro greeting. Inter for everything else, including metrics, labels and names inside lists. Sam found mixed fonts inside a section jarring, so keep to this rule.
+- Color: logo blue `--c-brand` (#1f79fa) for the logo, star, focus rings and selections. `--c-brand-ink` (#165fcc) for blue text. Links in body copy are quiet ink with a grey underline, not blue (Sam didn't want the intro pulling the first click).
+- Work cards keep their own colors per case study (gold, sky, lilac), softened, with navy text. Sam rejected an all-blue card set and black text on color.
+- Components: `site/src/components/ui/` (Logo, Screenshot covers, Selection, Hat, SectionHeading, InlineText) and `site/src/components/home/`.
+- Logo: `ui/Logo.astro`, inline SVG from Figma node 262:2. The star is its own group (`.logo__star`).
+
+## Behavior
+
+- Intro (home only): star spins with "Hi, I'm Sam", flies into the logo star, then sections fade in one after another. Once per browser session, skipped for reduced motion, click or any key skips. Dev-only "Replay intro" button bottom right.
+- "Let's work together" opens a menu: Email, LinkedIn, GitHub, and Résumé once `site/public/resume.pdf` exists (detected at build).
+- AI section is a draft slot: dashed card in dev, renders nothing in production until `ai.draft` is false and `ai.body` has text.
+
+## Content
+
+- All home copy in `site/src/data/home.ts`. Résumé facts come from Sam's "Resume Bases" artifact (Product Design Base), not Google Drive.
+- How I work bodies are a DRAFT written from Sam's v7 lines. Sam to rewrite.
+
+## Open items
+
+1. Intro opener: keep ClaimRunner first (v7) or lead with T-Mobile. Sam deciding.
+2. Résumé PDF: Sam adding `site/public/resume.pdf`.
+3. How I work: Sam to rewrite the draft prose in his words.
+4. Experience section: Sam says "not terrible" but doesn't love it. Worth another pass.
+5. Covers: reusing the live site's compositions for now. Later idea Sam liked: Figma-style selection boxes over real screenshots with an outcome tag (`ui/Selection.astro` and `Shot.select` are ready for it).
+6. Page transitions: smooth crossfade with the logo staying put, and the star spins only if a page is slow. Add when case studies move to the new layout (both pages must share it).
+7. Before the PR: run a fresh-eyes review against this checklist and fix what it finds:
+   responsive down to 360px, AA contrast and visible focus, consistent type and spacing, no placeholder content in a production build, copy follows the writing rules.
+8. PR description should list the small calls made along the way (see commit messages on this branch).
