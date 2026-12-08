@@ -1,7 +1,7 @@
 /*
- * Home page layout. Follows Figma v7 (254:259): intro column, feature card + 2-up work,
- * 3-column experience, AI band, 4-up process, 4-up builds, large contact line.
- * Every value comes from tokens.css.
+ * Home page layout. Section order follows Figma v7 (254:259).
+ * Type rule: Plus Jakarta Sans (--font-display) only for section headings, work card titles
+ * and the contact line. Everything else is Inter. Every value comes from tokens.css.
  */
 
 .home {
@@ -28,12 +28,7 @@
 }
 
 .intro__p .link {
-  color: var(--c-brand-ink);
   font-weight: var(--fw-medium);
-}
-
-.intro__p .link:hover {
-  text-decoration-thickness: 2px;
 }
 
 /* ---------- Selected work ---------- */
@@ -45,31 +40,47 @@
 }
 
 .work-card {
+  --card-bg: var(--c-surface);
+  --card-ink: var(--c-navy);
+  --card-ink-2: var(--c-navy-2);
+  --card-line: var(--c-line);
+
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   overflow: hidden;
+  border: 1px solid var(--card-line);
   border-radius: var(--radius-lg);
-  color: var(--c-on-card);
+  background: var(--card-bg);
+  color: var(--card-ink);
 }
 
-.work-card--yellow { background: var(--c-card-yellow); }
-.work-card--blue { background: var(--c-card-blue); }
-.work-card--lavender { background: var(--c-card-lavender); }
+.work-card--brand {
+  --card-bg: var(--c-card-brand);
+  --card-ink: var(--c-on-brand);
+  --card-ink-2: var(--c-on-brand-2);
+  --card-line: transparent;
+}
+
+.work-card--soft {
+  --card-bg: var(--c-card-soft);
+  --card-line: transparent;
+}
 
 .work-card__text {
   display: grid;
   gap: var(--sp-3);
   align-content: start;
-  padding: var(--sp-6) var(--sp-6) var(--sp-5);
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
 }
 
 .work-card__meta {
-  color: var(--c-on-card-2);
+  color: var(--card-ink-2);
 }
 
 .work-card__title {
+  color: var(--card-ink);
   font-family: var(--font-display);
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
@@ -87,7 +98,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 5;
   border-radius: inherit;
 }
 
@@ -96,8 +107,8 @@
 }
 
 .work-card__link:focus-visible::after {
-  outline: 3px solid var(--c-on-card);
-  outline-offset: -3px;
+  outline: 3px solid var(--c-brand);
+  outline-offset: 3px;
 }
 
 .work-card:hover .work-card__link {
@@ -108,7 +119,7 @@
 
 .work-card__summary {
   max-width: 34rem;
-  color: var(--c-on-card-2);
+  color: var(--card-ink-2);
   font-size: var(--fs-sm);
   text-wrap: pretty;
 }
@@ -116,7 +127,7 @@
 .work-card__metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-5) var(--sp-5);
+  gap: var(--sp-4) var(--sp-5);
   max-width: 26rem;
   margin-top: var(--sp-3);
 }
@@ -128,38 +139,26 @@
 }
 
 .work-card__metric dd {
-  font-family: var(--font-display);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tracking-display);
+  color: var(--card-ink);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .work-card__metric dt {
-  color: var(--c-on-card-2);
+  color: var(--card-ink-2);
   font-size: var(--fs-xs);
   line-height: var(--lh-snug);
 }
 
 .work-card__media {
   align-self: end;
-  padding: var(--sp-2) var(--sp-6) var(--sp-8);
+  padding: 0 var(--sp-5) var(--sp-5);
 }
 
-.work-card--lavender .work-card__media {
-  padding-inline: var(--sp-7);
-}
-
-.work-card .shot {
-  transition: transform var(--dur) var(--ease);
-}
-
-.work-card:hover .shot {
-  transform: translateY(-3px);
-}
-
-/* Feature card: full width, text left, screenshot right */
+/* Feature card: full width, text left, cover right */
 .work-card--feature {
   grid-column: 1 / -1;
 }
@@ -180,8 +179,8 @@
   }
 
   .work-card--feature .work-card__media {
-    align-self: center;
-    padding: var(--sp-8) var(--sp-7) var(--sp-8) var(--sp-3);
+    align-self: stretch;
+    padding: var(--sp-5) var(--sp-6) var(--sp-5) 0;
   }
 }
 
@@ -191,12 +190,7 @@
   }
 
   .work-card__text {
-    padding: var(--sp-5) var(--sp-5) var(--sp-4);
-  }
-
-  .work-card__media,
-  .work-card--lavender .work-card__media {
-    padding: var(--sp-2) var(--sp-5) var(--sp-8);
+    padding: var(--sp-5) var(--sp-5) var(--sp-3);
   }
 }
 
@@ -216,11 +210,6 @@
   border: 1px solid var(--c-line);
   border-radius: var(--radius-lg);
   background: var(--c-surface);
-}
-
-.exp__item--current {
-  border-color: var(--c-brand);
-  box-shadow: inset 4px 0 0 var(--c-brand);
 }
 
 .exp__logo {
@@ -249,11 +238,10 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  background: var(--c-brand-soft);
-  color: var(--c-brand-ink);
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-bold);
+  background: var(--c-card-grey);
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
 }
 
 .exp__org {
@@ -261,19 +249,16 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2);
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tracking-display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
 }
 
 .exp__now {
-  padding: 0.0625rem var(--sp-2);
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--c-line-strong);
   border-radius: 999px;
-  background: var(--c-brand-ink);
-  color: #fff;
-  font-family: var(--font-label);
-  font-weight: var(--fw-semibold);
+  color: var(--c-ink-2);
 }
 
 .link--quiet {
@@ -312,7 +297,6 @@
 .exp__summary strong {
   color: var(--c-ink);
   font-weight: var(--fw-semibold);
-  background: linear-gradient(transparent 62%, var(--c-brand-soft) 62%);
 }
 
 @media (max-width: 52rem) {
@@ -330,14 +314,17 @@
   }
 }
 
-/* ---------- AI section (draft slot in dev, real section later) ----------
-   Same card language as How I work: white surface, line border, large radius. */
+/* ---------- AI section and How I work: one card language ---------- */
 
-.ai {
-  padding: var(--sp-7);
+.ai,
+.process__step {
   border: 1px solid var(--c-line);
   border-radius: var(--radius-lg);
   background: var(--c-surface);
+}
+
+.ai {
+  padding: var(--sp-7);
 }
 
 .ai__heading {
@@ -353,20 +340,18 @@
 
 .ai--draft {
   border-style: dashed;
-  border-color: var(--c-brand);
-  background: var(--c-brand-soft);
+  border-color: var(--c-line-strong);
 }
 
 .ai__draft-label {
-  color: var(--c-brand-ink);
+  color: var(--c-ink-3);
 }
 
 .ai__draft-title {
   margin-top: var(--sp-2);
   color: var(--c-ink);
-  font-family: var(--font-display);
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
 }
 
 .ai__draft-note {
@@ -375,8 +360,6 @@
   color: var(--c-ink-2);
   font-size: var(--fs-sm);
 }
-
-/* ---------- How I work ---------- */
 
 .process__list {
   display: grid;
@@ -389,17 +372,12 @@
   gap: var(--sp-3);
   align-content: start;
   padding: var(--sp-5);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-lg);
-  background: var(--c-surface);
 }
 
 .process__num {
-  color: var(--c-brand);
-  font-family: var(--font-display);
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-regular);
-  line-height: 1;
+  color: var(--c-brand-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -432,7 +410,7 @@
 .builds__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-4);
+  gap: var(--sp-6) var(--sp-5);
 }
 
 .build {
@@ -440,9 +418,6 @@
   display: grid;
   gap: var(--sp-1);
   align-content: start;
-  padding: var(--sp-3) var(--sp-3) var(--sp-5);
-  border-radius: var(--radius-lg);
-  background: var(--c-card-grey);
 }
 
 .build__thumb {
@@ -451,6 +426,7 @@
   border-radius: var(--radius-md);
   background: var(--c-surface);
   aspect-ratio: 3 / 2;
+  box-shadow: var(--shadow-shot);
 }
 
 .build__thumb img {
@@ -462,12 +438,6 @@
 
 .build:hover .build__thumb img {
   transform: scale(1.02);
-}
-
-.build__kind,
-.build__name,
-.build__summary {
-  padding-inline: var(--sp-2);
 }
 
 .build__kind {
@@ -488,7 +458,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  border-radius: var(--radius-md);
 }
 
 .build__link:focus-visible {
@@ -497,7 +467,7 @@
 
 .build__link:focus-visible::after {
   outline: 2px solid var(--c-focus);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 .build:hover .build__link {
@@ -541,8 +511,8 @@
   font-family: var(--font-display);
   font-size: var(--fs-4xl);
   font-weight: var(--fw-bold);
-  letter-spacing: -0.03em;
-  line-height: 1.02;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
@@ -554,7 +524,6 @@
 }
 
 .contact__email {
-  color: var(--c-brand-ink);
   font-size: var(--fs-lg);
   font-weight: var(--fw-medium);
 }

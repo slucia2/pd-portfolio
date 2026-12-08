@@ -24,9 +24,7 @@ export const intro: Inline[][] = [
     { text: 'ClaimRunner', href: 'https://www.claimrunner.ai/', external: true },
     ', an AI guide for small claims court. Before that, I was a product designer and analyst at ',
     { text: 'T-Mobile', nowrap: true },
-    ', where I helped bring our internal platform, ',
-    { text: 'Magenta Pulse', href: '/work/site-architecture/' },
-    ', to life for every employee (',
+    ', where I helped bring our internal platform, Magenta Pulse, to life for every employee (',
     { text: 'permissions', href: '/work/enterprise-permissions/' },
     ', search, HR tools, and commissions).',
   ],
@@ -72,12 +70,17 @@ export interface WorkItem {
   summary: string;
   metrics: Metric[];
   href: string;
-  /** Screenshots shown whole (never cropped), with an optional Figma-style selection. */
+  /**
+   * Card image compositions, reused from the live site:
+   * stack: three layered browser windows; image: one framed image; fan: three phones fanned out.
+   * (Shot.select is kept for the Figma-style annotations once images are final.)
+   */
   media:
-    | { kind: 'desktop'; shot: Shot; frame: 'browser' | 'none' }
-    | { kind: 'phones'; screens: Shot[] };
-  /** Card fill, from the Figma v7 cards. */
-  tint: 'yellow' | 'blue' | 'lavender';
+    | { kind: 'stack'; front: Shot; detail: Shot; back: Shot }
+    | { kind: 'image'; shot: Shot }
+    | { kind: 'fan'; screens: [Shot, Shot, Shot] };
+  /** Card fill: deep brand blue, soft brand tint, or plain white. */
+  tint: 'brand' | 'soft' | 'plain';
   /** First item renders as the full-width feature card. */
   feature?: boolean;
 }
@@ -99,17 +102,17 @@ export const work: WorkItem[] = [
     ],
     href: '/work/enterprise-permissions/',
     media: {
-      kind: 'desktop',
-      frame: 'browser',
-      shot: {
-        src: '/images/enterprise-permissions/ep-apply-permissions-list.png',
-        alt: 'Apply Permissions: a filterable table of intranet pages with publish status, permission status, last modified date, and a Manage button on each row',
-        width: 2456,
-        height: 1696,
-        select: { x: 57.6, y: 26.5, w: 38.4, h: 67.8, layer: 'Permission status', tag: 'Access changes: days to minutes', align: 'right' },
+      kind: 'stack',
+      front: {
+        src: '/images/enterprise-permissions/ep-home-stack-front.png',
+        alt: 'Group Management table listing permission groups with type, member count, owner, and modified date',
+        width: 2880,
+        height: 1698,
       },
+      detail: { src: '/images/enterprise-permissions/ep-home-stack-detail.png', alt: '', width: 0, height: 0 },
+      back: { src: '/images/enterprise-permissions/ep-home-stack-back.png', alt: '', width: 0, height: 0 },
     },
-    tint: 'yellow',
+    tint: 'brand',
     feature: true,
   },
   {
@@ -126,17 +129,15 @@ export const work: WorkItem[] = [
     ],
     href: '/work/site-architecture/',
     media: {
-      kind: 'desktop',
-      frame: 'none',
+      kind: 'image',
       shot: {
-        src: '/images/site-architecture/sa-nav-spec.png',
-        alt: 'Magenta Pulse navigation spec on a tablet: left menu with a Customer support flyout open to a two-column list of Accounts topics, annotated for hover and tap',
-        width: 1600,
-        height: 1019,
-        select: { x: 3.4, y: 9.6, w: 45.4, h: 84.2, layer: 'Side navigation', tag: 'Shipped for MVP launch in one month', align: 'left' },
+        src: '/images/explorations/v3/sa/hero2-frame.png',
+        alt: 'Magenta Pulse navigation beside content journey steps and T-Nation section volume charts',
+        width: 1336,
+        height: 908,
       },
     },
-    tint: 'blue',
+    tint: 'soft',
   },
   {
     slug: 'scamranger',
@@ -149,30 +150,14 @@ export const work: WorkItem[] = [
     metrics: [{ value: '20+', label: 'screens audited & redesigned' }],
     href: '/work/scamranger/',
     media: {
-      kind: 'phones',
+      kind: 'fan',
       screens: [
-        {
-          src: '/images/scamranger/onb-setup.png',
-          alt: "ScamRanger setup: Let's get you protected, with three steps to enable message filtering, text reporting, and notifications",
-          width: 402,
-          height: 874,
-          select: { x: 3.5, y: 52.5, w: 93, h: 20.5, layer: 'Setup steps', tag: 'Signup: 15 steps to 8 or fewer', align: 'left' },
-        },
-        {
-          src: '/images/scamranger/system/home-light.png',
-          alt: 'ScamRanger home in light mode: protection status, a daily tip, and a Scan a message button',
-          width: 750,
-          height: 1624,
-        },
-        {
-          src: '/images/scamranger/system/learn-types.png',
-          alt: 'ScamRanger scam types: an A to Z list of scams explained in plain words',
-          width: 750,
-          height: 1624,
-        },
+        { src: '/images/scamranger/learn-hub.png', alt: 'ScamRanger Learning Lab', width: 402, height: 874 },
+        { src: '/images/scamranger/home.png', alt: 'ScamRanger home with a scan button and a fake friends warning', width: 402, height: 874 },
+        { src: '/images/scamranger/onb-paywall.png', alt: 'ScamRanger onboarding plan screen', width: 402, height: 874 },
       ],
     },
-    tint: 'lavender',
+    tint: 'plain',
   },
 ];
 
@@ -195,7 +180,6 @@ export const experience: ExperienceItem[] = [
     org: 'ClaimRunner',
     logo: { mark: 'CR' },
     current: true,
-    highlight: '5 guided phases',
     years: '2026 – now',
     roles: [{ title: 'Co-founder, product design' }],
     summary: 'LLM-guided small claims filing, broken into 5 guided phases. Built the first signup funnel.',
@@ -246,11 +230,11 @@ export const ai = {
 
 /**
  * Nav call to action (v7: "Let's work together"). Opens a small menu.
- * Résumé shows up once resume.pdf is in site/public/.
  */
 export const navCta = {
   label: "Let's work together",
-  resume: null as string | null, // set to '/resume.pdf' when the file is added
+  /** Shown in the menu automatically once this file exists in site/public/. */
+  resume: '/resume.pdf',
 };
 
 export interface ProcessStep {

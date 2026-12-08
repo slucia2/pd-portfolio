@@ -20,12 +20,13 @@
   --c-brand-ink: #165fcc;   /* brand blue for text and filled labels (5.6:1 on bg, white on it 5.9:1) */
   --c-brand-soft: #e3eefe;  /* tint behind brand elements */
 
-  /* Color: work cards (v7 fills). Text on them uses --c-on-card / --c-on-card-2. */
-  --c-card-yellow: #f5c94f;
-  --c-card-blue: #7db4ec;
-  --c-card-lavender: #e3ddfa;
-  --c-on-card: #1a1f22;
-  --c-on-card-2: #2f3a40;   /* AA on all three fills */
+  /* Color: work cards, one blue family from the logo (deep, soft, plain) */
+  --c-card-brand: #165fcc;
+  --c-on-brand: #ffffff;
+  --c-on-brand-2: #dce8fd;
+  --c-card-soft: #e3eefe;
+  --c-navy: #0f2c55;        /* text on soft and plain cards, in place of black */
+  --c-navy-2: #34507a;
 
   /* Color: quiet surfaces */
   --c-card-grey: #eceeec;   /* build cards */
@@ -43,11 +44,11 @@
   --c-hat-green-bg: #d6ecdf;
   --c-hat-green-ink: #1e5639;
 
-  /* Type: Inter body; heading family under review (dev toggle), Figtree by default */
+  /* Type: two families, one job each.
+     Plus Jakarta Sans: section headings, work card titles, the contact line, the intro greeting.
+     Inter: everything else, including metrics, labels, and names inside lists. */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Figtree Variable', var(--font-sans);
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-label: var(--font-sans);
+  --font-display: 'Plus Jakarta Sans Variable', var(--font-sans);
 
   /* Scale: 1.25 ratio from 16px, with fluid display sizes */
   --fs-xs: 0.8125rem;   /* 13 labels, meta */
@@ -63,8 +64,7 @@
   --lh-snug: 1.3;
   --lh-body: 1.6;
   --lh-intro: 1.52;
-  --tracking-display: -0.02em;
-  --tracking-label: 0;
+  --tracking-display: -0.025em;
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -98,15 +98,4 @@
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
-}
-
-/* Heading font options (dev toggle while choosing). Delete the losers once picked. */
-[data-heading='jakarta'] { --font-display: 'Plus Jakarta Sans Variable', var(--font-sans); --tracking-display: -0.025em; }
-[data-heading='schibsted'] { --font-display: 'Schibsted Grotesk Variable', var(--font-sans); --tracking-display: -0.025em; }
-[data-heading='inter'] { --font-display: var(--font-sans); --tracking-display: -0.03em; }
-
-/* Label style option (dev toggle): v7's uppercase mono labels. */
-[data-labels='mono'] {
-  --font-label: var(--font-mono);
-  --tracking-label: 0.06em;
 }

@@ -3,11 +3,10 @@
  * New base layout. Shared by the redesigned home and, later, case studies.
  * Includes the logo nav, the "Let's work together" menu, and the once-per-visit intro.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/figtree';
 import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/schibsted-grotesk';
-import '@fontsource-variable/jetbrains-mono';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Logo from '../components/ui/Logo.astro';
@@ -23,6 +22,8 @@ interface Props {
 const { title = site.title, description = site.description, intro = false } = Astro.props;
 const year = new Date().getFullYear();
 const dev = import.meta.env.DEV;
+// Résumé appears in the menu once the PDF is in site/public/.
+const resume = navCta.resume && fs.existsSync(path.join(process.cwd(), 'public', navCta.resume)) ? navCta.resume : null;
 const STAR =
   'M54.8377 0.0148326C71.7269 -0.611167 70.9271 18.7248 80.9579 30.1515C89.3159 39.6635 109.924 42.1055 113.237 51.9922C119.202 69.8202 91.8619 71.9255 82.1177 81.9595C71.8535 92.5262 73.8863 108.388 59.0166 113.272C40.6344 113.572 42.4806 90.9608 30.1037 80.1868C21.7657 72.9248 3.05695 70.3728 0.377609 60.1415C-3.36814 41.8122 21.739 42.2528 32.1032 31.0282C41.8941 20.4262 41.1677 4.0815 54.8377 0.0148326Z';
 ---
@@ -46,18 +47,6 @@ const STAR =
               }
             } catch (e) {}
           })();
-        </script>
-      )
-    }
-    {
-      dev && (
-        <script is:inline>
-          try {
-            var l = localStorage.getItem('labels');
-            if (l) document.documentElement.dataset.labels = l;
-            var h = localStorage.getItem('heading');
-            if (h) document.documentElement.dataset.heading = h;
-          } catch (e) {}
         </script>
       )
     }
@@ -93,9 +82,9 @@ const STAR =
             </a>
           </li>
           {
-            navCta.resume && (
+            resume && (
               <li>
-                <a href={navCta.resume} target="_blank" rel="noopener noreferrer">
+                <a href={resume} target="_blank" rel="noopener noreferrer">
                   <span class="menu__label">Résumé</span>
                   <span class="menu__detail">PDF</span>
                 </a>
@@ -127,22 +116,10 @@ const STAR =
     </footer>
 
     {
-      dev && (
-        <div class="dev-panel" aria-label="Design review controls (dev only)">
-          <div class="dev-panel__row" role="group" aria-label="Headings">
-            <span>Headings</span>
-            <button type="button" data-heading="">Figtree</button>
-            <button type="button" data-heading="jakarta">Jakarta</button>
-            <button type="button" data-heading="schibsted">Schibsted</button>
-            <button type="button" data-heading="inter">Inter</button>
-          </div>
-          <div class="dev-panel__row" role="group" aria-label="Labels">
-            <span>Labels</span>
-            <button type="button" data-labels="">Sentence</button>
-            <button type="button" data-labels="mono">Mono caps</button>
-            {intro && <button type="button" data-replay>Replay intro</button>}
-          </div>
-        </div>
+      dev && intro && (
+        <button class="dev-replay" type="button" data-replay>
+          Replay intro (dev only)
+        </button>
       )
     }
 
@@ -196,11 +173,11 @@ const STAR =
               { transform: 'translate(0, 0) scale(1) rotate(180deg)' },
               { transform: `translate(${dx}px, ${dy}px) scale(${scale}) rotate(360deg)` },
             ],
-            { duration: 620, easing: 'cubic-bezier(0.65, 0, 0.25, 1)', fill: 'forwards' },
+            { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.25, 1)', fill: 'forwards' },
           );
           anim.onfinish = finish;
         };
-        const timer = window.setTimeout(fly, 1050);
+        const timer = window.setTimeout(fly, 1700);
         const skip = () => {
           window.clearTimeout(timer);
           finish();
@@ -213,23 +190,7 @@ const STAR =
     {
       dev && (
         <script is:inline>
-          document.querySelectorAll('.dev-panel [data-heading]').forEach(function (b) {
-            b.addEventListener('click', function () {
-              var v = b.dataset.heading;
-              if (v) document.documentElement.dataset.heading = v;
-              else delete document.documentElement.dataset.heading;
-              try { localStorage.setItem('heading', v); } catch (e) {}
-            });
-          });
-          document.querySelectorAll('.dev-panel [data-labels]').forEach(function (b) {
-            b.addEventListener('click', function () {
-              var v = b.dataset.labels;
-              if (v) document.documentElement.dataset.labels = v;
-              else delete document.documentElement.dataset.labels;
-              try { localStorage.setItem('labels', v); } catch (e) {}
-            });
-          });
-          var r = document.querySelector('.dev-panel [data-replay]');
+          var r = document.querySelector('[data-replay]');
           if (r) r.addEventListener('click', function () {
             try { sessionStorage.removeItem('intro-seen'); } catch (e) {}
             location.reload();
@@ -371,7 +332,7 @@ const STAR =
     background: var(--c-bg);
     color: var(--c-brand);
     cursor: pointer;
-    transition: background-color 400ms var(--ease);
+    transition: background-color 700ms var(--ease);
   }
 
   :global(.intro-flying) .intro-screen {
@@ -382,7 +343,7 @@ const STAR =
   .intro-screen__star {
     width: 4.5rem;
     height: 4.5rem;
-    animation: intro-spin 1000ms cubic-bezier(0.3, 0, 0.2, 1) both;
+    animation: intro-spin 1500ms cubic-bezier(0.3, 0, 0.2, 1) both;
   }
 
   .intro-screen__hi {
@@ -391,12 +352,12 @@ const STAR =
     font-size: var(--fs-2xl);
     font-weight: var(--fw-bold);
     letter-spacing: var(--tracking-display);
-    animation: intro-hi 500ms 250ms var(--ease) both;
+    animation: intro-hi 700ms 400ms var(--ease) both;
   }
 
   :global(.intro-flying) .intro-screen__hi {
     opacity: 0;
-    transition: opacity 200ms var(--ease);
+    transition: opacity 300ms var(--ease);
   }
 
   @keyframes intro-spin {
@@ -425,60 +386,47 @@ const STAR =
     opacity: 0;
   }
 
-  :global(.intro-flying) .site-nav :global(.logo__word),
-  :global(.intro-flying) .menu {
+  :global(.intro-flying) .site-nav :global(.logo__word) {
     opacity: 1;
-    transition: opacity 400ms var(--ease);
+    transition: opacity 600ms 200ms var(--ease);
   }
 
-  :global(.intro-done) :global(main),
+  :global(.intro-flying) .menu {
+    opacity: 1;
+    transition: opacity 600ms 400ms var(--ease);
+  }
+
+  /* After the star lands, sections come in one after another rather than all at once. */
+  :global(.intro-done) :global(main > *) {
+    animation: page-in 800ms var(--ease) both;
+  }
+
+  :global(.intro-done) :global(main > *:nth-child(2)) { animation-delay: 150ms; }
+  :global(.intro-done) :global(main > *:nth-child(3)) { animation-delay: 300ms; }
+  :global(.intro-done) :global(main > *:nth-child(n + 4)) { animation-delay: 420ms; }
+
   :global(.intro-done) .site-footer {
-    animation: page-in 500ms var(--ease) both;
+    animation: page-in 800ms 420ms var(--ease) both;
   }
 
   @keyframes page-in {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
   }
 
-  /* Dev review panel */
-  .dev-panel {
+  /* Dev only: replay the intro */
+  .dev-replay {
     position: fixed;
     right: var(--sp-4);
     bottom: var(--sp-4);
     z-index: 50;
-    display: grid;
-    gap: var(--sp-1);
-    padding: var(--sp-2);
-    border-radius: var(--radius-md);
+    padding: var(--sp-2) var(--sp-3);
+    border: 0;
+    border-radius: 999px;
     background: var(--c-ink);
     color: var(--c-bg);
-    font-size: var(--fs-xs);
-  }
-
-  .dev-panel__row {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-1);
-  }
-
-  .dev-panel__row span {
-    min-width: 4.5rem;
-    padding-left: var(--sp-2);
-    opacity: 0.7;
-  }
-
-  .dev-panel button {
-    padding: var(--sp-1) var(--sp-2);
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: inherit;
     font: inherit;
+    font-size: var(--fs-xs);
     cursor: pointer;
-  }
-
-  .dev-panel button:hover {
-    background: rgb(255 255 255 / 0.15);
   }
 </style>
