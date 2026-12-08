@@ -53,10 +53,21 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--card-bg);
-  color: #fff;
+  color: var(--card-ink);
+  --card-ink: #fff;
 }
 
 .work-card--magenta { --card-bg: var(--c-card-magenta); }
+
+/* Enterprise Permissions color option B: yellow with dark text (dev toggle while choosing). */
+[data-ep='yellow'] .work-card--magenta {
+  --card-bg: var(--c-card-yellow);
+  --card-ink: var(--c-on-yellow);
+}
+
+.work-card__logo--light { display: none; }
+[data-ep='yellow'] .work-card--magenta .work-card__logo--dark { display: none; }
+[data-ep='yellow'] .work-card--magenta .work-card__logo--light { display: block; }
 .work-card--charcoal { --card-bg: var(--c-card-charcoal); }
 .work-card--indigo { --card-bg: var(--c-card-indigo); }
 
@@ -87,7 +98,7 @@
 }
 
 .work-card__title {
-  color: #fff;
+  color: var(--card-ink);
   font-family: var(--font-display);
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
@@ -126,7 +137,7 @@
 
 .work-card__summary {
   max-width: 30rem;
-  color: rgb(255 255 255 / 0.9);
+  color: var(--card-ink);
   font-size: var(--fs-sm);
   line-height: var(--lh-body);
   text-wrap: pretty;
@@ -139,7 +150,7 @@
   max-width: 28rem;
   margin-top: var(--sp-4);
   padding-top: var(--sp-5);
-  border-top: 1px solid rgb(255 255 255 / 0.3);
+  border-top: 1px solid color-mix(in srgb, var(--card-ink) 30%, transparent);
 }
 
 .work-card__metric {
@@ -149,7 +160,7 @@
 }
 
 .work-card__metric dd {
-  color: #fff;
+  color: var(--card-ink);
   font-size: var(--fs-2xl);
   font-weight: var(--fw-semibold);
   letter-spacing: -0.02em;
@@ -158,7 +169,7 @@
 }
 
 .work-card__metric dt {
-  color: rgb(255 255 255 / 0.88);
+  color: var(--card-ink);
   font-size: var(--fs-sm);
   line-height: var(--lh-snug);
 }

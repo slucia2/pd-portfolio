@@ -279,32 +279,33 @@ export interface ProcessStep {
 }
 
 /**
- * DRAFT prose, written from Sam's v7 lines. Sam to rewrite in his own words.
+ * Sam's v7 lines with the résumé references (numbers, tool lists) taken out.
+ * Sam may rewrite these as fuller prose.
  */
 export const process: ProcessStep[] = [
   {
     hat: 'Research',
     hatColor: 'blue',
     title: 'Find the real problem',
-    body: "I sit with the people who run the process before I design anything. The request is usually a symptom, and interviews, surveys, and card sorts get me to what's actually broken.",
+    body: 'Sit with the people who run the process. Interviews, surveys, card sorts.',
   },
   {
     hat: 'PM / Ops',
     hatColor: 'purple',
     title: 'Write it down',
-    body: 'Then I write it down: requirements, rules, edge cases. When everyone is reading the same page, the team builds the same thing.',
+    body: 'Requirements, rules, edge cases.',
   },
   {
     hat: 'Design + build',
     hatColor: 'yellow',
     title: 'Design it, then build it',
-    body: "I work in Figma when that's cheaper and in code when that's truer. A lot of what I design, I build myself.",
+    body: "Figma when it's cheaper, code when it's truer.",
   },
   {
     hat: 'QA',
     hatColor: 'green',
     title: 'Ship it and check it',
-    body: "Launch isn't the finish line. I run design QA, help train the people using it, and follow up to see what actually changed.",
+    body: 'Design QA, training, follow-up.',
   },
 ];
 

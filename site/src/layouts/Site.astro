@@ -116,10 +116,13 @@ const STAR =
     </footer>
 
     {
-      dev && intro && (
-        <button class="dev-replay" type="button" data-replay>
-          Replay intro (dev only)
-        </button>
+      dev && (
+        <div class="dev-replay" role="group" aria-label="Dev only">
+          <span>EP color</span>
+          <button type="button" data-ep="">Pink</button>
+          <button type="button" data-ep="yellow">Yellow</button>
+          {intro && <button type="button" data-replay>Replay intro</button>}
+        </div>
       )
     }
 
@@ -190,6 +193,15 @@ const STAR =
     {
       dev && (
         <script is:inline>
+          try { var e = localStorage.getItem('ep'); if (e) document.documentElement.dataset.ep = e; } catch (x) {}
+          document.querySelectorAll('[data-ep]').forEach(function (b) {
+            if (b === document.documentElement) return;
+            b.addEventListener('click', function () {
+              var v = b.dataset.ep;
+              if (v) document.documentElement.dataset.ep = v; else delete document.documentElement.dataset.ep;
+              try { localStorage.setItem('ep', v); } catch (x) {}
+            });
+          });
           var r = document.querySelector('[data-replay]');
           if (r) r.addEventListener('click', function () {
             try { sessionStorage.removeItem('intro-seen'); } catch (e) {}
@@ -420,13 +432,31 @@ const STAR =
     right: var(--sp-4);
     bottom: var(--sp-4);
     z-index: 50;
-    padding: var(--sp-2) var(--sp-3);
-    border: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3);
     border-radius: 999px;
     background: var(--c-ink);
     color: var(--c-bg);
-    font: inherit;
     font-size: var(--fs-xs);
+  }
+
+  .dev-replay span {
+    opacity: 0.7;
+  }
+
+  .dev-replay button {
+    padding: var(--sp-1) var(--sp-2);
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
+  }
+
+  .dev-replay button:hover {
+    background: rgb(255 255 255 / 0.15);
   }
 </style>
