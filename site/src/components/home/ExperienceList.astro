@@ -36,7 +36,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                 {e.org}
                 {e.current && <span class="exp__now label">Now</span>}
               </span>
-              <span class="exp-row__role">{e.roles[0].title}</span>
+              <span class="exp-row__role">{e.label ?? e.roles[0].title}</span>
               <span class="exp-row__years">{e.years}</span>
               <svg class="exp-row__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
@@ -62,24 +62,30 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
         );
       })
     }
-  </ul>
-
-  <h3 class="exp__subhead">Education</h3>
-  <ul class="exp__list">
-    {
-      education.map((ed) => (
-        <li class="exp-row exp-row--static">
-          <div class="exp-row__head">
-            <span class="exp__logo" aria-hidden="true">
-              <img src={ed.logo.src} alt="" loading="lazy" />
-            </span>
-            <span class="exp-row__name">{ed.degree}</span>
-            <span class="exp-row__role">{ed.school}, {ed.detail}</span>
-            <span class="exp-row__years">{ed.years}</span>
-          </div>
-        </li>
-      ))
-    }
+    <li class="exp-row exp-row--edu" data-exp>
+      <button class="exp-row__head" type="button" aria-expanded="false" aria-controls="exp-edu">
+        <span class="exp__logo" aria-hidden="true">
+          <img src="/images/logos/uw.svg" alt="" loading="lazy" />
+        </span>
+        <span class="exp-row__name">
+          University of Washington
+          <span class="exp__now label">Education</span>
+        </span>
+        <span class="exp-row__role">{education[0].degree}</span>
+        <span class="exp-row__years">{education[0].years}</span>
+        <svg class="exp-row__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <div class="exp-row__panel" id="exp-edu" inert>
+        <div class="exp-row__inner">
+          <ul class="exp-row__roles">
+            {education.map((ed) => (
+              <li>{ed.degree}, {ed.detail}<span class="exp__role-years">, {ed.years}</span></li>
+            ))}
+          </ul>
+          <p class="exp__summary">{education[0].school}</p>
+        </div>
+      </div>
+    </li>
   </ul>
 </section>
 

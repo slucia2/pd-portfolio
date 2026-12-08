@@ -56,18 +56,6 @@
   color: #fff;
 }
 
-/* Dot texture, fading toward the screenshots (as in Sam's reference). */
-.work-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(115deg, transparent 15%, #000 55%, transparent 95%);
-  pointer-events: none;
-}
-
 .work-card--magenta { --card-bg: var(--c-card-magenta); }
 .work-card--charcoal { --card-bg: var(--c-card-charcoal); }
 .work-card--indigo { --card-bg: var(--c-card-indigo); }
@@ -90,7 +78,7 @@
 
 .work-card__client img {
   width: auto;
-  height: 1.5rem;
+  height: 1.75rem;
 }
 
 .work-card__client img.is-wordmark {
@@ -101,7 +89,7 @@
 .work-card__title {
   color: #fff;
   font-family: var(--font-display);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
   letter-spacing: var(--tracking-display);
   line-height: var(--lh-tight);
@@ -138,8 +126,8 @@
 
 .work-card__summary {
   max-width: 30rem;
-  color: rgb(255 255 255 / 0.92);
-  font-size: var(--fs-md);
+  color: rgb(255 255 255 / 0.9);
+  font-size: var(--fs-sm);
   line-height: var(--lh-body);
   text-wrap: pretty;
 }
@@ -162,7 +150,7 @@
 
 .work-card__metric dd {
   color: #fff;
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-2xl);
   font-weight: var(--fw-semibold);
   letter-spacing: -0.02em;
   line-height: 1;
@@ -197,7 +185,7 @@
   }
 
   .work-card--feature .work-card__title {
-    font-size: var(--fs-3xl);
+    font-size: var(--fs-2xl);
   }
 
   .work-card--feature .work-card__media {
@@ -215,9 +203,6 @@
     padding: var(--sp-5) var(--sp-5) var(--sp-3);
   }
 
-  .work-card__metric dd {
-    font-size: var(--fs-2xl);
-  }
 }
 
 /* ---------- Experience: compact rows that open on hover or click ---------- */

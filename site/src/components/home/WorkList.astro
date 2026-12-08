@@ -11,8 +11,7 @@ import { work } from '../../data/home';
         <li class:list={['work-card', `work-card--${w.tint}`, { 'work-card--feature': w.feature }]}>
           <div class="work-card__text">
             <p class="work-card__client">
-              <img src={w.client.logo} alt={w.client.showName ? '' : w.client.name} class:list={{ 'is-wordmark': !w.client.showName }} />
-              {w.client.showName && <span>{w.client.name}</span>}
+              <img src={w.client.logo} alt={w.client.name} class:list={{ 'is-wordmark': w.client.logo.includes('scamranger') }} />
             </p>
             <h3 class="work-card__title">
               <a class="work-card__link" href={w.href}>{w.title}</a>

@@ -81,8 +81,8 @@ export interface WorkItem {
     | { kind: 'fan'; screens: [Shot, Shot, Shot] };
   /** Card fill: each case study in its own client color, white text on all. */
   tint: 'magenta' | 'charcoal' | 'indigo';
-  /** Client logo shown at the top of the card, in white. */
-  client: { logo: string; name: string; showName?: boolean };
+  /** Client logo shown at the top of the card, in white. Real logo files only. */
+  client: { logo: string; name: string };
   /** First item renders as the full-width feature card. */
   feature?: boolean;
 }
@@ -115,7 +115,7 @@ export const work: WorkItem[] = [
       back: { src: '/images/enterprise-permissions/ep-home-stack-back.png', alt: '', width: 0, height: 0 },
     },
     tint: 'magenta',
-    client: { logo: '/images/logos/tmobile-t-white.svg', name: 'T-Mobile', showName: true },
+    client: { logo: '/images/logos/tmobile-t-white.svg', name: 'T-Mobile' },
     feature: true,
   },
   {
@@ -141,7 +141,7 @@ export const work: WorkItem[] = [
       },
     },
     tint: 'charcoal',
-    client: { logo: '/images/logos/tmobile-t-white.svg', name: 'T-Mobile', showName: true },
+    client: { logo: '/images/logos/tmobile-t-white.svg', name: 'T-Mobile' },
   },
   {
     slug: 'scamranger',
@@ -168,6 +168,8 @@ export const work: WorkItem[] = [
 
 export interface ExperienceItem {
   org: string;
+  /** One-line role for the collapsed row; defaults to the first role. */
+  label?: string;
   /** Logo file in public/images/logos, or a two-letter mark when there's no logo file. */
   logo: { src: string; wide?: boolean } | { mark: string };
   current?: boolean;
@@ -202,6 +204,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     org: 'T-Mobile',
+    label: 'Product designer & analyst',
     logo: { src: '/images/logos/tmobile.svg' },
     highlight: 'innovation finalist, 1 of 3',
     years: '2023 – 2026',
@@ -237,7 +240,7 @@ export const education: EducationItem[] = [
     school: 'University of Washington Information School',
     degree: 'M.S., Information Management',
     detail: 'AI and UX specializations',
-    years: 'Expected June 2027',
+    years: 'Expected 2027',
     logo: { src: '/images/logos/uw.svg' },
   },
   {
