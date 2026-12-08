@@ -64,17 +64,16 @@ a {
 
 /* Inline text links: underlined, accent color, thicker on hover. */
 .link {
-  color: var(--c-accent);
+  color: var(--c-ink);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
-  transition: text-decoration-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  text-decoration-color: currentColor;
+  transition: text-decoration-thickness var(--dur) var(--ease);
 }
 
 .link:hover {
-  color: var(--c-accent-ink);
-  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
@@ -119,4 +118,18 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Small labels: meta lines, eyebrows. Sentence case by default; v7 mono caps via [data-labels='mono']. */
+.label {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--lh-snug);
+}
+
+[data-labels='mono'] .label {
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
 }

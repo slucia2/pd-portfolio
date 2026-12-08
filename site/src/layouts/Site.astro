@@ -3,102 +3,139 @@
  * New base layout. Shared by the redesigned home and, later, case studies.
  */
 import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/tokens.css';
 import '../styles/base.css';
-import { site, contact } from '../data/home';
+import { site, navCta } from '../data/home';
 
 interface Props {
   title?: string;
   description?: string;
-  /** Direction review only. Remove once a direction is picked. */
-  direction?: 'a' | 'b' | 'c';
-  /** Hide the top nav (direction C puts the name in its rail). */
-  bareNav?: boolean;
 }
 
-const { title = site.title, description = site.description, direction = 'a', bareNav = false } = Astro.props;
+const { title = site.title, description = site.description } = Astro.props;
 const year = new Date().getFullYear();
+const dev = import.meta.env.DEV;
 ---
 
 <!doctype html>
-<html lang="en" data-direction={direction}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f8f6" />
+    {
+      dev && (
+        <script is:inline>
+          try {
+            var l = localStorage.getItem('labels');
+            if (l) document.documentElement.dataset.labels = l;
+          } catch (e) {}
+        </script>
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {
-      !bareNav && (
-        <header class="site-nav">
-          <a class="site-nav__name" href="/">
-            {site.name}
-          </a>
-          <nav aria-label="Main">
-            <ul class="site-nav__links">
-              <li><a href="/#work">Work</a></li>
-              <li><a href="/about">About</a></li>
-              <li><a href={`mailto:${contact.email}`}>Email</a></li>
-            </ul>
-          </nav>
-        </header>
-      )
-    }
+    <header class="site-nav">
+      <a class="site-nav__home" href="/">
+        <span class="site-nav__badge" aria-hidden="true">SL</span>
+        <span class="site-nav__name">{site.name}</span>
+      </a>
+      <a class="site-nav__cta" href={navCta.href}>{navCta.label}</a>
+    </header>
+
     <slot />
+
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <p>© {year} {site.name}, {site.location}</p>
-        <p>Built in Astro</p>
+        <p>© {year} {site.name} · {site.location}</p>
+        <p class="label">Built in Astro</p>
       </div>
     </footer>
+
+    {
+      dev && (
+        <div class="dev-toggle" role="group" aria-label="Label style (dev only)">
+          <span>Labels</span>
+          <button type="button" data-set="">Sentence</button>
+          <button type="button" data-set="mono">Mono caps</button>
+        </div>
+      )
+    }
+    {
+      dev && (
+        <script is:inline>
+          document.querySelectorAll('.dev-toggle button').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var v = b.dataset.set;
+              if (v) document.documentElement.dataset.labels = v;
+              else delete document.documentElement.dataset.labels;
+              try { localStorage.setItem('labels', v); } catch (e) {}
+            });
+          });
+        </script>
+      )
+    }
   </body>
 </html>
 
 <style>
   .site-nav {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: var(--sp-4);
     max-width: calc(var(--page-max) + 2 * var(--gutter));
     margin: 0 auto;
     padding: var(--sp-5) var(--gutter);
-    font-size: var(--fs-sm);
   }
 
-  :global([data-direction='b']) .site-nav {
-    max-width: calc(var(--page-max) + 2 * var(--gutter));
+  .site-nav__home {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+
+  .site-nav__badge {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--c-ink);
+    color: var(--c-bg);
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.02em;
   }
 
   .site-nav__name {
-    color: var(--c-ink);
+    font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
-    text-decoration: none;
   }
 
-  .site-nav__links {
-    display: flex;
-    gap: var(--sp-5);
-  }
-
-  .site-nav__links a {
-    color: var(--c-ink-2);
-    text-decoration: none;
-  }
-
-  .site-nav__links a:hover {
+  .site-nav__cta {
+    padding: var(--sp-2) var(--sp-4);
+    border: 1px solid var(--c-line-strong);
+    border-radius: 999px;
+    background: var(--c-surface);
     color: var(--c-ink);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color var(--dur) var(--ease);
   }
 
-  :global([data-direction='a']) .site-nav {
-    max-width: calc(var(--measure) + 2 * var(--gutter));
+  .site-nav__cta:hover {
+    border-color: var(--c-ink);
   }
 
   .site-footer {
@@ -118,7 +155,32 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--c-line);
   }
 
-  :global([data-direction='a']) .site-footer {
-    max-width: calc(var(--measure) + 2 * var(--gutter));
+  .dev-toggle {
+    position: fixed;
+    right: var(--sp-4);
+    bottom: var(--sp-4);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3);
+    border-radius: 999px;
+    background: var(--c-ink);
+    color: var(--c-bg);
+    font-size: var(--fs-xs);
+  }
+
+  .dev-toggle button {
+    padding: var(--sp-1) var(--sp-3);
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .dev-toggle button:hover {
+    background: rgb(255 255 255 / 0.15);
   }
 </style>

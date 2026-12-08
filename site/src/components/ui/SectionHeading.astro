@@ -1,5 +1,5 @@
 ---
-/** Small, quiet section heading. One level below the intro, never louder than the work. */
+/** Section heading. One size for every section so the lower page stays calm. */
 interface Props {
   id: string;
 }
@@ -11,14 +11,10 @@ const { id } = Astro.props;
   .section-heading {
     margin-bottom: var(--sp-6);
     font-family: var(--font-display);
-    font-size: var(--fs-lg);
-    font-weight: var(--fw-semibold);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
     letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
     scroll-margin-top: var(--sp-6);
-  }
-
-  :global([data-direction='b']) .section-heading {
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-medium);
   }
 </style>

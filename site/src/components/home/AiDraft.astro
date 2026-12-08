@@ -1,29 +1,27 @@
 ---
 /**
- * Draft slot for Sam's short first-person piece on AI.
- * Renders nothing unless drafts are shown, so production never ships placeholder copy.
+ * AI section. Sam will write a short first-person piece on AI for people and technology.
+ * Until then: a draft slot that shows in local dev (so the page rhythm is visible)
+ * and renders nothing in production, so the live site never ships placeholder copy.
  */
-import SectionHeading from '../ui/SectionHeading.astro';
 import { ai } from '../../data/home';
-interface Props {
-  show?: boolean;
-}
-const show = (Astro.props.show ?? import.meta.env.PUBLIC_SHOW_DRAFTS === 'true') && ai.draft;
+const showDraft = ai.draft && (import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === 'true');
 const ready = !ai.draft && ai.body.length > 0;
 ---
 {
   ready && (
     <section class="ai" aria-labelledby="ai">
-      <SectionHeading id="ai">{ai.heading}</SectionHeading>
+      <h2 class="ai__heading" id="ai">{ai.heading}</h2>
       {ai.body.map((p) => <p class="ai__p">{p}</p>)}
     </section>
   )
 }
 {
-  show && (
+  showDraft && (
     <section class="ai ai--draft" aria-label="Draft: AI section">
-      <p class="ai__draft-label">Draft slot: AI section</p>
-      <p class="ai__draft-note">Sam's short first-person piece on AI for people and technology goes here. Hidden on the live site until it's written.</p>
+      <p class="ai__draft-label label">Draft slot, dev only</p>
+      <p class="ai__draft-title">AI section</p>
+      <p class="ai__draft-note">Your short first-person piece on AI for people and technology goes here. Hidden on the live site until it's written.</p>
     </section>
   )
 }

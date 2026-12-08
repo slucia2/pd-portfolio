@@ -53,8 +53,10 @@ export interface WorkItem {
   media:
     | { kind: 'desktop'; src: string; alt: string; width: number; height: number }
     | { kind: 'phones'; screens: { src: string; alt: string }[] };
-  /** Soft tint behind the screenshot, from the Figma cards. */
+  /** Card fill, from the Figma v7 cards. */
   tint: 'yellow' | 'blue' | 'lavender';
+  /** First item renders as the full-width feature card. */
+  feature?: boolean;
 }
 
 export const work: WorkItem[] = [
@@ -81,6 +83,7 @@ export const work: WorkItem[] = [
       height: 1698,
     },
     tint: 'yellow',
+    feature: true,
   },
   {
     slug: 'site-architecture',
@@ -139,7 +142,7 @@ export const experience: ExperienceItem[] = [
   {
     org: 'ClaimRunner',
     years: '2026 – now',
-    roles: [{ title: 'Co-founder and design lead' }],
+    roles: [{ title: 'Founding product designer' }],
     summary: 'LLM-guided small claims filing, broken into 5 guided phases. Built the first signup funnel.',
     href: 'https://www.claimrunner.ai/',
   },
@@ -179,6 +182,9 @@ export const ai = {
   heading: 'On AI',
   body: [] as string[],
 };
+
+/** Nav call to action (v7: "Let's work together"). */
+export const navCta = { label: "Let's work together", href: '#contact' };
 
 export interface ProcessStep {
   hat: string;
@@ -229,7 +235,7 @@ export interface BuildItem {
 export const builds: BuildItem[] = [
   {
     name: 'ClaimRunner',
-    kind: 'AI startup, founding designer',
+    kind: 'AI startup · Founding designer',
     summary: 'LLM-guided small claims filing, 0→1, on a founding team.',
     href: 'https://www.claimrunner.ai/',
     external: true,
@@ -271,7 +277,6 @@ export const builds: BuildItem[] = [
 
 export const contact = {
   heading: "Let's build something people can actually get through.",
-  availability: 'Open to product design roles, full-time or contract. Seattle or remote.',
   email: 'samuel.d.lucia@gmail.com',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/samlucia' },

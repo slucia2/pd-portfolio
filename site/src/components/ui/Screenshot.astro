@@ -1,30 +1,21 @@
 ---
 /**
- * Real product screenshot in a soft tinted frame.
- * desktop: one wide shot, bleeding off the bottom of the frame.
- * phones: a row of phone screens, middle one raised.
+ * Real product screenshot, placed inside a work card.
+ * desktop: one wide shot that bleeds off the card's bottom-right corner.
+ * phones: a row of phone screens, middle one raised, bleeding off the bottom.
  */
 import type { WorkItem } from '../../data/home';
 interface Props {
   media: WorkItem['media'];
-  tint?: WorkItem['tint'] | 'neutral';
   eager?: boolean;
 }
-const { media, tint = 'neutral', eager = false } = Astro.props;
+const { media, eager = false } = Astro.props;
 const loading = eager ? 'eager' : 'lazy';
 ---
-<div class={`shot shot--${media.kind} shot--${tint}`}>
+<div class={`shot shot--${media.kind}`}>
   {
     media.kind === 'desktop' ? (
-      <img
-        class="shot__desktop"
-        src={media.src}
-        alt={media.alt}
-        width={media.width}
-        height={media.height}
-        loading={loading}
-        decoding="async"
-      />
+      <img class="shot__desktop" src={media.src} alt={media.alt} width={media.width} height={media.height} loading={loading} decoding="async" />
     ) : (
       <div class="shot__phones">
         {media.screens.map((s) => (
@@ -39,47 +30,36 @@ const loading = eager ? 'eager' : 'lazy';
   .shot {
     position: relative;
     overflow: hidden;
-    border-radius: var(--radius-lg);
-    aspect-ratio: 16 / 10;
   }
-
-  .shot--yellow { background: var(--c-tint-yellow); }
-  .shot--blue { background: var(--c-tint-blue); }
-  .shot--lavender { background: var(--c-tint-lavender); }
-  .shot--neutral { background: var(--c-tint-neutral); }
 
   .shot__desktop {
     position: absolute;
-    left: 7%;
-    top: 9%;
-    width: 93%;
-    height: auto;
+    left: 0;
+    top: 0;
+    width: 100%;
     max-width: none;
+    height: auto;
     border-radius: var(--radius-md) 0 0 0;
     box-shadow: var(--shadow-shot);
   }
 
   .shot__phones {
     position: absolute;
-    inset: 9% 0 0;
+    inset: 0;
     display: flex;
     justify-content: center;
-    gap: 4%;
+    gap: 5%;
   }
 
   .shot__phone {
-    width: 26%;
+    width: 28%;
     height: auto;
     align-self: flex-start;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     box-shadow: var(--shadow-shot);
   }
 
-  .shot__phone:nth-child(2) {
-    margin-top: -3%;
-  }
-
   .shot__phone:not(:nth-child(2)) {
-    margin-top: 5%;
+    margin-top: 8%;
   }
 </style>

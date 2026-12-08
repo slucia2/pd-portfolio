@@ -1,13 +1,8 @@
 ---
 import InlineText from '../ui/InlineText.astro';
 import { intro, site } from '../../data/home';
-interface Props {
-  /** Show the name as a visible heading (direction C rail). */
-  showName?: boolean;
-}
-const { showName = false } = Astro.props;
 ---
 <section class="intro" aria-labelledby="intro-name">
-  <h1 id="intro-name" class={showName ? 'intro__name' : 'visually-hidden'}>{site.name}</h1>
+  <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
   {intro.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
 </section>

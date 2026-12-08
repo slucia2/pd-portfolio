@@ -5,16 +5,15 @@ interface Props {
 }
 const { color } = Astro.props;
 ---
-<span class={`hat hat--${color}`}><slot /></span>
+<span class={`hat hat--${color} label`}><slot /></span>
 
 <style>
   .hat {
     display: inline-block;
+    justify-self: start;
     padding: 0.125rem var(--sp-2);
     border-radius: var(--radius-sm);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-medium);
-    line-height: 1.5;
+    font-weight: var(--fw-semibold);
   }
   .hat--blue { background: var(--c-hat-blue-bg); color: var(--c-hat-blue-ink); }
   .hat--purple { background: var(--c-hat-purple-bg); color: var(--c-hat-purple-ink); }

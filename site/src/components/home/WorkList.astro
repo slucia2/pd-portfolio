@@ -5,32 +5,32 @@ import { work } from '../../data/home';
 ---
 <section class="work" aria-labelledby="work">
   <SectionHeading id="work">Selected work</SectionHeading>
-  <ol class="work__list">
+  <ul class="work__grid">
     {
       work.map((w, i) => (
-        <li class="work__item">
-          <a class="work__media" href={w.href} tabindex="-1" aria-hidden="true">
-            <Screenshot media={w.media} tint={w.tint} eager={i === 0} />
-          </a>
-          <div class="work__text">
-            <h3 class="work__title">
-              <a href={w.href}>{w.title}</a>
-            </h3>
-            <p class="work__meta">
-              {w.role}, {w.org}, {w.years}
+        <li class:list={['work-card', `work-card--${w.tint}`, { 'work-card--feature': w.feature }]}>
+          <div class="work-card__text">
+            <p class="work-card__meta label">
+              {w.org} · {w.years} · {w.role}
             </p>
-            <p class="work__summary">{w.summary}</p>
-            <dl class="work__metrics">
+            <h3 class="work-card__title">
+              <a class="work-card__link" href={w.href}>{w.title}</a>
+            </h3>
+            <p class="work-card__summary">{w.summary}</p>
+            <dl class="work-card__metrics">
               {w.metrics.map((m) => (
-                <div class="work__metric">
+                <div class="work-card__metric">
                   <dt>{m.label}</dt>
                   <dd>{m.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
+          <div class="work-card__media">
+            <Screenshot media={w.media} eager={i === 0} />
+          </div>
         </li>
       ))
     }
-  </ol>
+  </ul>
 </section>

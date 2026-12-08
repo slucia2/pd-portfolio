@@ -8,12 +8,13 @@ import { experience } from '../../data/home';
     {
       experience.map((e) => (
         <li class="exp__item">
-          <p class="exp__years">{e.years}</p>
+          <p class="exp__years label">{e.years}</p>
           <div class="exp__who">
             <h3 class="exp__org">
               {e.href ? (
                 <a class="link link--quiet" href={e.href} target="_blank" rel="noopener noreferrer">
                   {e.org}
+                  <span class="visually-hidden"> (opens in a new tab)</span>
                 </a>
               ) : (
                 e.org
@@ -23,7 +24,7 @@ import { experience } from '../../data/home';
               {e.roles.map((r) => (
                 <li>
                   {r.title}
-                  {r.years && <span class="exp__role-years">{r.years}</span>}
+                  {r.years && <span class="exp__role-years"> · {r.years}</span>}
                 </li>
               ))}
             </ul>

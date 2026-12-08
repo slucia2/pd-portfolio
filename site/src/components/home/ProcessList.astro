@@ -9,10 +9,8 @@ import { process } from '../../data/home';
     {
       process.map((s, i) => (
         <li class="process__step">
-          <p class="process__head">
-            <span class="process__num" aria-hidden="true">{i + 1}</span>
-            <Hat color={s.hatColor}>{s.hat}</Hat>
-          </p>
+          <span class="process__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <Hat color={s.hatColor}>{s.hat}</Hat>
           <h3 class="process__title">{s.title}</h3>
           <p class="process__body">{s.body}</p>
         </li>
