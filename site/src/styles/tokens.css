@@ -20,13 +20,10 @@
   --c-brand-ink: #165fcc;   /* brand blue for text and filled labels (5.6:1 on bg, white on it 5.9:1) */
   --c-brand-soft: #e3eefe;  /* tint behind brand elements */
 
-  /* Color: work cards. Each case study keeps its own color (v7), softened so they sit
-     beside the logo blue. Text on them is navy, not black. All AA. */
-  --c-card-gold: #f7e2a6;     /* Enterprise Permissions */
-  --c-card-sky: #d9e8fb;      /* Site Architecture */
-  --c-card-lilac: #e6e0f8;    /* ScamRanger */
-  --c-navy: #0f2c55;
-  --c-navy-2: #34507a;
+  /* Color: work cards in each client's own color, white text (all AA). */
+  --c-card-magenta: #c8006a;  /* T-Mobile, Enterprise Permissions */
+  --c-card-charcoal: #2a2d33; /* T-Mobile, Site Architecture */
+  --c-card-indigo: #3a2a8c;   /* ScamRanger */
 
   /* Color: quiet surfaces */
   --c-card-grey: #eceeec;   /* build cards */

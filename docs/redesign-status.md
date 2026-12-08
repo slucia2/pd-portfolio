@@ -21,7 +21,8 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 - Tokens: `site/src/styles/tokens.css`. Base styles: `base.css`. Home layout: `home.css`.
 - Type: Plus Jakarta Sans only for section headings, work card titles, the contact line and the intro greeting. Inter for everything else, including metrics, labels and names inside lists. Sam found mixed fonts inside a section jarring, so keep to this rule.
 - Color: logo blue `--c-brand` (#1f79fa) for the logo, star, focus rings and selections. `--c-brand-ink` (#165fcc) for blue text. Links in body copy are quiet ink with a grey underline, not blue (Sam didn't want the intro pulling the first click).
-- Work cards keep their own colors per case study (gold, sky, lilac), softened, with navy text. Sam rejected an all-blue card set and black text on color.
+- Work cards follow Sam's reference (Sam's Club / Tinder / North Face style): each card in the client's color (T-Mobile magenta, charcoal, ScamRanger indigo), white text, client logo on top, dot texture, no meta line with middle dots. Metrics only on the feature card. Sam rejected an all-blue card set, pastel cards with dark text, and dotted meta lines.
+- Experience: compact rows (logo, name, role, dates). Hover with a mouse, or click/tap, opens the summary and a link to the company site. Education sits below in the same compact style.
 - Components: `site/src/components/ui/` (Logo, Screenshot covers, Selection, Hat, SectionHeading, InlineText) and `site/src/components/home/`.
 - Logo: `ui/Logo.astro`, inline SVG from Figma node 262:2. The star is its own group (`.logo__star`).
 

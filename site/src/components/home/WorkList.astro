@@ -10,21 +10,24 @@ import { work } from '../../data/home';
       work.map((w, i) => (
         <li class:list={['work-card', `work-card--${w.tint}`, { 'work-card--feature': w.feature }]}>
           <div class="work-card__text">
-            <p class="work-card__meta label">
-              {w.org} · {w.years} · {w.role}
+            <p class="work-card__client">
+              <img src={w.client.logo} alt={w.client.showName ? '' : w.client.name} class:list={{ 'is-wordmark': !w.client.showName }} />
+              {w.client.showName && <span>{w.client.name}</span>}
             </p>
             <h3 class="work-card__title">
               <a class="work-card__link" href={w.href}>{w.title}</a>
             </h3>
             <p class="work-card__summary">{w.summary}</p>
-            <dl class="work-card__metrics">
-              {w.metrics.map((m) => (
-                <div class="work-card__metric">
-                  <dt>{m.label}</dt>
-                  <dd>{m.value}</dd>
-                </div>
-              ))}
-            </dl>
+            {w.feature && (
+              <dl class="work-card__metrics">
+                {w.metrics.map((m) => (
+                  <div class="work-card__metric">
+                    <dt>{m.label}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
           <div class="work-card__media">
             <Screenshot media={w.media} eager={i === 0} />

@@ -79,8 +79,10 @@ export interface WorkItem {
     | { kind: 'stack'; front: Shot; detail: Shot; back: Shot }
     | { kind: 'image'; shot: Shot }
     | { kind: 'fan'; screens: [Shot, Shot, Shot] };
-  /** Card fill: each case study keeps its own color. */
-  tint: 'gold' | 'sky' | 'lilac';
+  /** Card fill: each case study in its own client color, white text on all. */
+  tint: 'magenta' | 'charcoal' | 'indigo';
+  /** Client logo shown at the top of the card, in white. */
+  client: { logo: string; name: string; showName?: boolean };
   /** First item renders as the full-width feature card. */
   feature?: boolean;
 }
@@ -112,7 +114,8 @@ export const work: WorkItem[] = [
       detail: { src: '/images/enterprise-permissions/ep-home-stack-detail.png', alt: '', width: 0, height: 0 },
       back: { src: '/images/enterprise-permissions/ep-home-stack-back.png', alt: '', width: 0, height: 0 },
     },
-    tint: 'gold',
+    tint: 'magenta',
+    client: { logo: '/images/logos/tmobile-t-white.svg', name: 'T-Mobile', showName: true },
     feature: true,
   },
   {
@@ -137,7 +140,8 @@ export const work: WorkItem[] = [
         height: 908,
       },
     },
-    tint: 'sky',
+    tint: 'charcoal',
+    client: { logo: '/images/logos/tmobile-t-white.svg', name: 'T-Mobile', showName: true },
   },
   {
     slug: 'scamranger',
@@ -157,7 +161,8 @@ export const work: WorkItem[] = [
         { src: '/images/scamranger/onb-paywall.png', alt: 'ScamRanger onboarding plan screen', width: 402, height: 874 },
       ],
     },
-    tint: 'lilac',
+    tint: 'indigo',
+    client: { logo: '/images/logos/scamranger.svg', name: 'ScamRanger by Rangers AI' },
   },
 ];
 
