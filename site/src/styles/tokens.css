@@ -52,6 +52,7 @@
   --fs-sm: 0.9375rem;   /* 15 secondary body */
   --fs-md: 1rem;        /* 16 body */
   --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);  /* 18–22 intro */
+  --fs-intro: clamp(1.25rem, 1rem + 1vw, 1.75rem); /* 20–28 home intro: larger so the short intro fills the header */
   --fs-xl: 1.5rem;      /* 24 card titles */
   --fs-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);       /* 28–36 section headings, feature title */
   --fs-3xl: clamp(2.25rem, 1.5rem + 2.6vw, 3rem);        /* 36–48 metrics */
@@ -82,7 +83,8 @@
   --sp-10: 8rem;
 
   /* Layout */
-  --measure: 46rem;          /* intro column, ~735px like v7 */
+  --measure: 46rem;          /* reading column, ~735px like v7 */
+  --measure-intro: 54rem;    /* home intro at the larger size, ~70 characters a line */
   --page-max: 75rem;         /* 1200, v7 content width */
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
   --section-gap: clamp(4.5rem, 3rem + 5vw, 8rem);

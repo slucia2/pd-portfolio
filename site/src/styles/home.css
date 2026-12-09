@@ -17,12 +17,12 @@
 .intro {
   display: grid;
   gap: var(--sp-5);
-  max-width: var(--measure);
+  max-width: var(--measure-intro);
 }
 
 .intro__p {
   color: var(--c-ink-2);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-intro);
   line-height: var(--lh-intro);
   text-wrap: pretty;
 }

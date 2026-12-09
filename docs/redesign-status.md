@@ -44,7 +44,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 0b. How I work: back to Sam's v7 lines minus the résumé numbers. Sam may rewrite as fuller prose; my earlier prose draft read too AI.
 0. Positioning: Sam has an external content and positioning audit (saved in the claude.ai project as `claude/positioning-audit-2026-12.md`). It's context for headline, CTAs, capabilities, project order and SEO. Not applied yet; evaluate it critically, don't implement wholesale.
 
-1. Intro (Dec 9): Sam's new two-paragraph intro is in, with the opening sentence set heavier in full ink (`intro.lead`). ClaimRunner stays first. Footer is Sam's new "Working on a complex product or problem?" block with a "Let's work together" button (mailto) and a "View resume" link that appears once the PDF exists.
+1. Intro (Dec 9): Sam's intro is in (Master's line moved out; it fits the About page), larger type on a wider column so the short intro fills the header, with the opening sentence set heavier in full ink (`intro.lead`). ClaimRunner stays first. Footer is Sam's new "Working on a complex product or problem?" block with a "Let's work together" button (mailto) and a "View resume" link that appears once the PDF exists.
 2. Resume PDF: Sam wants no phone number on the public PDF. Waiting on a version without it for `site/public/resume.pdf`. The menu label is now "Resume" (no accents).
 3. How I work: Sam to rewrite the draft prose in his words.
 4. Experience section: Sam says "not terrible" but doesn't love it. Worth another pass.

@@ -37,7 +37,7 @@ export const intro: { lead: Inline[]; paragraphs: Inline[][] } = {
       ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
     ],
     [
-      "I'm pursuing my Master's in Information Management at the University of Washington. Lately, I've been exploring human-AI teaming and how AI changes what we need to know and how we learn.",
+      "Lately, I've been exploring human-AI teaming and how AI changes what we need to know and how we learn.",
     ],
   ],
 };
