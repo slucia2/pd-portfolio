@@ -38,12 +38,6 @@
   font-weight: var(--fw-semibold);
 }
 
-/* Side links: only used by header option D while comparing. */
-.intro__nav,
-.intro__card {
-  display: none;
-}
-
 .intro .link {
   color: var(--c-ink);
   text-decoration-color: var(--c-line-strong);

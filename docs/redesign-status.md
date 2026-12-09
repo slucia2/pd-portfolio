@@ -54,3 +54,9 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 7. Before the PR: run a fresh-eyes review against this checklist and fix what it finds:
    responsive down to 360px, AA contrast and visible focus, consistent type and spacing, no placeholder content in a production build, copy follows the writing rules.
 8. PR description should list the small calls made along the way (see commit messages on this branch).
+
+
+### Dec 9, later: header and intro reworked with review
+- Header options A, B, C, D and the old E (links, key facts, profile card) were removed at Sam's request. The dev panel offers Current and "E. Statement and bio (Jenny/Drew style)".
+- New E follows jennywen.ca and drewhansen.design: one left column, the lead as a bold display statement (`--fs-display`), then Sam's two paragraphs as lighter body (`--fs-lg`, ink-2, `--measure-bio`). Reviewed by independent subagents against measured captures of both references.
+- Intro animation runs strictly in order: one spin in with the greeting, the greeting fades out, a brief pause, then the star makes one full turn while travelling straight to the logo and stops on landing, then the page fades in. About 2.6s. Frame-sampled by a reviewer: lands within 0.01px, skip and reduced motion clean, 8s safety net so the page never stays hidden.

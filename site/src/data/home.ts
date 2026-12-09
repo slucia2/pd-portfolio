@@ -42,18 +42,6 @@ export const intro: { lead: Inline[]; paragraphs: Inline[][] } = {
   ],
 };
 
-/**
- * At-a-glance facts for header option E: only what a recruiter scans for
- * (availability, location, schooling) plus resume and contact. Role history is in the intro.
- */
-export const profile = {
-  rows: [
-    { label: 'Open to', value: 'Product, design, and consulting roles' },
-    { label: 'Based in', value: 'Seattle, WA' },
-    { label: 'Studying', value: 'M.S. Information Management, UW' },
-  ],
-};
-
 export interface Metric {
   value: string;
   label: string;

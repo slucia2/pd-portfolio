@@ -3,134 +3,42 @@
  * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
  */
 
-/* Header directions (from the fresh-eyes review). Current = run-in lead at --fs-intro. */
-
-/* A. Statement lead: lead on its own in the display font, body smaller below. */
-:root[data-sx-header='statement'] .home { padding-top: var(--sp-7); }
-:root[data-sx-header='statement'] .intro { max-width: none; gap: var(--sp-5); }
-:root[data-sx-header='statement'] .intro__first > p { display: block; }
-:root[data-sx-header='statement'] .intro__lead {
-  max-width: 36rem;
+/* Header option E: statement and bio, after jennywen.ca and drewhansen.design.
+   One left column on the page gutter, one jump in scale: the lead as a bold display
+   statement, then Sam's two paragraphs as plain body in the lighter ink. */
+:root[data-sx-header='card'] .home { padding-top: var(--sp-6); }
+/* Statement gets the wider intro measure, the bio the narrower one (like Drew's). */
+:root[data-sx-header='card'] .intro {
+  max-width: var(--measure-intro);
+  gap: 0;
+}
+:root[data-sx-header='card'] .intro__first { display: contents; }
+:root[data-sx-header='card'] .intro__first > p { display: block; }
+:root[data-sx-header='card'] .intro__lead {
+  color: var(--c-ink);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  font-size: var(--fs-display); /* one step above section headings and card titles */
   font-weight: var(--fw-bold);
-  line-height: 1.15;
-  letter-spacing: var(--tracking-display);
-}
-:root[data-sx-header='statement'] .intro__p {
-  max-width: var(--measure);
-  font-size: var(--fs-lg);
-}
-:root[data-sx-header='statement'] .intro__first .intro__p { margin-top: var(--sp-5); }
-
-/* B. Quiet bio: everything at body-large, bigger logo, more air above. */
-:root[data-sx-header='quiet'] .home { padding-top: var(--sp-9); }
-:root[data-sx-header='quiet'] .intro { max-width: var(--measure); }
-:root[data-sx-header='quiet'] :is(.intro__first, .intro__p) { font-size: var(--fs-lg); }
-:root[data-sx-header='quiet'] .site-nav .logo { height: 2.25rem; }
-:root[data-sx-header='quiet'] .intro + .work { margin-top: calc(var(--sp-7) - var(--section-gap)); }
-
-/* Smaller section headings, so the intro is the top level (goes with A and B). */
-:root:is([data-sx-header='statement'], [data-sx-header='quiet'], [data-sx-header='split']) .section-heading {
-  font-size: var(--fs-xl);
-}
-
-/* C. Split: lead left, body right, lined up with the nav and the work grid. */
-@media (min-width: 64rem) {
-  :root[data-sx-header='split'] .intro {
-    grid-template-columns: 7fr 5fr;
-    column-gap: var(--sp-7);
-    row-gap: var(--sp-4);
-    max-width: none;
-    align-items: start;
-  }
-  :root[data-sx-header='split'] .intro__first { display: contents; }
-  :root[data-sx-header='split'] .intro__first > p { display: block; }
-  :root[data-sx-header='split'] .intro__lead { grid-column: 1; grid-row: 1 / span 3; }
-  :root[data-sx-header='split'] .intro__p {
-    grid-column: 2;
-    font-size: var(--fs-md);
-    line-height: var(--lh-body);
-  }
-}
-:root[data-sx-header='split'] .intro__lead {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
-  font-weight: var(--fw-bold);
-  line-height: 1.15;
-  letter-spacing: var(--tracking-display);
-}
-@media (max-width: 63.99rem) {
-  :root[data-sx-header='split'] .intro__first > p { display: block; }
-  :root[data-sx-header='split'] .intro__first .intro__p { margin-top: var(--sp-5); font-size: var(--fs-lg); }
-  :root[data-sx-header='split'] .intro__p { font-size: var(--fs-lg); }
-}
-
-/* D and E. Even split: the lead alone on the left; the supporting paragraphs on the right,
-   then either short links (D) or a few at-a-glance facts (E). */
-:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__first > p { display: block; }
-:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__lead {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
-  font-weight: var(--fw-bold);
-  line-height: 1.15;
+  line-height: var(--lh-tight); /* display size wants tight leading; snug read gappy at 48px */
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
-:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__p {
-  font-size: var(--fs-md);
-  line-height: var(--lh-body);
+:root[data-sx-header='card'] .intro__lead .link { text-decoration-color: var(--c-ink-3); }
+:root[data-sx-header='card'] .intro__p {
+  color: var(--c-ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-regular);
+  max-width: var(--measure-bio);
+  line-height: var(--lh-intro);
+  text-wrap: wrap; /* 'pretty' was pulling words down and leaving ragged mid-paragraph lines */
+  margin-top: var(--sp-4);
 }
-:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__first .intro__p { margin-top: var(--sp-5); }
-:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .section-heading { font-size: var(--fs-xl); }
+:root[data-sx-header='card'] .intro__first .intro__p { margin-top: var(--sp-5); }
+:root[data-sx-header='card'] .intro__p .link { color: var(--c-ink); font-weight: var(--fw-regular); }
 
-:root[data-sx-header='splitnav'] .intro__nav { display: block; }
-:root:is([data-sx-header='splitnav'], [data-sx-header='card']) :is(.intro__nav ul, .intro__card-links) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  font-size: var(--fs-sm);
-}
-:root:is([data-sx-header='splitnav'], [data-sx-header='card']) :is(.intro__nav, .intro__card-links) a {
-  color: var(--c-ink);
-  font-weight: var(--fw-medium);
-  text-decoration: underline;
-  text-decoration-color: var(--c-line-strong);
-  text-underline-offset: 0.18em;
-}
-
-:root[data-sx-header='card'] .intro__card {
-  display: grid;
-  gap: var(--sp-4);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--c-line);
-  font-size: var(--fs-sm);
-}
-:root[data-sx-header='card'] .intro__card dl {
-  display: grid;
-  gap: var(--sp-2);
-}
-:root[data-sx-header='card'] .intro__card dl > div {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: var(--sp-3);
-}
-:root[data-sx-header='card'] .intro__card dt { color: var(--c-ink-3); }
-:root[data-sx-header='card'] .intro__card dd { color: var(--c-ink); }
-
-@media (min-width: 56rem) {
-  :root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--sp-9);
-    max-width: none;
-    align-items: start;
-  }
-  :root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__first { display: contents; }
-  :root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro > *,
-  :root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__first > * { grid-column: 2; }
-  :root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__lead { grid-column: 1; grid-row: 1 / span 4; }
-  :root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__first .intro__p { margin-top: 0; padding-top: var(--sp-2); }
-}
+/* Work shows sooner: one step less space between the bio and "Selected work". */
+:root[data-sx-header='card'] .intro + .work { margin-top: calc(var(--sp-6) - var(--section-gap)); }
 
 /* Quiet logo-blue accents. */
 :root:is([data-sx-blue='border'], [data-sx-blue='both']) .menu__button {

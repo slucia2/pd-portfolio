@@ -56,6 +56,7 @@
   --fs-xl: 1.5rem;      /* 24 card titles */
   --fs-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);       /* 28–36 section headings, feature title */
   --fs-3xl: clamp(2.25rem, 1.5rem + 2.6vw, 3rem);        /* 36–48 metrics */
+  --fs-display: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);  /* 30–48 home statement (header option E): one step above section headings */
   --fs-4xl: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem);       /* 40–72 contact line */
 
   --lh-tight: 1.08;
@@ -84,7 +85,8 @@
 
   /* Layout */
   --measure: 46rem;          /* reading column, ~735px like v7 */
-  --measure-intro: 54rem;    /* home intro at the larger size, ~70 characters a line */
+  --measure-intro: 54rem;
+  --measure-bio: 40rem;      /* intro bio paragraphs under the statement, ~65–70 characters a line */    /* home intro at the larger size, ~70 characters a line */
   --page-max: 75rem;         /* 1200, v7 content width */
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
   --section-gap: clamp(4.5rem, 3rem + 5vw, 8rem);
