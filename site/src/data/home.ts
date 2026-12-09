@@ -375,10 +375,7 @@ export const builds: BuildItem[] = [
 
 export const contact = {
   heading: 'Working on a complex product or problem?',
-  body: [
-    'I can help with enterprise products, information architecture, complex workflows, and exploring new applications of AI, from problem discovery through implementation.',
-    'Open to product, design, and consulting opportunities.',
-  ],
+  body: 'I can help with enterprise products, information architecture, complex workflows, and new applications of AI. Open to product, design, and consulting work.',
   cta: "Let's work together",
   /** Shown only once this file exists in site/public/. */
   resume: { label: 'View resume', href: '/resume.pdf' },

@@ -6,21 +6,19 @@ const hasResume = fs.existsSync(path.join(process.cwd(), 'public', contact.resum
 ---
 <section class="contact" aria-labelledby="contact">
   <h2 class="contact__line" id="contact">{contact.heading}</h2>
-  <div class="contact__body">
-    {contact.body.map((p) => <p>{p}</p>)}
-  </div>
-  <div class="contact__actions">
-    <a class="contact__cta" href={`mailto:${contact.email}`}>{contact.cta}</a>
+  <p class="contact__body">{contact.body}</p>
+  <ul class="contact__actions">
+    <li><a class="contact__cta" href={`mailto:${contact.email}`}>{contact.cta}</a></li>
     {
       hasResume && (
-        <a class="link contact__resume" href={contact.resume.href} target="_blank" rel="noopener noreferrer">
-          {contact.resume.label}
-        </a>
+        <li>
+          <a class="contact__ext" href={contact.resume.href} target="_blank" rel="noopener noreferrer">
+            {contact.resume.label}
+            <span class="visually-hidden"> (PDF, opens in a new tab)</span>
+          </a>
+        </li>
       )
     }
-  </div>
-  <ul class="contact__links">
-    <li><a class="link contact__email" href={`mailto:${contact.email}`}>{contact.email}</a></li>
     {
       contact.links.map((l) => (
         <li>

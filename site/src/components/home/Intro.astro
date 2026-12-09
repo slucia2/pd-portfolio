@@ -5,9 +5,9 @@ const [first, ...rest] = intro.paragraphs;
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
-  <p class="intro__p">
-    <strong class="intro__lead"><InlineText parts={intro.lead} /></strong>{' '}
-    <InlineText parts={first} />
-  </p>
+  <div class="intro__first">
+    <p class="intro__lead"><InlineText parts={intro.lead} /></p>{' '}
+    <p class="intro__p"><InlineText parts={first} /></p>
+  </div>
   {rest.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
 </section>

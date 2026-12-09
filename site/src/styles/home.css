@@ -20,6 +20,7 @@
   max-width: var(--measure-intro);
 }
 
+.intro__first,
 .intro__p {
   color: var(--c-ink-2);
   font-size: var(--fs-intro);
@@ -27,17 +28,22 @@
   text-wrap: pretty;
 }
 
+/* Lead sentence runs in at the start of the first paragraph. */
+.intro__first > p {
+  display: inline;
+}
+
 .intro__lead {
   color: var(--c-ink);
   font-weight: var(--fw-semibold);
 }
 
-.intro__p .link {
+.intro .link {
   color: var(--c-ink);
   text-decoration-color: var(--c-line-strong);
 }
 
-.intro__p .link:hover {
+.intro .link:hover {
   text-decoration-color: currentColor;
 }
 
@@ -602,27 +608,24 @@
 
 .contact {
   display: grid;
-  gap: var(--sp-6);
+  gap: var(--sp-4);
   padding-top: var(--sp-5);
 }
 
 .contact__line {
-  max-width: 15em;
   font-family: var(--font-display);
-  font-size: var(--fs-4xl);
+  font-size: var(--fs-2xl);
   font-weight: var(--fw-display);
-  letter-spacing: calc(var(--tracking-display) - 0.01em);
-  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-tight);
   text-wrap: balance;
 }
 
 .contact__body {
-  display: grid;
-  gap: var(--sp-3);
   max-width: var(--measure);
   color: var(--c-ink-2);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-intro);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
   text-wrap: pretty;
 }
 
@@ -631,15 +634,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-2);
 }
 
 .contact__cta {
   display: inline-flex;
   align-items: center;
-  padding: var(--sp-3) var(--sp-5);
+  padding: var(--sp-2) var(--sp-4);
   border-radius: 999px;
   background: var(--c-ink);
   color: var(--c-surface);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   text-decoration: none;
   transition: background-color var(--dur) var(--ease);
@@ -647,22 +652,6 @@
 
 .contact__cta:hover {
   background: var(--c-brand-ink);
-}
-
-.contact__resume {
-  font-weight: var(--fw-medium);
-}
-
-.contact__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--sp-3) var(--sp-6);
-}
-
-.contact__email {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-medium);
 }
 
 .contact__ext {
