@@ -1,8 +1,7 @@
 ---
 /**
  * Compact experience list. Each row shows logo, name, role and dates.
- * Hover (on devices with a mouse) or click/tap opens the row to show the summary
- * and a link to the company site.
+ * Click or tap a row (an accordion) to show the summary and a link to the company site.
  */
 import SectionHeading from '../ui/SectionHeading.astro';
 import { experience, education } from '../../data/home';
@@ -90,25 +89,15 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 </section>
 
 <script>
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // Click-to-open accordion. Each row opens and closes on its own; hover only tints the row.
   document.querySelectorAll<HTMLElement>('[data-exp]').forEach((row) => {
     const button = row.querySelector<HTMLButtonElement>('.exp-row__head')!;
     const panel = row.querySelector<HTMLElement>('.exp-row__panel')!;
-    let pinned = false;
-    const set = (open: boolean) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
       row.classList.toggle('is-open', open);
       panel.inert = !open;
-    };
-    button.addEventListener('click', () => {
-      pinned = !(button.getAttribute('aria-expanded') === 'true' && pinned);
-      set(pinned);
     });
-    if (canHover) {
-      row.addEventListener('mouseenter', () => set(true));
-      row.addEventListener('mouseleave', () => {
-        if (!pinned) set(false);
-      });
-    }
   });
 </script>
