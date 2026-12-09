@@ -56,7 +56,7 @@ export const cases: CaseStudy[] = [
     slug: 'site-architecture',
     no: 2,
     title: 'Site Architecture',
-    cartridgeLabel: 'NO.2 · 68% CUT',
+    cartridgeLabel: 'NO.2 · 67% CUT',
     cardMeta: 'T-MOBILE · 2024',
     description: 'Three platforms into one structure. 9K pages to 3K.',
     accent: '#5FA8E8',
