@@ -43,15 +43,14 @@ export const intro: { lead: Inline[]; paragraphs: Inline[][] } = {
 };
 
 /**
- * Profile card for header option E (key facts for a quick scan). Sam's resume facts.
+ * At-a-glance facts for header option E: only what a recruiter scans for
+ * (availability, location, schooling) plus resume and contact. Role history is in the intro.
  */
 export const profile = {
-  status: 'Open to product, design, and consulting work',
   rows: [
-    { label: 'Now', value: 'Co-founder, product design at ClaimRunner' },
-    { label: 'Before', value: 'Product designer and analyst at T-Mobile' },
-    { label: 'Studying', value: 'M.S. Information Management, UW' },
+    { label: 'Open to', value: 'Product, design, and consulting roles' },
     { label: 'Based in', value: 'Seattle, WA' },
+    { label: 'Studying', value: 'M.S. Information Management, UW' },
   ],
 };
 

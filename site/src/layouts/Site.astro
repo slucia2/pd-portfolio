@@ -139,8 +139,8 @@ const STAR =
                 <option value="statement">A. Statement lead</option>
                 <option value="quiet">B. Quiet bio</option>
                 <option value="split">C. Split</option>
-                <option value="splitnav">D. Split with side links</option>
-                <option value="card">E. Split with profile card</option>
+                <option value="splitnav">D. Even split with links</option>
+                <option value="card">E. Even split with key facts</option>
               </select>
             </label>
             <label>Blue accent
@@ -225,21 +225,24 @@ const STAR =
         const dx = to.left + to.width / 2 - (from.left + from.width / 2);
         const dy = to.top + to.height / 2 - (from.top + from.height / 2);
         const scale = to.width / from.width;
-        const TOTAL = 2500;
-        const FLY_AT = 0.6; // share of TOTAL when the glide starts
+        const TOTAL = 2100;
+        const HI_OUT_AT = 0.42; // "Hi, I'm Sam" fades before the star leaves
+        const FLY_AT = 0.5; // share of TOTAL when the glide starts
         const anim = flyer.animate(
           [
-            { offset: 0, opacity: 0, transform: 'translate(0, 0) scale(0.4) rotate(-90deg)', easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
-            { offset: 0.42, opacity: 1, transform: 'translate(0, 0) scale(1) rotate(150deg)', easing: 'linear' },
-            { offset: FLY_AT, opacity: 1, transform: 'translate(0, 0) scale(1) rotate(180deg)', easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
-            { offset: 1, opacity: 1, transform: `translate(${dx}px, ${dy}px) scale(${scale}) rotate(360deg)` },
+            { offset: 0, opacity: 0, transform: 'translate(0, 0) scale(0.4) rotate(-120deg)', easing: 'cubic-bezier(0.25, 0, 0.25, 1)' },
+            { offset: 0.32, opacity: 1, transform: 'translate(0, 0) scale(1) rotate(270deg)', easing: 'linear' },
+            { offset: FLY_AT, opacity: 1, transform: 'translate(0, 0) scale(1) rotate(360deg)', easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
+            { offset: 1, opacity: 1, transform: `translate(${dx}px, ${dy}px) scale(${scale}) rotate(540deg)` },
           ],
           { duration: TOTAL, fill: 'forwards' },
         );
+        const hiTimer = window.setTimeout(() => root.classList.add('intro-hi-out'), TOTAL * HI_OUT_AT);
         const timer = window.setTimeout(() => root.classList.add('intro-flying'), TOTAL * FLY_AT);
         anim.onfinish = finish;
         const skip = () => {
           window.clearTimeout(timer);
+          window.clearTimeout(hiTimer);
           anim.cancel();
           finish();
         };
@@ -417,10 +420,10 @@ const STAR =
     animation: intro-hi 700ms 400ms var(--ease) both;
   }
 
-  :global(.intro-flying) .intro-screen__hi {
+  :global(.intro-hi-out) .intro-screen__hi {
     opacity: 0;
     transform: translateY(-6px);
-    transition: opacity 400ms var(--ease), transform 400ms var(--ease);
+    transition: opacity 250ms var(--ease), transform 250ms var(--ease);
   }
 
   @keyframes intro-hi {
@@ -456,20 +459,23 @@ const STAR =
   /* The page rises in while the star is still gliding, one section after another,
      so there's no blank beat between the landing and the content. */
   :global(.intro-flying) :global(main > *) {
-    animation: page-in 900ms 250ms var(--ease) both;
+    animation: page-in 1000ms 200ms var(--ease) backwards;
   }
 
-  :global(.intro-flying) :global(main > *:nth-child(2)) { animation-delay: 400ms; }
-  :global(.intro-flying) :global(main > *:nth-child(3)) { animation-delay: 550ms; }
-  :global(.intro-flying) :global(main > *:nth-child(n + 4)) { animation-delay: 650ms; }
+  :global(.intro-flying) :global(main > *:nth-child(2)) { animation-delay: 340ms; }
+  :global(.intro-flying) :global(main > *:nth-child(3)) { animation-delay: 460ms; }
+  :global(.intro-flying) :global(main > *:nth-child(n + 4)) { animation-delay: 560ms; }
 
   :global(.intro-flying) .site-footer {
-    animation: page-in 900ms 650ms var(--ease) both;
+    animation: page-in 1000ms 560ms var(--ease) backwards;
   }
 
+  /* A soft top-to-bottom wipe: each section is revealed as it rises. Fill is backwards only,
+     so the clip is gone once it lands (shadows and overflow aren't cut off). */
   @keyframes page-in {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 100% 0); }
+    40% { opacity: 1; }
+    to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
   }
 
   /* Dev only: replay the intro */

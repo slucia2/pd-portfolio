@@ -23,9 +23,8 @@ const hasResume = fs.existsSync(path.join(process.cwd(), 'public', contact.resum
       <li><a href={`mailto:${contact.email}`}>Email</a></li>
     </ul>
   </nav>
-  {/* Profile card for header option E (dev comparison; hidden otherwise). */}
-  <aside class="intro__card" aria-label="Profile">
-    <p class="intro__status"><span class="intro__dot" aria-hidden="true"></span>{profile.status}</p>
+  {/* At-a-glance facts for header option E (dev comparison; hidden otherwise). */}
+  <aside class="intro__card" aria-label="At a glance">
     <dl>
       {profile.rows.map((r) => (
         <div>
