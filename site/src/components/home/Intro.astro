@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import InlineText from '../ui/InlineText.astro';
-import { intro, site, contact } from '../../data/home';
+import { intro, site, contact, profile } from '../../data/home';
 const [first, ...rest] = intro.paragraphs;
 const hasResume = fs.existsSync(path.join(process.cwd(), 'public', contact.resume.href));
 ---
@@ -23,4 +23,21 @@ const hasResume = fs.existsSync(path.join(process.cwd(), 'public', contact.resum
       <li><a href={`mailto:${contact.email}`}>Email</a></li>
     </ul>
   </nav>
+  {/* Profile card for header option E (dev comparison; hidden otherwise). */}
+  <aside class="intro__card" aria-label="Profile">
+    <p class="intro__status"><span class="intro__dot" aria-hidden="true"></span>{profile.status}</p>
+    <dl>
+      {profile.rows.map((r) => (
+        <div>
+          <dt>{r.label}</dt>
+          <dd>{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <ul class="intro__card-links">
+      {hasResume && <li><a href={contact.resume.href} target="_blank" rel="noopener noreferrer">Resume</a></li>}
+      <li><a href={contact.links[0].href} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href={`mailto:${contact.email}`}>Email</a></li>
+    </ul>
+  </aside>
 </section>

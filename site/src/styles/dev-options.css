@@ -69,16 +69,17 @@
 /* D. Split with side links: intro left (lead in display font), a vertical link list right. */
 :root[data-sx-header='splitnav'] .intro__nav { display: block; }
 :root[data-sx-header='splitnav'] .intro__first > p { display: block; }
-:root[data-sx-header='splitnav'] .intro__lead {
+:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__lead {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
   font-weight: var(--fw-bold);
   line-height: 1.15;
   letter-spacing: var(--tracking-display);
 }
-:root[data-sx-header='splitnav'] .intro__p { font-size: var(--fs-lg); }
-:root[data-sx-header='splitnav'] .intro__first .intro__p { margin-top: var(--sp-5); }
-:root[data-sx-header='splitnav'] .section-heading { font-size: var(--fs-xl); }
+:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__first > p { display: block; }
+:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__p { font-size: var(--fs-md); line-height: var(--lh-body); }
+:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .intro__first .intro__p { margin-top: var(--sp-4); }
+:root:is([data-sx-header='splitnav'], [data-sx-header='card']) .section-heading { font-size: var(--fs-xl); }
 :root[data-sx-header='splitnav'] .intro__nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -93,7 +94,7 @@
 :root[data-sx-header='splitnav'] .intro__nav a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 @media (min-width: 64rem) {
   :root[data-sx-header='splitnav'] .intro {
-    grid-template-columns: minmax(0, 1fr) 12rem;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     column-gap: var(--sp-9);
     max-width: none;
     align-items: start;
@@ -107,7 +108,62 @@
     border-left: 1px solid var(--c-line);
   }
   :root[data-sx-header='splitnav'] .intro__nav ul { flex-direction: column; }
-  :root[data-sx-header='splitnav'] .intro :is(.intro__first, .intro__p) { max-width: var(--measure); }
+}
+
+/* E. Split with a profile card: intro left, a small key-facts card right. */
+:root[data-sx-header='card'] .intro__card {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+}
+:root[data-sx-header='card'] .intro__status {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--c-ink);
+  font-weight: var(--fw-semibold);
+}
+:root[data-sx-header='card'] .intro__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--c-brand);
+}
+:root[data-sx-header='card'] .intro__card dl { display: grid; gap: var(--sp-2); }
+:root[data-sx-header='card'] .intro__card dl > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--c-line);
+}
+:root[data-sx-header='card'] .intro__card dt { color: var(--c-ink-3); }
+:root[data-sx-header='card'] .intro__card dd { color: var(--c-ink); }
+:root[data-sx-header='card'] .intro__card-links {
+  display: flex;
+  gap: var(--sp-5);
+}
+:root[data-sx-header='card'] .intro__card-links a {
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 0.18em;
+}
+@media (min-width: 64rem) {
+  :root[data-sx-header='card'] .intro {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: var(--sp-9);
+    max-width: none;
+    align-items: start;
+  }
+  :root[data-sx-header='card'] .intro > * { grid-column: 1; }
+  :root[data-sx-header='card'] .intro > .intro__card { grid-column: 2; grid-row: 1 / span 3; }
 }
 
 /* Quiet logo-blue accents. */

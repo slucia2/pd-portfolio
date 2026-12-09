@@ -39,7 +39,8 @@
 }
 
 /* Side links: only used by header option D while comparing. */
-.intro__nav {
+.intro__nav,
+.intro__card {
   display: none;
 }
 
