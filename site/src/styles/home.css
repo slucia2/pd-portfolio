@@ -533,17 +533,26 @@
   background: var(--c-surface);
   aspect-ratio: 3 / 2;
   box-shadow: var(--shadow-shot);
+  transition:
+    transform var(--dur-hover) var(--ease),
+    box-shadow var(--dur-hover) var(--ease);
 }
 
 .build__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--dur) var(--ease);
+  transition: transform var(--dur-hover) var(--ease);
 }
 
-.build:hover .build__thumb img {
-  transform: scale(1.02);
+/* Hover and keyboard focus: the card lifts, the shot zooms a little, the arrow nudges out. */
+.build:is(:hover, :focus-within) .build__thumb {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.build:is(:hover, :focus-within) .build__thumb img {
+  transform: scale(1.05);
 }
 
 .build__kind {
@@ -582,9 +591,15 @@
 }
 
 .build__ext {
+  display: inline-block;
   margin-left: 0.2em;
+  transition: transform var(--dur-hover) var(--ease);
   color: var(--c-ink-3);
   font-weight: var(--fw-regular);
+}
+
+.build:is(:hover, :focus-within) .build__ext {
+  transform: translate(2px, -2px);
 }
 
 .build__summary {

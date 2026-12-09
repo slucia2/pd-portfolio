@@ -97,8 +97,10 @@
   --radius-md: 14px;
   --radius-lg: 28px;
   --shadow-shot: 0 1px 2px rgb(26 31 34 / 0.08), 0 12px 32px -12px rgb(26 31 34 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(26 31 34 / 0.08), 0 20px 40px -14px rgb(26 31 34 / 0.38);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
+  --dur-hover: 320ms;
 }
