@@ -194,7 +194,7 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     org: 'ClaimRunner',
-    logo: { mark: 'CR' },
+    logo: { src: '/images/logos/claimrunner.png' },
     current: true,
     years: '2026 – now',
     roles: [{ title: 'Co-founder, product design' }],
