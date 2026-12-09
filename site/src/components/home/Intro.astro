@@ -1,8 +1,13 @@
 ---
 import InlineText from '../ui/InlineText.astro';
 import { intro, site } from '../../data/home';
+const [first, ...rest] = intro.paragraphs;
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
-  {intro.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
+  <p class="intro__p">
+    <strong class="intro__lead"><InlineText parts={intro.lead} /></strong>{' '}
+    <InlineText parts={first} />
+  </p>
+  {rest.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
 </section>

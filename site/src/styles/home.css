@@ -27,6 +27,11 @@
   text-wrap: pretty;
 }
 
+.intro__lead {
+  color: var(--c-ink);
+  font-weight: var(--fw-semibold);
+}
+
 .intro__p .link {
   color: var(--c-ink);
   text-decoration-color: var(--c-line-strong);
@@ -609,6 +614,43 @@
   letter-spacing: calc(var(--tracking-display) - 0.01em);
   line-height: 1.04;
   text-wrap: balance;
+}
+
+.contact__body {
+  display: grid;
+  gap: var(--sp-3);
+  max-width: var(--measure);
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-intro);
+  text-wrap: pretty;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.contact__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-surface);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.contact__cta:hover {
+  background: var(--c-brand-ink);
+}
+
+.contact__resume {
+  font-weight: var(--fw-medium);
 }
 
 .contact__links {

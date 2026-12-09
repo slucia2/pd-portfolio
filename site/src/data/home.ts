@@ -18,20 +18,29 @@ export const site = {
   location: 'Seattle, WA',
 };
 
-export const intro: Inline[][] = [
-  [
-    "Currently, I'm co-founder and design lead at ",
-    { text: 'ClaimRunner', href: 'https://www.claimrunner.ai/', external: true },
-    ', an AI guide for small claims court. Before that, I was a product designer and analyst at ',
-    { text: 'T-Mobile', nowrap: true },
-    ', where I helped bring our internal platform, Magenta Pulse, to life for every employee (',
-    { text: 'permissions', href: '/work/enterprise-permissions/' },
-    ', search, HR tools, and commissions).',
+/**
+ * Intro: `lead` is the opening sentence, set heavier in full ink as the start of the first paragraph.
+ * `paragraphs[0]` continues that paragraph; the rest are their own paragraphs.
+ */
+export const intro: { lead: Inline[]; paragraphs: Inline[][] } = {
+  lead: [
+    'From managing ',
+    { text: 'enterprise permissions', href: '/work/enterprise-permissions/' },
+    " to filing a small claims case, my work is about helping people navigate systems they aren't experts in.",
   ],
-  [
-    "I'm a loving critic, good at motivating people and building the tools and processes that help them do more. Lately I'm thinking more about Human-AI teaming, how to stay smart and still procedurally effective.",
+  paragraphs: [
+    [
+      "I'm co-founder and design lead at ",
+      { text: 'ClaimRunner', href: 'https://www.claimrunner.ai/', external: true },
+      ', an AI guide for small claims court. Before that, I was a product designer and analyst at ',
+      { text: 'T-Mobile', nowrap: true },
+      ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
+    ],
+    [
+      "I'm pursuing my Master's in Information Management at the University of Washington. Lately, I've been exploring human-AI teaming and how AI changes what we need to know and how we learn.",
+    ],
   ],
-];
+};
 
 export interface Metric {
   value: string;
@@ -365,11 +374,17 @@ export const builds: BuildItem[] = [
 ];
 
 export const contact = {
-  heading: "Let's build something people can actually get through.",
+  heading: 'Working on a complex product or problem?',
+  body: [
+    'I can help with enterprise products, information architecture, complex workflows, and exploring new applications of AI, from problem discovery through implementation.',
+    'Open to product, design, and consulting opportunities.',
+  ],
+  cta: "Let's work together",
+  /** Shown only once this file exists in site/public/. */
+  resume: { label: 'View resume', href: '/resume.pdf' },
   email: 'samuel.d.lucia@gmail.com',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/samlucia' },
     { label: 'GitHub', href: 'https://github.com/slucia2' },
-    // Resume: add { label: 'Resume', href: '/resume.pdf' } once the PDF is in public/.
   ],
-};
+}
