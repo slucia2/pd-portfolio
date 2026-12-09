@@ -30,7 +30,7 @@ Every word on the site is Sam's voice. Follow these for any copy, alt text, comm
 ## Design system
 
 - Tokens live in `site/src/styles/tokens.css`. Use tokens, never raw hex, px font sizes or one-off spacing in components.
-- Type rule: Plus Jakarta Sans only for section headings, work card titles, the contact line and the intro greeting. Inter for everything else.
+- Type rule: Manrope only for section headings, work card titles, the contact line and the intro greeting. Inter for everything else.
 - Shared components live in `site/src/components/ui/`. Home-specific sections live in `site/src/components/home/`.
 - Case study pages still use the old layouts (`Base.astro`, `CaseStudy.astro`). Porting them to the new system is a separate project.
 - Quality floor on every change: works down to 360px wide, WCAG AA contrast, visible keyboard focus, respects reduced motion.

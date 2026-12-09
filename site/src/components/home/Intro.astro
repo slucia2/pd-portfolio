@@ -1,7 +1,10 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import InlineText from '../ui/InlineText.astro';
-import { intro, site } from '../../data/home';
+import { intro, site, contact } from '../../data/home';
 const [first, ...rest] = intro.paragraphs;
+const hasResume = fs.existsSync(path.join(process.cwd(), 'public', contact.resume.href));
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
@@ -10,4 +13,14 @@ const [first, ...rest] = intro.paragraphs;
     <p class="intro__p"><InlineText parts={first} /></p>
   </div>
   {rest.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
+  {/* Side links for header option D (dev comparison; hidden otherwise). */}
+  <nav class="intro__nav" aria-label="Quick links">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="/about/">About</a></li>
+      {hasResume && <li><a href={contact.resume.href} target="_blank" rel="noopener noreferrer">Resume</a></li>}
+      {contact.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}
+      <li><a href={`mailto:${contact.email}`}>Email</a></li>
+    </ul>
+  </nav>
 </section>

@@ -42,10 +42,10 @@
   --c-hat-green-ink: #1e5639;
 
   /* Type: two families, one job each.
-     Plus Jakarta Sans: section headings, work card titles, the contact line, the intro greeting.
+     Manrope: section headings, work card titles, the contact line, the intro greeting.
      Inter: everything else, including metrics, labels, and names inside lists. */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', var(--font-sans);
+  --font-display: 'Manrope Variable', var(--font-sans);
 
   /* Scale: 1.25 ratio from 16px, with fluid display sizes */
   --fs-xs: 0.8125rem;   /* 13 labels, meta */

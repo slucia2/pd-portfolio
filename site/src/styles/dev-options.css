@@ -3,14 +3,6 @@
  * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
  */
 
-/* Softer display fonts to compare against Plus Jakarta Sans (loaded from Google Fonts in dev only). */
-:root[data-sx-font='rubik'] { --font-display: 'Rubik', var(--font-sans); }
-:root[data-sx-font='nunito'] { --font-display: 'Nunito', var(--font-sans); }
-:root[data-sx-font='figtree'] { --font-display: 'Figtree', var(--font-sans); }
-:root[data-sx-font='outfit'] { --font-display: 'Outfit', var(--font-sans); }
-:root[data-sx-font='manrope'] { --font-display: 'Manrope', var(--font-sans); }
-:root[data-sx-font='dmsans'] { --font-display: 'DM Sans', var(--font-sans); }
-
 /* Header directions (from the fresh-eyes review). Current = run-in lead at --fs-intro. */
 
 /* A. Statement lead: lead on its own in the display font, body smaller below. */
@@ -72,6 +64,50 @@
   :root[data-sx-header='split'] .intro__first > p { display: block; }
   :root[data-sx-header='split'] .intro__first .intro__p { margin-top: var(--sp-5); font-size: var(--fs-lg); }
   :root[data-sx-header='split'] .intro__p { font-size: var(--fs-lg); }
+}
+
+/* D. Split with side links: intro left (lead in display font), a vertical link list right. */
+:root[data-sx-header='splitnav'] .intro__nav { display: block; }
+:root[data-sx-header='splitnav'] .intro__first > p { display: block; }
+:root[data-sx-header='splitnav'] .intro__lead {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-display);
+}
+:root[data-sx-header='splitnav'] .intro__p { font-size: var(--fs-lg); }
+:root[data-sx-header='splitnav'] .intro__first .intro__p { margin-top: var(--sp-5); }
+:root[data-sx-header='splitnav'] .section-heading { font-size: var(--fs-xl); }
+:root[data-sx-header='splitnav'] .intro__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-size: var(--fs-md);
+}
+:root[data-sx-header='splitnav'] .intro__nav a {
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+:root[data-sx-header='splitnav'] .intro__nav a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+@media (min-width: 64rem) {
+  :root[data-sx-header='splitnav'] .intro {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    column-gap: var(--sp-9);
+    max-width: none;
+    align-items: start;
+  }
+  :root[data-sx-header='splitnav'] .intro > * { grid-column: 1; }
+  :root[data-sx-header='splitnav'] .intro > .intro__nav {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    padding-top: var(--sp-3);
+    padding-left: var(--sp-5);
+    border-left: 1px solid var(--c-line);
+  }
+  :root[data-sx-header='splitnav'] .intro__nav ul { flex-direction: column; }
+  :root[data-sx-header='splitnav'] .intro :is(.intro__first, .intro__p) { max-width: var(--measure); }
 }
 
 /* Quiet logo-blue accents. */

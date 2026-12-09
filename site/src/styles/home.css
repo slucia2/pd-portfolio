@@ -1,6 +1,6 @@
 /*
  * Home page layout. Section order follows Figma v7 (254:259).
- * Type rule: Plus Jakarta Sans (--font-display) only for section headings, work card titles
+ * Type rule: Manrope (--font-display) only for section headings, work card titles
  * and the contact line. Everything else is Inter. Every value comes from tokens.css.
  */
 
@@ -36,6 +36,11 @@
 .intro__lead {
   color: var(--c-ink);
   font-weight: var(--fw-semibold);
+}
+
+/* Side links: only used by header option D while comparing. */
+.intro__nav {
+  display: none;
 }
 
 .intro .link {

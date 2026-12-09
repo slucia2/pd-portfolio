@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/manrope';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Logo from '../components/ui/Logo.astro';
@@ -127,7 +127,6 @@ const STAR =
     {
       dev && (
         <>
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@800&family=Nunito:wght@800&family=Figtree:wght@800&family=Outfit:wght@800&family=Manrope:wght@800&family=DM+Sans:wght@800&display=swap" />
           <style is:inline set:html={devOptionsCss} />
           <div class="dev-options" role="group" aria-label="Style options, dev only">
             <div class="dev-options__head">
@@ -140,17 +139,7 @@ const STAR =
                 <option value="statement">A. Statement lead</option>
                 <option value="quiet">B. Quiet bio</option>
                 <option value="split">C. Split</option>
-              </select>
-            </label>
-            <label>Heading font
-              <select data-sx="font">
-                <option value="">Plus Jakarta Sans (current)</option>
-                <option value="rubik">Rubik</option>
-                <option value="nunito">Nunito</option>
-                <option value="figtree">Figtree</option>
-                <option value="outfit">Outfit</option>
-                <option value="manrope">Manrope</option>
-                <option value="dmsans">DM Sans</option>
+                <option value="splitnav">D. Split with side links</option>
               </select>
             </label>
             <label>Blue accent
