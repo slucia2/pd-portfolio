@@ -28,7 +28,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 
 ## Behavior
 
-- Intro (home only): star spins with "Hi, I'm Sam", flies into the logo star, then sections fade in one after another. Once per browser session, skipped for reduced motion, click or any key skips. Dev-only "Replay intro" button bottom right.
+- Intro (home only, smoothed Dec 9): one continuous Web Animations timeline (2.5s). The star spins in with "Hi, I'm Sam", keeps drifting instead of stopping, then glides into the logo star; sections start rising in during the glide, so there's no blank beat after landing. Once per browser session, skipped for reduced motion, click or any key skips. Dev-only "Replay intro" button bottom right.
 - "Let's work together" opens a menu: Email, LinkedIn, GitHub, and Resume once `site/public/resume.pdf` exists (detected at build).
 - AI section is a draft slot: dashed card in dev, renders nothing in production until `ai.draft` is false and `ai.body` has text.
 
