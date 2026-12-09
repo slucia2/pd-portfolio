@@ -3,42 +3,59 @@
  * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
  */
 
-/* Header option E: statement and bio, after jennywen.ca and drewhansen.design.
-   One left column on the page gutter, one jump in scale: the lead as a bold display
-   statement, then Sam's two paragraphs as plain body in the lighter ink. */
-:root[data-sx-header='card'] .home { padding-top: var(--sp-6); }
-/* Statement gets the wider intro measure, the bio the narrower one (like Drew's). */
-:root[data-sx-header='card'] .intro {
-  max-width: var(--measure-intro);
+/* Header options F and G, sized from readability research:
+   - Body at 18px (--fs-read): comprehension improves up to 18pt, no gain past it (Rello, Pielot, Marcos, CHI 2016).
+   - Line length 50 to 75 characters (Baymard), never over 80 (WCAG 1.4.8).
+   - Body leading at least 1.5 (WCAG 1.4.8): --lh-body (1.6).
+   - Lead one modest step above body (24 / 18 = 1.33), so it reads first without
+     turning into display type. "Selected work" (--fs-2xl) stays the larger rank.
+   - Short header so the first card is in the first screen (NN/g: 57% of viewing time is above the fold). */
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro {
+  max-width: none;
   gap: 0;
 }
-:root[data-sx-header='card'] .intro__first { display: contents; }
-:root[data-sx-header='card'] .intro__first > p { display: block; }
-:root[data-sx-header='card'] .intro__lead {
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__first { display: contents; }
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__first > p { display: block; }
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__lead {
+  max-width: var(--measure-bio);
   color: var(--c-ink);
   font-family: var(--font-display);
-  font-size: var(--fs-display); /* one step above section headings and card titles */
+  font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  line-height: var(--lh-tight); /* display size wants tight leading; snug read gappy at 48px */
+  line-height: var(--lh-snug);
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
-:root[data-sx-header='card'] .intro__lead .link { text-decoration-color: var(--c-ink-3); }
-:root[data-sx-header='card'] .intro__p {
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__lead .link { text-decoration-color: var(--c-ink-3); }
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__p {
+  max-width: var(--measure-bio); /* 36rem at 18px Inter: about 62 to 68 characters */
   color: var(--c-ink-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-regular);
-  max-width: var(--measure-bio);
-  line-height: var(--lh-intro);
-  text-wrap: wrap; /* 'pretty' was pulling words down and leaving ragged mid-paragraph lines */
-  margin-top: var(--sp-4);
+  font-size: var(--fs-read);
+  line-height: var(--lh-body);
+  text-wrap: pretty; /* no single-word last lines */
 }
-:root[data-sx-header='card'] .intro__first .intro__p { margin-top: var(--sp-5); }
-:root[data-sx-header='card'] .intro__p .link { color: var(--c-ink); font-weight: var(--fw-regular); }
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__p + .intro__p,
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__first + .intro__p { margin-top: var(--sp-6); }
+:root:is([data-sx-header='compact'], [data-sx-header='split2']) .intro__first .intro__p { margin-top: var(--sp-5); }
 
-/* Work shows sooner: one step less space between the bio and "Selected work". */
-:root[data-sx-header='card'] .intro + .work { margin-top: calc(var(--sp-6) - var(--section-gap)); }
+/* G. Split: lead left, both paragraphs right; columns hug their content with one --sp-9 gutter, first lines on a shared baseline. */
+@media (min-width: 64rem) {
+  :root[data-sx-header='split2'] .intro {
+    grid-template-columns: minmax(0, 24rem) minmax(0, var(--measure-bio));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--sp-9);
+    justify-content: start;
+    align-items: baseline;
+  }
+  /* Lead about 30 characters a line, so both columns come out at similar heights. */
+  :root[data-sx-header='split2'] .intro__lead {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  :root[data-sx-header='split2'] .intro__p { grid-column: 2; }
+  :root[data-sx-header='split2'] .intro__first .intro__p { grid-row: 1; margin-top: 0; }
+  :root[data-sx-header='split2'] .intro > .intro__p { grid-row: 2; align-self: start; }
+}
 
 /* Quiet logo-blue accents. */
 :root:is([data-sx-blue='border'], [data-sx-blue='both']) .menu__button {

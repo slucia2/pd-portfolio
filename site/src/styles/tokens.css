@@ -51,12 +51,12 @@
   --fs-xs: 0.8125rem;   /* 13 labels, meta */
   --fs-sm: 0.9375rem;   /* 15 secondary body */
   --fs-md: 1rem;        /* 16 body */
+  --fs-read: 1.125rem;  /* 18 reading size for the intro bio (Rello et al. 2016: gains stop around 18) */
   --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);  /* 18–22 intro */
   --fs-intro: clamp(1.25rem, 1rem + 1vw, 1.75rem); /* 20–28 home intro: larger so the short intro fills the header */
   --fs-xl: 1.5rem;      /* 24 card titles */
   --fs-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);       /* 28–36 section headings, feature title */
   --fs-3xl: clamp(2.25rem, 1.5rem + 2.6vw, 3rem);        /* 36–48 metrics */
-  --fs-display: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);  /* 30–48 home statement (header option E): one step above section headings */
   --fs-4xl: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem);       /* 40–72 contact line */
 
   --lh-tight: 1.08;
@@ -86,7 +86,7 @@
   /* Layout */
   --measure: 46rem;          /* reading column, ~735px like v7 */
   --measure-intro: 54rem;
-  --measure-bio: 40rem;      /* intro bio paragraphs under the statement, ~65–70 characters a line */    /* home intro at the larger size, ~70 characters a line */
+  --measure-bio: 36rem;      /* intro bio paragraphs, about 62 to 68 characters a line at 18px */    /* home intro at the larger size, ~70 characters a line */
   --page-max: 75rem;         /* 1200, v7 content width */
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
   --section-gap: clamp(4.5rem, 3rem + 5vw, 8rem);
