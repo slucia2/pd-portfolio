@@ -8,7 +8,8 @@ Header is the only open design thread. Everything below this section is history.
 
 **Where it stands**
 - Branch `redesign`, all committed locally, nothing pushed. Production header is still the run-in intro (`intro.lead` + paragraphs in home.ts, 18 to 20px, only the lead sentence medium weight).
-- Dev-only "Style options" panel (Site.astro + `styles/dev-options.css`, markup in `components/home/Intro.astro` behind `import.meta.env.DEV`, select with `?sx-header=r1..r4`) holds four header versions modeled on references Sam sent: r1 Grok, r2 Calendly, r3 Stripe, r4 Titan. Plain boxes stand in for images. Headline is Sam's phrase "Helping people navigate systems they aren't experts in." New words marked `// PROPOSAL` in home.ts: "See my work", "Now". Waiting on Sam's pick.
+- Dev-only "Style options" panel (Site.astro + `styles/dev-options.css`, markup in `components/home/Intro.astro` behind `import.meta.env.DEV`, select with `?sx-header=r1..r3`) holds three header versions modeled on references Sam sent: r1 Grok, r2 Calendly, r3 Stripe. Plain boxes stand in for images. Headline is Sam's phrase "Helping people navigate systems they aren't experts in."
+- Dec 10: Sam dropped Titan (r4) and all header buttons (resume, "See my work"). Recommended r1: its two columns now use the work grid (same columns and gap), so the right paragraph starts on the right card's edge; it's the shortest read and keeps Selected work above the fold. Caveats: its statement is 60px (could drop to `--fs-3xl`), and it has the least space before the work of the three. `.r1__side` top padding is hand-tuned; redo it with tokens when folding in.
 - Sam's reference images are not in the repo (they live in the claude.ai project library).
 
 **Sam's standing header rules**

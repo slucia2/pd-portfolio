@@ -27,7 +27,7 @@ const claimRunnerLink: Inline = { text: 'ClaimRunner', href: 'https://www.claimr
 export const intro: {
   lead: Inline[];
   paragraphs: Inline[][];
-  /** Header variations r1 to r4 (after Grok, Calendly, Stripe, Titan), dev "Style options" panel only. Never in production. */
+  /** Header variations r1 to r3 (after Grok, Calendly, Stripe), dev "Style options" panel only. Never in production. */
   header?: {
     /** Sam's own phrase from the lead, as the big statement. */
     headline: string;
@@ -37,13 +37,8 @@ export const intro: {
     roles: Inline[];
     /** Small line above the statement: a strong word, a rule, then quiet text. */
     eyebrow: { strong: string; text: string };
-    /** Small tag and line above the statement. */
-    now: { tag: string; text: string; href: string };
-    /** Under the buttons. */
+    /** Small line under the sub (r2). */
     note: string;
-    buttons: { primary: { label: string; href: string }; secondary: { label: string; href: string } };
-    /** Stats row: work card metric values to show, in order. */
-    stats: string[];
   };
 } = {
   lead: [
@@ -72,15 +67,7 @@ export const intro: {
       '.',
     ],
     eyebrow: { strong: 'ClaimRunner', text: 'Co-founder and design lead' },
-    // PROPOSAL, needs Sam's OK: the tag word "Now".
-    now: { tag: 'Now', text: 'Co-founder and design lead at ClaimRunner', href: 'https://www.claimrunner.ai/' },
     note: `${site.location} · Open to product, design, and consulting work.`,
-    buttons: {
-      // PROPOSAL, needs Sam's OK: the button label "See my work". "View resume" is the contact menu's label.
-      primary: { label: 'See my work', href: '#work' },
-      secondary: { label: 'View resume', href: '/resume.pdf' },
-    },
-    stats: ['150K+', '67%', '3,000+'],
   },
 };
 

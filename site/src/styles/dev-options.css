@@ -3,50 +3,23 @@
  * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
  */
 
-/* Header variations r1 to r4, close adaptations of four reference headers Sam picked
-   (Grok, Calendly, Stripe, Titan), in the site's fonts and inks. Copy in home.ts, intro.header.
+/* Header variations r1 to r3, close adaptations of three reference headers Sam picked
+   (Grok, Calendly, Stripe), in the site's fonts and inks. Copy in home.ts, intro.header.
    Image areas are plain placeholder boxes. Hidden unless picked. */
 .intro-r { display: none; }
-:root:is([data-sx-header='r1'], [data-sx-header='r2'], [data-sx-header='r3'], [data-sx-header='r4']) .intro { max-width: none; }
-:root:is([data-sx-header='r1'], [data-sx-header='r2'], [data-sx-header='r3'], [data-sx-header='r4']) .intro > :not(.intro-r, h1) {
+:root:is([data-sx-header='r1'], [data-sx-header='r2'], [data-sx-header='r3']) .intro { max-width: none; }
+:root:is([data-sx-header='r1'], [data-sx-header='r2'], [data-sx-header='r3']) .intro > :not(.intro-r, h1) {
   display: none;
 }
 :root[data-sx-header='r1'] .intro-r--1,
 :root[data-sx-header='r2'] .intro-r--2,
-:root[data-sx-header='r3'] .intro-r--3,
-:root[data-sx-header='r4'] .intro-r--4 { display: grid; }
-:root:is([data-sx-header='r1'], [data-sx-header='r2'], [data-sx-header='r3'], [data-sx-header='r4']) .intro + .work {
+:root[data-sx-header='r3'] .intro-r--3 { display: grid; }
+:root:is([data-sx-header='r1'], [data-sx-header='r2'], [data-sx-header='r3']) .intro + .work {
   margin-top: calc(var(--intro-gap) + var(--sp-5) - var(--section-gap));
 }
 
 /* Shared parts. */
 .r-ink { color: var(--c-ink); }
-.r-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.r-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-5);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-body);
-  text-decoration: none;
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-.r-btn--pill { border-radius: var(--radius-lg); }
-.r-btn--solid { background: var(--c-ink); color: var(--c-bg); }
-.r-btn--solid:hover { background: var(--c-ink-2); }
-.r-btn--outline { border-color: var(--c-line-strong); color: var(--c-ink); }
-.r-btn--outline:hover { border-color: var(--c-ink); }
-.r-btn--text { padding-inline: var(--sp-2); color: var(--c-ink); }
-.r-btn--text:hover { text-decoration: underline; }
 .r-box {
   display: grid;
   place-items: center;
@@ -57,11 +30,12 @@
   font-size: var(--fs-xs);
 }
 
-/* r1, Grok: eyebrow, a two to three line statement and pill buttons on the left,
-   a short paragraph (first sentence in ink, the rest quieter) far right, level with the statement. */
+/* r1, Grok: eyebrow and a two to three line statement on the left, a short paragraph on the right,
+   level with the statement. Columns and gap match the work grid, so the paragraph starts on the
+   right card's edge. */
 .intro-r--1 {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-  gap: var(--sp-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
   padding: var(--sp-6) 0 var(--sp-8);
 }
 .r1__main {
@@ -105,7 +79,7 @@
 }
 .r1__side .link { color: var(--c-ink-3); text-decoration-color: var(--c-line-strong); }
 
-/* r2, Calendly: everything centered. Statement, grey sub, two solid buttons, a small note,
+/* r2, Calendly: everything centered. Statement, grey sub, a small note,
    then a large rounded panel that runs on below the fold. */
 .intro-r--2 {
   justify-items: center;
@@ -131,13 +105,8 @@
   text-wrap: balance;
 }
 .r2__sub .link { color: inherit; text-decoration-color: var(--c-line-strong); }
-.r2__buttons {
-  justify-content: center;
-  margin-top: var(--sp-6);
-}
-.r2__buttons .r-btn { padding: var(--sp-3) var(--sp-5); }
 .r2__note {
-  margin-top: var(--sp-4);
+  margin-top: var(--sp-5);
   color: var(--c-ink-3);
   font-size: var(--fs-xs);
 }
@@ -151,7 +120,7 @@
 }
 
 /* r3, Stripe: small eyebrow, one big paragraph (first sentence ink, the rest quiet, same size),
-   square buttons, a plain shape bleeding off the right edge, then a logos row between hairlines. */
+   a plain shape bleeding off the right edge, then a logos row between hairlines. */
 .intro-r--3 {
   position: relative;
   justify-items: start;
@@ -189,8 +158,6 @@
   text-wrap: pretty;
 }
 .r3__para .link { color: inherit; text-decoration-color: var(--c-line-strong); }
-.intro-r--3 .r-buttons { margin-top: var(--sp-7); }
-.intro-r--3 .r-btn { padding: var(--sp-3) var(--sp-5); }
 .r3__logos {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -213,110 +180,7 @@
 .r3__logos img { width: auto; height: var(--sp-6); border-radius: var(--sp-1); }
 .r3__logos img.is-wordmark { height: var(--sp-5); border-radius: 0; }
 
-/* r4, Titan: a framed two-column grid. Thin rules frame the page edges and split the columns;
-   each column starts under a rule. The bottom row sits under another rule. */
-:root[data-sx-header='r4'] .home { padding-top: var(--sp-4); }
-.intro-r--4 {
-  position: relative;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: minmax(clamp(28rem, 70vh, 40rem), auto) auto;
-  column-gap: var(--sp-7);
-}
-.intro-r--4::before,
-.intro-r--4::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--c-line);
-}
-.intro-r--4::before { left: calc(-1 * var(--sp-5)); }
-.intro-r--4::after { right: calc(-1 * var(--sp-5)); }
-.r4__cell { border-top: 1px solid var(--c-line); }
-.r4__lt,
-.r4__lb { position: relative; }
-/* The middle rule. */
-.r4__lt::after,
-.r4__lb::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: calc(-1 * var(--sp-7) / 2);
-  width: 1px;
-  background: var(--c-line);
-}
-.r4__lt {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  padding: var(--sp-5) 0 var(--sp-7);
-}
-.r4__now {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  color: var(--c-ink);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-}
-.r4__now a { color: inherit; text-decoration: none; }
-.r4__now a:hover { text-decoration: underline; }
-.r4__tag {
-  padding: 0 var(--sp-2);
-  border-radius: var(--radius-lg);
-  background: var(--c-brand-soft);
-  color: var(--c-brand-ink);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-caps);
-  line-height: var(--lh-body);
-  text-transform: uppercase;
-}
-.r4__caret { font-size: var(--fs-xs); }
-.r4__hero {
-  display: grid;
-  align-self: center;
-  justify-items: start;
-  gap: var(--sp-6);
-  padding-top: var(--sp-7);
-}
-.r4__headline {
-  color: var(--c-ink);
-  font-family: var(--font-display);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--tracking-display);
-  line-height: var(--lh-tight);
-  text-wrap: balance;
-}
-.r4__hero .r-btn--solid { padding: var(--sp-3) var(--sp-6); }
-.r4__rt { padding: var(--sp-5) 0 var(--sp-7); display: grid; }
-.r4__image { border-radius: var(--radius-sm); }
-.r4__lb,
-.r4__rb { padding: var(--sp-5) 0 var(--sp-7); }
-.r4__desc {
-  max-width: 19rem;
-  color: var(--c-ink);
-  font-size: var(--fs-md);
-  line-height: var(--lh-intro);
-}
-.r4__stats {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: var(--sp-5);
-}
-.r4__stats > div { display: grid; gap: var(--sp-3); }
-.r4__stats dt { color: var(--c-ink-2); font-size: var(--fs-sm); }
-.r4__stats dd {
-  color: var(--c-ink);
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-medium);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Phones: everything stacks; frames and the bleeding shape step aside. */
+/* Phones: everything stacks; the bleeding shape steps aside. */
 @media (max-width: 44rem) {
   .r3__para { font-size: var(--fs-2xl); }
   .intro-r--1 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-top: 0; }
@@ -328,17 +192,6 @@
   .r3__shape { display: none; }
   .r3__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-5); margin-top: var(--sp-8); }
   .r3__logos li { justify-content: flex-start; font-size: var(--fs-sm); }
-  .intro-r--4 { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .intro-r--4::before,
-  .intro-r--4::after,
-  .r4__lt::after,
-  .r4__lb::after { display: none; }
-  .r4__lt { padding-bottom: var(--sp-6); }
-  .r4__hero { padding-top: var(--sp-7); }
-  .r4__rt { border-top: 0; padding-top: 0; }
-  .r4__image { aspect-ratio: 4 / 3; }
-  .r4__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
-  .r4__stats dt { font-size: var(--fs-xs); }
 }
 
 /* Quiet logo-blue accents. */
