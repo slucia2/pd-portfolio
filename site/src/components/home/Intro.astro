@@ -2,6 +2,9 @@
 import InlineText from '../ui/InlineText.astro';
 import { intro, site } from '../../data/home';
 const [first, ...rest] = intro.paragraphs;
+/** Header proposals A and B: dev only, hidden unless picked in the Style options panel (dev-options.css). */
+const dev = import.meta.env.DEV;
+const { statement, card } = intro;
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
@@ -10,4 +13,25 @@ const [first, ...rest] = intro.paragraphs;
     <p class="intro__p"><InlineText parts={first} /></p>
   </div>
   {rest.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
+  {
+    dev && statement && (
+      <div class="intro-opt intro-opt--a">
+        <p class="intro-opt__statement">
+          {statement.before}<span class="intro-opt__name">{statement.name}</span>{statement.after}
+        </p>
+        <p class="intro-opt__subline"><InlineText parts={statement.subline} /></p>
+      </div>
+    )
+  }
+  {
+    dev && card && (
+      <div class="intro-opt intro-opt--b">
+        <p class="intro-opt__id">
+          <span class="intro-opt__who" aria-hidden="true">{card.name}</span>
+          <span class="intro-opt__role">{card.role}</span>
+        </p>
+        <p class="intro-opt__bio"><InlineText parts={card.bio} /></p>
+      </div>
+    )
+  }
 </section>

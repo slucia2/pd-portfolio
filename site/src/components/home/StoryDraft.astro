@@ -1,0 +1,27 @@
+---
+/**
+ * Story section. Sam will write a short story here.
+ * Until then: a draft slot gated exactly like AiDraft (local dev, or PUBLIC_SHOW_DRAFTS=true),
+ * and nothing in a production build, so the live site never ships placeholder copy.
+ */
+import { story } from '../../data/home';
+const showDraft = story.draft && (import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === 'true');
+const ready = !story.draft && story.body.length > 0;
+---
+{
+  ready && (
+    <section class="story" aria-labelledby="story">
+      <h2 class="story__heading" id="story">{story.heading}</h2>
+      {story.body.map((p) => <p class="story__p">{p}</p>)}
+    </section>
+  )
+}
+{
+  showDraft && (
+    <section class="story story--draft" aria-label="Draft: story section">
+      <p class="ai__draft-label label">Draft slot, dev only</p>
+      <p class="ai__draft-title">{story.heading}</p>
+      <p class="ai__draft-note">Your short story goes here. Hidden on the live site until it's written.</p>
+    </section>
+  )
+}

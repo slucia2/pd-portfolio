@@ -413,31 +413,36 @@
   }
 }
 
-/* ---------- AI section and How I work: one card language ---------- */
+/* ---------- AI and story sections (and How I work): one card language ---------- */
 
 .ai,
+.story,
 .process__step {
   border: 1px solid var(--c-line);
   border-radius: var(--radius-lg);
   background: var(--c-surface);
 }
 
-.ai {
+.ai,
+.story {
   padding: var(--sp-7);
 }
 
-.ai__heading {
+.ai__heading,
+.story__heading {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
   letter-spacing: var(--tracking-display);
 }
 
-.ai__p {
+.ai__p,
+.story__p {
   max-width: var(--measure);
   margin-top: var(--sp-4);
 }
 
-.ai--draft {
+.ai--draft,
+.story--draft {
   border-style: dashed;
   border-color: var(--c-line-strong);
 }

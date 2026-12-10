@@ -22,7 +22,16 @@ export const site = {
  * Intro: `lead` is the opening sentence, set heavier in full ink as the start of the first paragraph.
  * `paragraphs[0]` continues that paragraph; the rest are their own paragraphs.
  */
-export const intro: { lead: Inline[]; paragraphs: Inline[][] } = {
+const claimRunnerLink: Inline = { text: 'ClaimRunner', href: 'https://www.claimrunner.ai/', external: true };
+
+export const intro: {
+  lead: Inline[];
+  paragraphs: Inline[][];
+  /** Header option A, dev panel only: one statement line, then a quiet subline. */
+  statement?: { before: string; name: string; after: string; subline: Inline[] };
+  /** Header option B, dev panel only: name, role, short bio. */
+  card?: { name: string; role: string; bio: Inline[] };
+} = {
   lead: [
     'From managing ',
     { text: 'enterprise permissions', href: '/work/enterprise-permissions/' },
@@ -31,12 +40,37 @@ export const intro: { lead: Inline[]; paragraphs: Inline[][] } = {
   paragraphs: [
     [
       "I'm co-founder and design lead at ",
-      { text: 'ClaimRunner', href: 'https://www.claimrunner.ai/', external: true },
+      claimRunnerLink,
       ', an AI guide for small claims court. Before that, I was a product designer and analyst at ',
       { text: 'T-Mobile', nowrap: true },
       ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
     ],
   ],
+  // PROPOSAL, needs Sam's OK. Header option A (dev "Style options" panel only, never in production).
+  statement: {
+    before: "I'm ",
+    name: 'Sam Lucia',
+    after: ", a product designer helping people navigate systems they aren't experts in.",
+    subline: [
+      'Co-founder and design lead at ',
+      claimRunnerLink,
+      ', an AI guide for small claims court. Before that, product designer and analyst at ',
+      { text: 'T-Mobile', nowrap: true },
+      '.',
+    ],
+  },
+  // PROPOSAL, needs Sam's OK. Header option B (dev "Style options" panel only, never in production).
+  card: {
+    name: 'Sam Lucia',
+    role: 'Product designer, Seattle',
+    bio: [
+      "I'm co-founder and design lead at ",
+      claimRunnerLink,
+      ', an AI guide for small claims court. Before that, I was a product designer and analyst at ',
+      { text: 'T-Mobile', nowrap: true },
+      ". My work is about helping people navigate systems they aren't experts in.",
+    ],
+  },
 };
 
 export interface Metric {
@@ -265,6 +299,16 @@ export const education: EducationItem[] = [
 export const ai = {
   draft: true,
   heading: 'On AI',
+  body: [] as string[],
+};
+
+/**
+ * Story section: draft slot for a short story from Sam. Replaces "How I work" on the home page.
+ * Renders only as a dev/draft placeholder (same gate as `ai`) until Sam writes it.
+ */
+export const story = {
+  draft: true,
+  heading: 'A short story',
   body: [] as string[],
 };
 

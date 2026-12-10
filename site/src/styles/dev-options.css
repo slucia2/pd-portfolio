@@ -3,6 +3,59 @@
  * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
  */
 
+/* Header proposals A and B (copy in home.ts, marked PROPOSAL). Hidden unless picked.
+   Both are one left column on the gutter. Only the name carries weight; no bold sentence. */
+.intro-opt { display: none; }
+:root:is([data-sx-header='a'], [data-sx-header='b']) .intro { max-width: none; }
+:root:is([data-sx-header='a'], [data-sx-header='b']) .intro > :not(.intro-opt, h1) { display: none; }
+:root[data-sx-header='a'] .intro-opt--a,
+:root[data-sx-header='b'] .intro-opt--b { display: grid; }
+
+/* A. Statement and subline: name semibold, the rest regular, one display size. */
+.intro-opt--a {
+  gap: var(--sp-3);
+  max-width: var(--measure);
+}
+.intro-opt__statement {
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.intro-opt__name { font-weight: var(--fw-semibold); }
+.intro-opt__subline {
+  max-width: var(--measure);
+  color: var(--c-ink-3);
+  font-size: var(--fs-md);
+  line-height: var(--lh-intro);
+  text-wrap: pretty;
+}
+
+/* B. Name, role, short bio. */
+.intro-opt--b {
+  gap: var(--sp-4);
+  max-width: var(--measure);
+}
+.intro-opt__id {
+  display: grid;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+}
+.intro-opt__who {
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+}
+.intro-opt__role { color: var(--c-ink-3); }
+.intro-opt__bio {
+  color: var(--c-ink-2);
+  font-size: var(--fs-read);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
 /* Quiet logo-blue accents. */
 :root:is([data-sx-blue='border'], [data-sx-blue='both']) .menu__button {
   border-color: var(--c-brand);
