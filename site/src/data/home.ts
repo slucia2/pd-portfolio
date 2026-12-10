@@ -27,16 +27,14 @@ const claimRunnerLink: Inline = { text: 'ClaimRunner', href: 'https://www.claimr
 export const intro: {
   lead: Inline[];
   paragraphs: Inline[][];
-  /** Header variations V1 to V4, dev "Style options" panel only. Never rendered in production. */
+  /** Header variations, dev "Style options" panel only. Never rendered in production. */
   header?: {
-    /** V4: paragraphs[0] trimmed to the two roles. */
+    /** Two columns: paragraphs[0] trimmed to the two roles. */
     short: Inline[];
-    /** V3: the phrase inside the lead that is set bold. Must appear in the lead's text. */
-    keyPhrase: string;
-    /** V1: label and value pairs across the work grid's four columns. */
-    facts: { label: string; value: Inline[] }[];
-    /** V3: one row of details, separated by dots. */
-    row: Inline[][];
+    /** Annotated: the lead again, with its two endpoints marked. Tags reuse org and years from `experience`. */
+    annotated: (string | { text: string; href: string; external?: boolean; tag: string; peek: string })[];
+    /** Route: where the line goes after the current node. */
+    next: string;
   };
 } = {
   lead: [
@@ -53,7 +51,7 @@ export const intro: {
       ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
     ],
   ],
-  // Header variations (dev panel only). Every value is Sam's wording, trimmed, unless marked PROPOSAL.
+  // Header variations (dev panel only). Every value is Sam's wording, trimmed. No new words.
   header: {
     short: [
       'Co-founder and design lead at ',
@@ -62,20 +60,25 @@ export const intro: {
       { text: 'T-Mobile', nowrap: true },
       '.',
     ],
-    keyPhrase: "helping people navigate systems they aren't experts in",
-    facts: [
-      // PROPOSAL, needs Sam's OK: the labels "Now", "Before" and "Based in" are new words.
-      { label: 'Now', value: [claimRunnerLink, ', co-founder and design lead'] },
-      { label: 'Before', value: [{ text: 'T-Mobile', nowrap: true }, ', product designer and analyst'] },
-      { label: 'Based in', value: [site.location] },
-      { label: 'Open to', value: ['Product, design, and consulting work'] },
+    annotated: [
+      'From managing ',
+      {
+        text: 'enterprise permissions',
+        href: '/work/enterprise-permissions/',
+        tag: 'T-Mobile, 2023 – 2026',
+        peek: '/images/enterprise-permissions/ep-hero.png',
+      },
+      ' to filing a ',
+      {
+        text: 'small claims case',
+        href: 'https://www.claimrunner.ai/',
+        external: true,
+        tag: 'ClaimRunner, 2026 – now',
+        peek: '/images/explorations/v3/thumb-claimrunner.png',
+      },
+      ", my work is about helping people navigate systems they aren't experts in.",
     ],
-    row: [
-      [site.location],
-      ['Co-founder and design lead at ', claimRunnerLink],
-      ['Before that, product designer at ', { text: 'T-Mobile', nowrap: true }],
-      [{ text: 'View resume', href: '/resume.pdf', external: true }],
-    ],
+    next: 'Open to product, design, and consulting work',
   },
 };
 

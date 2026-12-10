@@ -1,17 +1,12 @@
 ---
 import InlineText from '../ui/InlineText.astro';
-import { intro, site } from '../../data/home';
-import type { Inline } from '../../data/home';
+import { intro, site, experience } from '../../data/home';
 const [first, ...rest] = intro.paragraphs;
-/** Header variations V1 to V4: dev only, hidden unless picked in the Style options panel (dev-options.css). */
+/** Header variations: dev only, hidden unless picked in the Style options panel (dev-options.css). */
 const dev = import.meta.env.DEV;
 const h = intro.header;
-/** V3: the lead with its key phrase pulled out so it can be set bold. */
-const leadSplit = (h ? intro.lead : []).flatMap((p): (Inline | { bold: string })[] => {
-  if (!h || typeof p !== 'string' || !p.includes(h.keyPhrase)) return [p];
-  const [before, after] = p.split(h.keyPhrase);
-  return [before, { bold: h.keyPhrase }, after];
-});
+/** Route: the two stops, straight from the experience list. */
+const stops = ['T-Mobile', 'ClaimRunner'].map((org) => experience.find((e) => e.org === org)!);
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
@@ -23,32 +18,7 @@ const leadSplit = (h ? intro.lead : []).flatMap((p): (Inline | { bold: string })
   {
     dev && h && (
       <>
-        {/* V1. Statement in the heading face, then a four-column meta row on the work grid. */}
-        <div class="intro-v intro-v--1">
-          <p class="intro-v__statement"><InlineText parts={intro.lead} /></p>
-          <dl class="intro-v__facts">
-            {h.facts.map((f) => (
-              <div>
-                <dt class="label">{f.label}</dt>
-                <dd><InlineText parts={f.value} /></dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        {/* V3. Editorial: lead in the heading face at regular weight, one phrase bold, details in one row. */}
-        <div class="intro-v intro-v--3">
-          <p class="intro-v__editorial">
-            {leadSplit.map((p) =>
-              typeof p === 'object' && 'bold' in p ? <strong>{p.bold}</strong> : <InlineText parts={[p]} />,
-            )}
-          </p>
-          <ul class="intro-v__row" role="list">
-            {h.row.map((item) => <li><InlineText parts={item} /></li>)}
-          </ul>
-        </div>
-
-        {/* V4. On the work grid: lead in the left card's column, place and roles in the right one. */}
+        {/* Two columns on the work grid: statement over the left card, place, time and roles over the right. */}
         <div class="intro-v intro-v--4">
           <p class="intro-v__statement"><InlineText parts={intro.lead} /></p>
           <div class="intro-v__side">
@@ -59,6 +29,48 @@ const leadSplit = (h ? intro.lead : []).flatMap((p): (Inline | { bold: string })
             <p class="intro-v__short"><InlineText parts={h.short} /></p>
           </div>
         </div>
+
+        {/* Route: the statement, then a thin line from T-Mobile to ClaimRunner that runs on toward what's next. */}
+        <div class="intro-v intro-v--5">
+          <p class="intro-v__big"><InlineText parts={intro.lead} /></p>
+          <ol class="route" role="list">
+            {stops.map((e) => (
+              <li class:list={['route__stop', { 'route__stop--now': e.current }]}>
+                <span class="route__node" aria-hidden="true"></span>
+                <span class="route__org">
+                  {e.href ? <a class="link" href={e.href} target="_blank" rel="noopener noreferrer">{e.org}</a> : e.org}
+                </span>
+                <span class="route__years label">{e.years}</span>
+              </li>
+            ))}
+            <li class="route__next label"><span class="route__node route__node--next" aria-hidden="true"></span>{h.next}</li>
+          </ol>
+        </div>
+
+        {/* Annotated: the statement with its two endpoints selected, Figma style.
+            Hover or focus on a phrase shows the real screen in the empty column to the right. */}
+        <div class="intro-v intro-v--6">
+          <p class="intro-v__annotated">
+            {h.annotated.map((p, i) =>
+              typeof p === 'string' ? (
+                p
+              ) : (
+                <span class={`ann ann--${i}`}>
+                  <a class="link ann__link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {p.text}<span class="visually-hidden"> ({p.tag})</span>
+                  </a>
+                  <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                  <span class="ann__tag" aria-hidden="true">{p.tag}</span>
+                </span>
+              ),
+            )}
+          </p>
+          {h.annotated.map((p, i) =>
+            typeof p === 'string' ? null : (
+              <img class={`ann__peek ann__peek--${i}`} src={p.peek} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            ),
+          )}
+        </div>
       </>
     )
   }
@@ -66,12 +78,15 @@ const leadSplit = (h ? intro.lead : []).flatMap((p): (Inline | { bold: string })
 {
   dev && h && (
     <script is:inline>
-      // V4: Seattle local time next to the location, updated each minute.
+      // Seattle local time next to the location, updated every 30 seconds.
       (function () {
-        var el = document.querySelector('[data-local-time]');
-        if (!el) return;
+        var els = document.querySelectorAll('[data-local-time]');
+        if (!els.length) return;
         var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
-        function tick() { el.textContent = ' · ' + fmt.format(new Date()).toLowerCase().replace(' ', ' '); }
+        function tick() {
+          var t = ' · ' + fmt.format(new Date()).toLowerCase().replace(' ', '\u00a0');
+          els.forEach(function (el) { el.textContent = t; });
+        }
         tick();
         setInterval(tick, 30000);
       })();
