@@ -36,9 +36,6 @@ export const intro: { lead: Inline[]; paragraphs: Inline[][] } = {
       { text: 'T-Mobile', nowrap: true },
       ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
     ],
-    [
-      "Lately, I've been exploring human-AI teaming and how AI changes what we need to know and how we learn.",
-    ],
   ],
 };
 

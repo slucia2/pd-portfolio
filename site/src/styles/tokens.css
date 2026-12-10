@@ -41,6 +41,14 @@
   --c-hat-green-bg: #d6ecdf;
   --c-hat-green-ink: #1e5639;
 
+  /* About: muted object colors for book spines and record labels (non-text, 3:1 or better on bg) */
+  --c-tone-red: #a9554b;
+  --c-tone-green: #4b7a5f;
+  --c-tone-gold: #a7802c;
+  --c-tone-blue: #4a6d93;
+  --c-vinyl: #1e2327;
+  --c-vinyl-groove: #343b41;
+
   /* Type: two families, one job each.
      Manrope: section headings, work card titles, the contact line, the intro greeting.
      Inter: everything else, including metrics, labels, and names inside lists. */
@@ -53,7 +61,7 @@
   --fs-md: 1rem;        /* 16 body */
   --fs-read: 1.125rem;  /* 18 reading size for the intro bio (Rello et al. 2016: gains stop around 18) */
   --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);  /* 18–22 intro */
-  --fs-intro: clamp(1.25rem, 1rem + 1vw, 1.75rem); /* 20–28 home intro: larger so the short intro fills the header */
+  --fs-intro: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem); /* 18–20 home intro: reading size, one bold sentence on top */
   --fs-xl: 1.5rem;      /* 24 card titles */
   --fs-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);       /* 28–36 section headings, feature title */
   --fs-3xl: clamp(2.25rem, 1.5rem + 2.6vw, 3rem);        /* 36–48 metrics */
@@ -85,8 +93,13 @@
 
   /* Layout */
   --measure: 46rem;          /* reading column, ~735px like v7 */
-  --measure-intro: 54rem;
-  --measure-bio: 36rem;      /* intro bio paragraphs, about 62 to 68 characters a line at 18px */    /* home intro at the larger size, ~70 characters a line */
+  --glance-min: 17rem;       /* About: "At a glance" column beside the intro */
+  --glance-max: 22rem;
+  --glance-label: 7.5rem;    /* About: label column of "At a glance" */
+  --about-object: 11rem;     /* About: record deck and bookshelf width */
+  --about-object-sm: 8.5rem; /* the same, on phones */
+  --about-shelf-h: 9.5rem;   /* About: bookshelf height, room for the tallest spine */
+  --measure-bio: 36rem;      /* intro and About prose, about 60 to 68 characters a line at 18 to 20px */
   --page-max: 75rem;         /* 1200, v7 content width */
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
   --section-gap: clamp(4.5rem, 3rem + 5vw, 8rem);
@@ -103,4 +116,5 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
   --dur-hover: 320ms;
+  --dur-slow: 600ms;         /* tonearm swing on the About record player */
 }

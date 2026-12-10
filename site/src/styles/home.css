@@ -17,7 +17,7 @@
 .intro {
   display: grid;
   gap: var(--sp-5);
-  max-width: var(--measure-intro);
+  max-width: var(--measure-bio);
 }
 
 .intro__first,
@@ -35,7 +35,7 @@
 
 .intro__lead {
   color: var(--c-ink);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
 }
 
 .intro .link {

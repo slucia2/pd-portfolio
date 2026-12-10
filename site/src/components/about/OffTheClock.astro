@@ -1,0 +1,41 @@
+---
+/** Off the clock: a short paragraph, then the record player and the bookshelf. */
+import SectionHeading from '../ui/SectionHeading.astro';
+import RecordPlayer from './RecordPlayer.astro';
+import Bookshelf from './Bookshelf.astro';
+import { aboutPage } from '../../data/about';
+const { id, heading, body } = aboutPage.offClock;
+---
+<section class="offclock" aria-labelledby={id}>
+  <SectionHeading id={id}>{heading}</SectionHeading>
+  <p class="offclock__body">{body}</p>
+  <div class="offclock__things">
+    <RecordPlayer />
+    <Bookshelf />
+  </div>
+</section>
+
+<style>
+  .offclock__body {
+    max-width: var(--measure-bio);
+    color: var(--c-ink-2);
+    font-size: var(--fs-read);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+
+  .offclock__things {
+    display: grid;
+    gap: var(--sp-7);
+    margin-top: var(--sp-7);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--c-line);
+  }
+
+  @media (min-width: 60rem) {
+    .offclock__things {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-8);
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+/** About page composition. Content lives in src/data/about.ts. */
+import '../../styles/home.css'; // Contact styles, shared with the home page
+import AboutHeader from './AboutHeader.astro';
+import ProseSection from './ProseSection.astro';
+import OffTheClock from './OffTheClock.astro';
+import Contact from '../home/Contact.astro';
+import { aboutPage } from '../../data/about';
+---
+<main id="main" class="about-page">
+  <AboutHeader />
+  {aboutPage.sections.map((s) => <ProseSection {...s} />)}
+  <OffTheClock />
+  <div class="about-page__contact">
+    <Contact />
+  </div>
+</main>
+
+<style>
+  .about-page {
+    display: grid;
+    gap: var(--intro-gap);
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--sp-8) var(--gutter) var(--section-gap);
+  }
+
+  /* A bigger pause before the contact line, as on the home page. */
+  .about-page__contact {
+    margin-top: calc(var(--section-gap) - var(--intro-gap));
+  }
+</style>

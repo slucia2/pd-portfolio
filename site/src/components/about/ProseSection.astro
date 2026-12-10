@@ -1,0 +1,80 @@
+---
+/** One prose section of the About page: heading, then paragraphs and lead-in lists. */
+import SectionHeading from '../ui/SectionHeading.astro';
+import InlineText from '../ui/InlineText.astro';
+import type { AboutBlock } from '../../data/about';
+interface Props {
+  id: string;
+  heading: string;
+  blocks: AboutBlock[];
+}
+const { id, heading, blocks } = Astro.props;
+---
+<section class="prose" aria-labelledby={id}>
+  <SectionHeading id={id}>{heading}</SectionHeading>
+  <div class="prose__body">
+    {
+      blocks.map((b) =>
+        b.kind === 'p' ? (
+          <p><InlineText parts={b.text} /></p>
+        ) : (
+          <ul class="prose__list">
+            {b.items.map((it) => (
+              <li>
+                <strong>{it.lead}</strong> <InlineText parts={it.text} />
+              </li>
+            ))}
+          </ul>
+        ),
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .prose__body {
+    display: grid;
+    gap: var(--sp-5);
+    max-width: var(--measure-bio);
+    color: var(--c-ink-2);
+    font-size: var(--fs-read);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+
+  /* Same quiet links as the home intro: ink text, light underline. */
+  .prose__body :global(.link) {
+    color: var(--c-ink);
+    text-decoration-color: var(--c-line-strong);
+  }
+
+  .prose__body :global(.link:hover) {
+    text-decoration-color: currentColor;
+  }
+
+  .prose__list {
+    display: grid;
+    gap: var(--sp-3);
+  }
+
+  .prose__list li {
+    position: relative;
+    padding-left: var(--sp-5);
+  }
+
+  .prose__list li::before {
+    content: '';
+    position: absolute;
+    left: var(--sp-1);
+    top: calc(0.8em - var(--sp-1) * 0.75);
+    width: calc(var(--sp-1) * 1.5);
+    height: calc(var(--sp-1) * 1.5);
+    border-radius: 50%;
+    background: var(--c-line-strong);
+  }
+
+  .prose__list strong {
+    color: var(--c-ink);
+    font-weight: var(--fw-semibold);
+  }
+</style>
