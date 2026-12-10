@@ -3,57 +3,148 @@
  * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
  */
 
-/* Header proposals A and B (copy in home.ts, marked PROPOSAL). Hidden unless picked.
-   Both are one left column on the gutter. Only the name carries weight; no bold sentence. */
-.intro-opt { display: none; }
-:root:is([data-sx-header='a'], [data-sx-header='b']) .intro { max-width: none; }
-:root:is([data-sx-header='a'], [data-sx-header='b']) .intro > :not(.intro-opt, h1) { display: none; }
-:root[data-sx-header='a'] .intro-opt--a,
-:root[data-sx-header='b'] .intro-opt--b { display: grid; }
-
-/* A. Statement and subline: name semibold, the rest regular, one display size. */
-.intro-opt--a {
-  gap: var(--sp-3);
-  max-width: var(--measure);
+/* Header variations V1 to V4 (copy in home.ts, intro.header). Hidden unless picked.
+   No name, no title: the logo already says who. Built from the site's own parts:
+   Manrope for the one statement, Inter for the rest, .label meta, --c-line hairlines. */
+.intro-v { display: none; }
+:root:is([data-sx-header='v1'], [data-sx-header='v3'], [data-sx-header='v4']) .intro {
+  max-width: none;
 }
-.intro-opt__statement {
+:root:is([data-sx-header='v1'], [data-sx-header='v3'], [data-sx-header='v4']) .intro > :not(.intro-v, h1) {
+  display: none;
+}
+:root[data-sx-header='v1'] .intro-v--1,
+:root[data-sx-header='v3'] .intro-v--3,
+:root[data-sx-header='v4'] .intro-v--4 { display: grid; }
+
+/* All variations: one spacing step more before Selected work. */
+:root:is([data-sx-header='v1'], [data-sx-header='v3'], [data-sx-header='v4']) .intro + .work {
+  margin-top: calc(var(--intro-gap) + var(--sp-5) - var(--section-gap));
+}
+
+/* Shared: the lead as a statement in the heading face, card-title size, the one bold sentence. */
+.intro-v__statement {
   color: var(--c-ink);
   font-family: var(--font-display);
   font-size: var(--fs-xl);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-snug);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
   text-wrap: balance;
 }
-.intro-opt__name { font-weight: var(--fw-semibold); }
-.intro-opt__subline {
-  max-width: var(--measure);
-  color: var(--c-ink-3);
-  font-size: var(--fs-md);
-  line-height: var(--lh-intro);
-  text-wrap: pretty;
-}
-
-/* B. Name, role, short bio. */
-.intro-opt--b {
-  gap: var(--sp-4);
-  max-width: var(--measure);
-}
-.intro-opt__id {
-  display: grid;
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
-}
-.intro-opt__who {
-  color: var(--c-ink);
-  font-weight: var(--fw-medium);
-}
-.intro-opt__role { color: var(--c-ink-3); }
-.intro-opt__bio {
+.intro-v__short {
   color: var(--c-ink-2);
-  font-size: var(--fs-read);
+  font-size: var(--fs-md);
   line-height: var(--lh-body);
   text-wrap: pretty;
+}
+.intro-v .link { text-decoration-color: var(--c-line-strong); }
+.intro-v .link:hover { text-decoration-color: currentColor; }
+
+/* V1. Statement, then a hairline and four quiet columns on the work grid. */
+.intro-v--1 { gap: var(--sp-7); }
+.intro-v--1 .intro-v__statement { max-width: var(--measure); }
+.intro-v__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+}
+.intro-v__facts > div {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+}
+.intro-v__facts dt { color: var(--c-ink-3); }
+.intro-v__facts dd {
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+/* V3. Editorial: regular-weight statement, one phrase bold, details in one row under a hairline. */
+.intro-v--3 { gap: var(--sp-6); }
+.intro-v__editorial {
+  max-width: var(--measure);
+  color: var(--c-ink-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+.intro-v__editorial strong {
+  color: var(--c-ink);
+  font-weight: var(--fw-bold);
+}
+.intro-v__editorial .link { color: var(--c-ink-2); }
+.intro-v__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-4) 0 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-line);
+  color: var(--c-ink-3);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+.intro-v__row li + li::before {
+  content: '·';
+  margin-right: var(--sp-3);
+  color: var(--c-line-strong);
+}
+.intro-v__row .link { color: var(--c-ink); }
+
+@media (min-width: 44rem) {
+  /* V1: columns size to their content and spread to the edges, so no value orphans a word. */
+  .intro-v__facts {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+  /* V3: resume sits at the far right, so the row spans the hairline. */
+  .intro-v__row li:last-child { margin-left: auto; }
+  .intro-v__row li:last-child::before { content: none; }
+}
+
+/* V4. Two columns on the work grid: statement over the left card, place, time and roles over the right. */
+.intro-v--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6) var(--sp-4);
+  align-items: stretch;
+}
+
+.intro-v__side {
+  display: grid;
+  align-content: space-between;
+  gap: var(--sp-4);
+  max-width: var(--measure-bio);
+}
+.intro-v__place {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--c-ink-3);
+  /* Sits on the statement's first line. */
+  padding-top: var(--sp-2);
+}
+.intro-v__dot {
+  width: var(--sp-2);
+  height: var(--sp-2);
+  border-radius: 50%;
+  background: var(--c-ink-3);
+}
+
+@media (max-width: 44rem) {
+  .intro-v__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intro-v--4 { grid-template-columns: minmax(0, 1fr); }
+  .intro-v__place { padding-top: 0; }
+  /* The dot row stacks instead of wrapping, so no line starts with a dot. */
+  .intro-v__row { flex-direction: column; }
+  .intro-v__row li + li::before { content: none; }
 }
 
 /* Quiet logo-blue accents. */

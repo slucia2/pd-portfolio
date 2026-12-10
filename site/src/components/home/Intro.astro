@@ -1,10 +1,17 @@
 ---
 import InlineText from '../ui/InlineText.astro';
 import { intro, site } from '../../data/home';
+import type { Inline } from '../../data/home';
 const [first, ...rest] = intro.paragraphs;
-/** Header proposals A and B: dev only, hidden unless picked in the Style options panel (dev-options.css). */
+/** Header variations V1 to V4: dev only, hidden unless picked in the Style options panel (dev-options.css). */
 const dev = import.meta.env.DEV;
-const { statement, card } = intro;
+const h = intro.header;
+/** V3: the lead with its key phrase pulled out so it can be set bold. */
+const leadSplit = (h ? intro.lead : []).flatMap((p): (Inline | { bold: string })[] => {
+  if (!h || typeof p !== 'string' || !p.includes(h.keyPhrase)) return [p];
+  const [before, after] = p.split(h.keyPhrase);
+  return [before, { bold: h.keyPhrase }, after];
+});
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
@@ -14,24 +21,60 @@ const { statement, card } = intro;
   </div>
   {rest.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
   {
-    dev && statement && (
-      <div class="intro-opt intro-opt--a">
-        <p class="intro-opt__statement">
-          {statement.before}<span class="intro-opt__name">{statement.name}</span>{statement.after}
-        </p>
-        <p class="intro-opt__subline"><InlineText parts={statement.subline} /></p>
-      </div>
-    )
-  }
-  {
-    dev && card && (
-      <div class="intro-opt intro-opt--b">
-        <p class="intro-opt__id">
-          <span class="intro-opt__who" aria-hidden="true">{card.name}</span>
-          <span class="intro-opt__role">{card.role}</span>
-        </p>
-        <p class="intro-opt__bio"><InlineText parts={card.bio} /></p>
-      </div>
+    dev && h && (
+      <>
+        {/* V1. Statement in the heading face, then a four-column meta row on the work grid. */}
+        <div class="intro-v intro-v--1">
+          <p class="intro-v__statement"><InlineText parts={intro.lead} /></p>
+          <dl class="intro-v__facts">
+            {h.facts.map((f) => (
+              <div>
+                <dt class="label">{f.label}</dt>
+                <dd><InlineText parts={f.value} /></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* V3. Editorial: lead in the heading face at regular weight, one phrase bold, details in one row. */}
+        <div class="intro-v intro-v--3">
+          <p class="intro-v__editorial">
+            {leadSplit.map((p) =>
+              typeof p === 'object' && 'bold' in p ? <strong>{p.bold}</strong> : <InlineText parts={[p]} />,
+            )}
+          </p>
+          <ul class="intro-v__row" role="list">
+            {h.row.map((item) => <li><InlineText parts={item} /></li>)}
+          </ul>
+        </div>
+
+        {/* V4. On the work grid: lead in the left card's column, place and roles in the right one. */}
+        <div class="intro-v intro-v--4">
+          <p class="intro-v__statement"><InlineText parts={intro.lead} /></p>
+          <div class="intro-v__side">
+            <p class="intro-v__place label">
+              <span class="intro-v__dot" aria-hidden="true"></span>
+              <span>{site.location}<span class="visually-hidden">, local time</span><span data-local-time></span></span>
+            </p>
+            <p class="intro-v__short"><InlineText parts={h.short} /></p>
+          </div>
+        </div>
+      </>
     )
   }
 </section>
+{
+  dev && h && (
+    <script is:inline>
+      // V4: Seattle local time next to the location, updated each minute.
+      (function () {
+        var el = document.querySelector('[data-local-time]');
+        if (!el) return;
+        var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
+        function tick() { el.textContent = ' · ' + fmt.format(new Date()).toLowerCase().replace(' ', ' '); }
+        tick();
+        setInterval(tick, 30000);
+      })();
+    </script>
+  )
+}

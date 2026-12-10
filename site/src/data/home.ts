@@ -27,10 +27,17 @@ const claimRunnerLink: Inline = { text: 'ClaimRunner', href: 'https://www.claimr
 export const intro: {
   lead: Inline[];
   paragraphs: Inline[][];
-  /** Header option A, dev panel only: one statement line, then a quiet subline. */
-  statement?: { before: string; name: string; after: string; subline: Inline[] };
-  /** Header option B, dev panel only: name, role, short bio. */
-  card?: { name: string; role: string; bio: Inline[] };
+  /** Header variations V1 to V4, dev "Style options" panel only. Never rendered in production. */
+  header?: {
+    /** V4: paragraphs[0] trimmed to the two roles. */
+    short: Inline[];
+    /** V3: the phrase inside the lead that is set bold. Must appear in the lead's text. */
+    keyPhrase: string;
+    /** V1: label and value pairs across the work grid's four columns. */
+    facts: { label: string; value: Inline[] }[];
+    /** V3: one row of details, separated by dots. */
+    row: Inline[][];
+  };
 } = {
   lead: [
     'From managing ',
@@ -46,29 +53,28 @@ export const intro: {
       ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
     ],
   ],
-  // PROPOSAL, needs Sam's OK. Header option A (dev "Style options" panel only, never in production).
-  statement: {
-    before: "I'm ",
-    name: 'Sam Lucia',
-    after: ", a product designer helping people navigate systems they aren't experts in.",
-    subline: [
+  // Header variations (dev panel only). Every value is Sam's wording, trimmed, unless marked PROPOSAL.
+  header: {
+    short: [
       'Co-founder and design lead at ',
       claimRunnerLink,
       ', an AI guide for small claims court. Before that, product designer and analyst at ',
       { text: 'T-Mobile', nowrap: true },
       '.',
     ],
-  },
-  // PROPOSAL, needs Sam's OK. Header option B (dev "Style options" panel only, never in production).
-  card: {
-    name: 'Sam Lucia',
-    role: 'Product designer, Seattle',
-    bio: [
-      "I'm co-founder and design lead at ",
-      claimRunnerLink,
-      ', an AI guide for small claims court. Before that, I was a product designer and analyst at ',
-      { text: 'T-Mobile', nowrap: true },
-      ". My work is about helping people navigate systems they aren't experts in.",
+    keyPhrase: "helping people navigate systems they aren't experts in",
+    facts: [
+      // PROPOSAL, needs Sam's OK: the labels "Now", "Before" and "Based in" are new words.
+      { label: 'Now', value: [claimRunnerLink, ', co-founder and design lead'] },
+      { label: 'Before', value: [{ text: 'T-Mobile', nowrap: true }, ', product designer and analyst'] },
+      { label: 'Based in', value: [site.location] },
+      { label: 'Open to', value: ['Product, design, and consulting work'] },
+    ],
+    row: [
+      [site.location],
+      ['Co-founder and design lead at ', claimRunnerLink],
+      ['Before that, product designer at ', { text: 'T-Mobile', nowrap: true }],
+      [{ text: 'View resume', href: '/resume.pdf', external: true }],
     ],
   },
 };
