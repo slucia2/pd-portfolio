@@ -2,6 +2,35 @@
 
 Read this with `CLAUDE.md` before changing anything. This file covers the work done in the claude.ai chat so a Claude Code session can pick it up.
 
+## Start here (Dec 10 handoff)
+
+Header is the only open design thread. Everything below this section is history.
+
+**Where it stands**
+- Branch `redesign`, all committed locally, nothing pushed. Production header is still the run-in intro (`intro.lead` + paragraphs in home.ts, 18 to 20px, only the lead sentence medium weight).
+- Dev-only "Style options" panel (Site.astro + `styles/dev-options.css`, markup in `components/home/Intro.astro` behind `import.meta.env.DEV`, select with `?sx-header=r1..r4`) holds four header versions modeled on references Sam sent: r1 Grok, r2 Calendly, r3 Stripe, r4 Titan. Plain boxes stand in for images. Headline is Sam's phrase "Helping people navigate systems they aren't experts in." New words marked `// PROPOSAL` in home.ts: "See my work", "Now". Waiting on Sam's pick.
+- Sam's reference images are not in the repo (they live in the claude.ai project library).
+
+**Sam's standing header rules**
+- No name and no "product designer" (the logo has his name).
+- Bold one sentence max. Not too much to read.
+- Generous space before Selected work; the work shouldn't feel "aggressively present".
+- Match the site's fonts and style. Use the full width when adding details like Seattle.
+- Wants it less generic: start from his references, use a box where an image is needed.
+
+**Rejected header directions (don't bring back)**
+- 47px bold Jenny/Drew statement ("huge for text"); splits with a heavy right column; key-facts block; boxed profile card; side link list.
+- Conventional A/B (statement with name; name/role/bio): didn't match site style.
+- Round 2: statement + meta row, editorial one-row, two columns with local time.
+- Round 3: route line, Figma-style annotated phrases, status bar, taller header: "drifting towards more generic".
+
+**Other rules from Sam**
+- Never change the work cards without his explicit OK.
+- No AI copy until he has something real to say. "How I work" is removed; a `story` draft slot (dev only) waits for his writing.
+- Every proposal goes through one independent reviewer subagent before Sam sees it. Keep threads short; batch rounds.
+
+**After Sam picks a header**: fold it into Intro.astro and home.css with tokens, delete the panel option markup and `dev-options.css` header rules, update CLAUDE.md's "Jenny Wen bio format" line (needs Sam's OK), then the ship checklist in Open items 7 and 8.
+
 ## Where things are
 
 - Branch `redesign`. Main is untouched; `v1-live` tags the old cartridge site (local tag, push it with the branch).
@@ -69,3 +98,4 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 - Dec 10: "How I work" removed from the home page (generic). A `story` draft slot replaces it; Sam writes it. AI piece on hold until Sam has something real to say.
 - Dec 10, header round 2 (dev panel, reviewed): no name or "product designer" in the header (logo has it), one more spacing step before Selected work. Options: 1 statement + 4-column meta row (labels Now/Before/Based in/Open to need Sam's OK), 2 editorial lead with one bold phrase + one detail row, 3 two columns on the work grid with Seattle local time.
 - Dec 10, header round 3 (dev panel, reviewed): header owns more of the first screen (min-height clamp(22rem, 50vh, 32rem)) so the work comes in calmer. Options: 1 two columns with Seattle local time, 2 route line T-Mobile to ClaimRunner to open to, 3 annotated statement (Figma-style selection tags, screenshot peek on hover/focus). Status-bar take dropped by review.
+- Dec 10, header round 4 (dev panel, one reviewer): versions modeled on Sam's four references (r1 Grok, r2 Calendly, r3 Stripe, r4 Titan), boxes for images, headline "Helping people navigate systems they aren't experts in." Round 3 options removed. See "Start here" above.

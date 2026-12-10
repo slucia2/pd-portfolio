@@ -66,13 +66,15 @@
   --fs-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);       /* 28–36 section headings, feature title */
   --fs-3xl: clamp(2.25rem, 1.5rem + 2.6vw, 3rem);        /* 36–48 metrics */
   --fs-4xl: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem);       /* 40–72 contact line */
+  --fs-display: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);  /* 40–68 header statement (dev options) */
+  --fs-display-sm: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); /* 36–60 header statement in a half column (dev options) */
 
   --lh-tight: 1.08;
   --lh-snug: 1.3;
   --lh-body: 1.6;
   --lh-intro: 1.52;
-  --lh-annotated: 1.9;     /* header option: room under each line for selection tags */
   --tracking-display: -0.02em;
+  --tracking-caps: 0.06em;  /* small uppercase eyebrows and tags (dev options) */
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -105,13 +107,6 @@
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
   --section-gap: clamp(4.5rem, 3rem + 5vw, 8rem);
   --intro-gap: clamp(3rem, 2rem + 4vw, 5rem); /* intro to Selected work: tighter so work shows sooner */
-
-  /* Figma-style selection (selection boxes over screenshots and text) */
-  --sel-stroke: 1.5px;
-  --sel-handle: var(--sp-2);
-  --sel-trim-top: 0.12em;    /* pulls the box in to the glyphs on text */
-  --sel-trim-bottom: 0.04em;
-  --peek-w: 18rem;           /* hover preview of a screen */
 
   /* Shape */
   --radius-sm: 8px;

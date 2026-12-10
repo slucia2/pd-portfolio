@@ -27,14 +27,23 @@ const claimRunnerLink: Inline = { text: 'ClaimRunner', href: 'https://www.claimr
 export const intro: {
   lead: Inline[];
   paragraphs: Inline[][];
-  /** Header variations, dev "Style options" panel only. Never rendered in production. */
+  /** Header variations r1 to r4 (after Grok, Calendly, Stripe, Titan), dev "Style options" panel only. Never in production. */
   header?: {
-    /** Two columns: paragraphs[0] trimmed to the two roles. */
-    short: Inline[];
-    /** Annotated: the lead again, with its two endpoints marked. Tags reuse org and years from `experience`. */
-    annotated: (string | { text: string; href: string; external?: boolean; tag: string; peek: string })[];
-    /** Route: where the line goes after the current node. */
-    next: string;
+    /** Sam's own phrase from the lead, as the big statement. */
+    headline: string;
+    /** The lead's first half, as its own line. */
+    from: string;
+    /** paragraphs[0] trimmed to the two roles. */
+    roles: Inline[];
+    /** Small line above the statement: a strong word, a rule, then quiet text. */
+    eyebrow: { strong: string; text: string };
+    /** Small tag and line above the statement. */
+    now: { tag: string; text: string; href: string };
+    /** Under the buttons. */
+    note: string;
+    buttons: { primary: { label: string; href: string }; secondary: { label: string; href: string } };
+    /** Stats row: work card metric values to show, in order. */
+    stats: string[];
   };
 } = {
   lead: [
@@ -51,34 +60,27 @@ export const intro: {
       ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
     ],
   ],
-  // Header variations (dev panel only). Every value is Sam's wording, trimmed. No new words.
+  // Header variations (dev panel only). Sam's wording, trimmed, unless marked PROPOSAL.
   header: {
-    short: [
+    headline: "Helping people navigate systems they aren't experts in.",
+    from: 'From managing enterprise permissions to filing a small claims case.',
+    roles: [
       'Co-founder and design lead at ',
       claimRunnerLink,
       ', an AI guide for small claims court. Before that, product designer and analyst at ',
       { text: 'T-Mobile', nowrap: true },
       '.',
     ],
-    annotated: [
-      'From managing ',
-      {
-        text: 'enterprise permissions',
-        href: '/work/enterprise-permissions/',
-        tag: 'T-Mobile, 2023 – 2026',
-        peek: '/images/enterprise-permissions/ep-hero.png',
-      },
-      ' to filing a ',
-      {
-        text: 'small claims case',
-        href: 'https://www.claimrunner.ai/',
-        external: true,
-        tag: 'ClaimRunner, 2026 – now',
-        peek: '/images/explorations/v3/thumb-claimrunner.png',
-      },
-      ", my work is about helping people navigate systems they aren't experts in.",
-    ],
-    next: 'Open to product, design, and consulting work',
+    eyebrow: { strong: 'ClaimRunner', text: 'Co-founder and design lead' },
+    // PROPOSAL, needs Sam's OK: the tag word "Now".
+    now: { tag: 'Now', text: 'Co-founder and design lead at ClaimRunner', href: 'https://www.claimrunner.ai/' },
+    note: `${site.location} · Open to product, design, and consulting work.`,
+    buttons: {
+      // PROPOSAL, needs Sam's OK: the button label "See my work". "View resume" is the contact menu's label.
+      primary: { label: 'See my work', href: '#work' },
+      secondary: { label: 'View resume', href: '/resume.pdf' },
+    },
+    stats: ['150K+', '67%', '3,000+'],
   },
 };
 

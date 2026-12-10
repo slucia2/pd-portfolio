@@ -1,12 +1,20 @@
 ---
 import InlineText from '../ui/InlineText.astro';
-import { intro, site, experience } from '../../data/home';
+import { intro, site, work } from '../../data/home';
 const [first, ...rest] = intro.paragraphs;
-/** Header variations: dev only, hidden unless picked in the Style options panel (dev-options.css). */
+/** Header variations r1 to r4: dev only, hidden unless picked in the Style options panel (dev-options.css). */
 const dev = import.meta.env.DEV;
 const h = intro.header;
-/** Route: the two stops, straight from the experience list. */
-const stops = ['T-Mobile', 'ClaimRunner'].map((org) => experience.find((e) => e.org === org)!);
+/** Stats straight from the work card metrics. */
+const metrics = work.flatMap((w) => w.metrics);
+const stats = (h?.stats ?? []).map((v) => metrics.find((m) => m.value === v)!).filter(Boolean);
+/** Logos row: places from the experience and education lists. */
+const logos = [
+  { src: '/images/logos/tmobile.svg', name: 'T-Mobile' },
+  { src: '/images/logos/claimrunner.png', name: 'ClaimRunner' },
+  { src: '/images/logos/rangers-ai.svg', name: 'Rangers AI', wordmark: true },
+  { src: '/images/logos/uw.svg', name: 'University of Washington' },
+];
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
@@ -18,78 +26,90 @@ const stops = ['T-Mobile', 'ClaimRunner'].map((org) => experience.find((e) => e.
   {
     dev && h && (
       <>
-        {/* Two columns on the work grid: statement over the left card, place, time and roles over the right. */}
-        <div class="intro-v intro-v--4">
-          <p class="intro-v__statement"><InlineText parts={intro.lead} /></p>
-          <div class="intro-v__side">
-            <p class="intro-v__place label">
-              <span class="intro-v__dot" aria-hidden="true"></span>
-              <span>{site.location}<span class="visually-hidden">, local time</span><span data-local-time></span></span>
+        {/* r1, after Grok: eyebrow, two-line statement and pill buttons left; a short paragraph far right. */}
+        <div class="intro-r intro-r--1">
+          <div class="r1__main">
+            <p class="r-eyebrow">
+              <strong>{h.eyebrow.strong}</strong>
+              <span>{h.eyebrow.text}</span>
             </p>
-            <p class="intro-v__short"><InlineText parts={h.short} /></p>
+            <p class="r1__headline">{h.headline}</p>
+            <p class="r-buttons">
+              <a class="r-btn r-btn--pill r-btn--solid" href={h.buttons.primary.href}>{h.buttons.primary.label}</a>
+              <a class="r-btn r-btn--pill r-btn--outline" href={h.buttons.secondary.href} target="_blank" rel="noopener noreferrer">{h.buttons.secondary.label}</a>
+            </p>
           </div>
+          <p class="r1__side">
+            <span class="r-ink">{h.from}</span> <InlineText parts={h.roles} />
+          </p>
         </div>
 
-        {/* Route: the statement, then a thin line from T-Mobile to ClaimRunner that runs on toward what's next. */}
-        <div class="intro-v intro-v--5">
-          <p class="intro-v__big"><InlineText parts={intro.lead} /></p>
-          <ol class="route" role="list">
-            {stops.map((e) => (
-              <li class:list={['route__stop', { 'route__stop--now': e.current }]}>
-                <span class="route__node" aria-hidden="true"></span>
-                <span class="route__org">
-                  {e.href ? <a class="link" href={e.href} target="_blank" rel="noopener noreferrer">{e.org}</a> : e.org}
-                </span>
-                <span class="route__years label">{e.years}</span>
+        {/* r2, after Calendly: centered statement, grey sub, two buttons, a small note, then a large rounded panel. */}
+        <div class="intro-r intro-r--2">
+          <p class="r2__headline">{h.headline}</p>
+          <p class="r2__sub"><InlineText parts={h.roles} /></p>
+          <p class="r-buttons r2__buttons">
+            <a class="r-btn r-btn--solid" href={h.buttons.primary.href}>{h.buttons.primary.label}</a>
+            <a class="r-btn r-btn--solid" href={h.buttons.secondary.href} target="_blank" rel="noopener noreferrer">{h.buttons.secondary.label}</a>
+          </p>
+          <p class="r2__note">{h.note}</p>
+          <div class="r-box r2__panel" aria-hidden="true"><span>Image</span></div>
+        </div>
+
+        {/* r3, after Stripe: small eyebrow, one big paragraph (first sentence in ink), square buttons,
+            a shape bleeding off the right edge, then a logos row between hairlines. */}
+        <div class="intro-r intro-r--3">
+          <div class="r-box r3__shape" aria-hidden="true"><span>Image</span></div>
+          <p class="r3__eyebrow">{site.location}</p>
+          <p class="r3__para"><span class="r-ink">{h.headline}</span> <InlineText parts={h.roles} /></p>
+          <p class="r-buttons">
+            <a class="r-btn r-btn--solid" href={h.buttons.primary.href}>{h.buttons.primary.label}</a>
+            <a class="r-btn r-btn--outline" href={h.buttons.secondary.href} target="_blank" rel="noopener noreferrer">{h.buttons.secondary.label}</a>
+          </p>
+          <ul class="r3__logos" role="list">
+            {logos.map((l) => (
+              <li>
+                <img src={l.src} alt={l.wordmark ? l.name : ''} class:list={{ 'is-wordmark': l.wordmark }} />
+                {!l.wordmark && <span>{l.name}</span>}
               </li>
             ))}
-            <li class="route__next label"><span class="route__node route__node--next" aria-hidden="true"></span>{h.next}</li>
-          </ol>
+          </ul>
         </div>
 
-        {/* Annotated: the statement with its two endpoints selected, Figma style.
-            Hover or focus on a phrase shows the real screen in the empty column to the right. */}
-        <div class="intro-v intro-v--6">
-          <p class="intro-v__annotated">
-            {h.annotated.map((p, i) =>
-              typeof p === 'string' ? (
-                p
-              ) : (
-                <span class={`ann ann--${i}`}>
-                  <a class="link ann__link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                    {p.text}<span class="visually-hidden"> ({p.tag})</span>
-                  </a>
-                  <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-                  <span class="ann__tag" aria-hidden="true">{p.tag}</span>
-                </span>
-              ),
-            )}
-          </p>
-          {h.annotated.map((p, i) =>
-            typeof p === 'string' ? null : (
-              <img class={`ann__peek ann__peek--${i}`} src={p.peek} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            ),
-          )}
+        {/* r4, after Titan: a framed two-column grid. Top: tag line, statement and buttons left, image box right.
+            Bottom, under a rule: a short descriptor left, three stats from the work cards right. */}
+        <div class="intro-r intro-r--4">
+          <div class="r4__cell r4__lt">
+            <p class="r4__now">
+              <span class="r4__tag">{h.now.tag}</span>
+              <a href={h.now.href} target="_blank" rel="noopener noreferrer">{h.now.text}<span class="r4__caret" aria-hidden="true"> ▸</span></a>
+            </p>
+            <div class="r4__hero">
+              <p class="r4__headline">{h.headline}</p>
+              <p class="r-buttons">
+                <a class="r-btn r-btn--pill r-btn--solid" href={h.buttons.primary.href}>{h.buttons.primary.label} <span aria-hidden="true">→</span></a>
+                <a class="r-btn r-btn--text" href={h.buttons.secondary.href} target="_blank" rel="noopener noreferrer">{h.buttons.secondary.label}</a>
+              </p>
+            </div>
+          </div>
+          <div class="r4__cell r4__rt">
+            <div class="r-box r4__image" aria-hidden="true"><span>Image</span></div>
+          </div>
+          <div class="r4__cell r4__lb">
+            <p class="r4__desc">{h.from}</p>
+          </div>
+          <div class="r4__cell r4__rb">
+            <dl class="r4__stats">
+              {stats.map((m) => (
+                <div>
+                  <dt>{m.label.charAt(0).toUpperCase() + m.label.slice(1)}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </>
     )
   }
 </section>
-{
-  dev && h && (
-    <script is:inline>
-      // Seattle local time next to the location, updated every 30 seconds.
-      (function () {
-        var els = document.querySelectorAll('[data-local-time]');
-        if (!els.length) return;
-        var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
-        function tick() {
-          var t = ' · ' + fmt.format(new Date()).toLowerCase().replace(' ', '\u00a0');
-          els.forEach(function (el) { el.textContent = t; });
-        }
-        tick();
-        setInterval(tick, 30000);
-      })();
-    </script>
-  )
-}
