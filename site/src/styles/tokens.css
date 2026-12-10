@@ -67,7 +67,7 @@
   --fs-3xl: clamp(2.25rem, 1.5rem + 2.6vw, 3rem);        /* 36–48 metrics */
   --fs-4xl: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem);       /* 40–72 contact line */
   --fs-display: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);  /* 40–68 header statement (dev options) */
-  --fs-display-sm: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); /* 36–60 header statement in a half column (dev options) */
+  --fs-display-sm: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); /* 36–60 home header statement */
 
   --lh-tight: 1.08;
   --lh-snug: 1.3;

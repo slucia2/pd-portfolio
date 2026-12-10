@@ -14,43 +14,91 @@
 
 /* ---------- Intro ---------- */
 
+/* Same two columns and gap as the work grid, so the text on the right starts on the right card's edge. */
 .intro {
   display: grid;
-  gap: var(--sp-5);
-  max-width: var(--measure-bio);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-7);
+  align-items: start;
+  padding-top: var(--sp-6);
 }
 
-.intro__first,
-.intro__p {
-  color: var(--c-ink-2);
-  font-size: var(--fs-intro);
-  line-height: var(--lh-intro);
+.intro__statement {
+  max-width: 11em;
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-display-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+.intro__text {
+  max-width: var(--measure-bio);
+  /* Optically level with the statement's first line. */
+  padding-top: var(--sp-2);
+  color: var(--c-ink-3);
+  font-size: var(--fs-read);
+  line-height: var(--lh-body);
   text-wrap: pretty;
 }
 
-/* Lead sentence runs in at the start of the first paragraph. */
-.intro__first > p {
-  display: inline;
-}
-
 .intro__lead {
+  color: var(--c-ink-2);
+  font-weight: var(--fw-semibold);
+}
+
+.intro__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.intro__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 999px;
   color: var(--c-ink);
+  font-size: var(--fs-md);
   font-weight: var(--fw-medium);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
-.intro .link {
-  color: var(--c-ink);
-  text-decoration-color: var(--c-line-strong);
+.intro__btn:hover {
+  border-color: var(--c-ink);
 }
 
-.intro .link:hover {
-  text-decoration-color: currentColor;
+.intro__btn--solid {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-surface);
+}
+
+.intro__btn--solid:hover {
+  border-color: var(--c-ink-2);
+  background: var(--c-ink-2);
+}
+
+@media (max-width: 44rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-5);
+    padding-top: 0;
+  }
+  .intro__text { padding-top: 0; }
+  .intro__actions { margin-top: var(--sp-2); }
 }
 
 /* ---------- Selected work ---------- */
 
 .intro + .work {
-  margin-top: calc(var(--intro-gap) - var(--section-gap));
+  margin-top: calc(var(--intro-gap) + var(--sp-7) - var(--section-gap));
 }
 
 .work__grid {

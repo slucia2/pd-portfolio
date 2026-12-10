@@ -19,55 +19,16 @@ export const site = {
 };
 
 /**
- * Intro: `lead` is the opening sentence, set heavier in full ink as the start of the first paragraph.
- * `paragraphs[0]` continues that paragraph; the rest are their own paragraphs.
+ * Intro (home header): a short statement on the left; on the right, one sentence in ink
+ * followed by a quieter line; then two actions. Sam's wording (Dec 10).
  */
-const claimRunnerLink: Inline = { text: 'ClaimRunner', href: 'https://www.claimrunner.ai/', external: true };
-
-export const intro: {
-  lead: Inline[];
-  paragraphs: Inline[][];
-  /** Header variations r1 to r3 (after Grok, Calendly, Stripe), dev "Style options" panel only. Never in production. */
-  header?: {
-    /** Sam's own phrase from the lead, as the big statement. */
-    headline: string;
-    /** The lead's first half, as its own line. */
-    from: string;
-    /** paragraphs[0] trimmed to the two roles. */
-    roles: Inline[];
-    /** Small line above the statement: a strong word, a rule, then quiet text. */
-    eyebrow: { strong: string; text: string };
-    /** Small line under the sub (r2). */
-    note: string;
-  };
-} = {
-  lead: [
-    'From managing ',
-    { text: 'enterprise permissions', href: '/work/enterprise-permissions/' },
-    " to filing a small claims case, my work is about helping people navigate systems they aren't experts in.",
-  ],
-  paragraphs: [
-    [
-      "I'm co-founder and design lead at ",
-      claimRunnerLink,
-      ', an AI guide for small claims court. Before that, I was a product designer and analyst at ',
-      { text: 'T-Mobile', nowrap: true },
-      ', helping bring Magenta Pulse to life for over 150,000 employees and later working on the systems behind commission payouts.',
-    ],
-  ],
-  // Header variations (dev panel only). Sam's wording, trimmed, unless marked PROPOSAL.
-  header: {
-    headline: "Helping people navigate systems they aren't experts in.",
-    from: 'From managing enterprise permissions to filing a small claims case.',
-    roles: [
-      'Co-founder and design lead at ',
-      claimRunnerLink,
-      ', an AI guide for small claims court. Before that, product designer and analyst at ',
-      { text: 'T-Mobile', nowrap: true },
-      '.',
-    ],
-    eyebrow: { strong: 'ClaimRunner', text: 'Co-founder and design lead' },
-    note: `${site.location} · Open to product, design, and consulting work.`,
+export const intro = {
+  statement: 'Specialized systems for everyday users',
+  lead: 'From business requirements to working products.',
+  body: 'Combining product design, management, information architecture, and applied AI.',
+  actions: {
+    work: { label: 'Selected work', href: '#work' },
+    /** Label and mailto come from `contact`. */
   },
 };
 

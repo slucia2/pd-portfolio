@@ -1,66 +1,13 @@
 ---
-import InlineText from '../ui/InlineText.astro';
-import { intro, site } from '../../data/home';
-const [first, ...rest] = intro.paragraphs;
-/** Header variations r1 to r3: dev only, hidden unless picked in the Style options panel (dev-options.css). */
-const dev = import.meta.env.DEV;
-const h = intro.header;
-/** Logos row: places from the experience and education lists. */
-const logos = [
-  { src: '/images/logos/tmobile.svg', name: 'T-Mobile' },
-  { src: '/images/logos/claimrunner.png', name: 'ClaimRunner' },
-  { src: '/images/logos/rangers-ai.svg', name: 'Rangers AI', wordmark: true },
-  { src: '/images/logos/uw.svg', name: 'University of Washington' },
-];
+import { contact, intro, site } from '../../data/home';
+/** Home header. Two columns on the work grid: the statement left, the lead and body right, then two actions. */
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
-  <div class="intro__first">
-    <p class="intro__lead"><InlineText parts={intro.lead} /></p>{' '}
-    <p class="intro__p"><InlineText parts={first} /></p>
-  </div>
-  {rest.map((para) => <p class="intro__p"><InlineText parts={para} /></p>)}
-  {
-    dev && h && (
-      <>
-        {/* r1, after Grok: eyebrow, two-line statement left; a short paragraph far right. */}
-        <div class="intro-r intro-r--1">
-          <div class="r1__main">
-            <p class="r-eyebrow">
-              <strong>{h.eyebrow.strong}</strong>
-              <span>{h.eyebrow.text}</span>
-            </p>
-            <p class="r1__headline">{h.headline}</p>
-          </div>
-          <p class="r1__side">
-            <span class="r-ink">{h.from}</span> <InlineText parts={h.roles} />
-          </p>
-        </div>
-
-        {/* r2, after Calendly: centered statement, grey sub, a small note, then a large rounded panel. */}
-        <div class="intro-r intro-r--2">
-          <p class="r2__headline">{h.headline}</p>
-          <p class="r2__sub"><InlineText parts={h.roles} /></p>
-          <p class="r2__note">{h.note}</p>
-          <div class="r-box r2__panel" aria-hidden="true"><span>Image</span></div>
-        </div>
-
-        {/* r3, after Stripe: small eyebrow, one big paragraph (first sentence in ink),
-            a shape bleeding off the right edge, then a logos row between hairlines. */}
-        <div class="intro-r intro-r--3">
-          <div class="r-box r3__shape" aria-hidden="true"><span>Image</span></div>
-          <p class="r3__eyebrow">{site.location}</p>
-          <p class="r3__para"><span class="r-ink">{h.headline}</span> <InlineText parts={h.roles} /></p>
-          <ul class="r3__logos" role="list">
-            {logos.map((l) => (
-              <li>
-                <img src={l.src} alt={l.wordmark ? l.name : ''} class:list={{ 'is-wordmark': l.wordmark }} />
-                {!l.wordmark && <span>{l.name}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </>
-    )
-  }
+  <p class="intro__statement">{intro.statement}</p>
+  <p class="intro__text"><span class="intro__lead">{intro.lead}</span> {intro.body}</p>
+  <p class="intro__actions">
+    <a class="intro__btn intro__btn--solid" href={intro.actions.work.href}>{intro.actions.work.label}</a>
+    <a class="intro__btn" href={`mailto:${contact.email}`}>{contact.cta}</a>
+  </p>
 </section>

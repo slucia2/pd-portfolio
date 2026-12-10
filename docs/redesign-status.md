@@ -7,10 +7,9 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 Header is the only open design thread. Everything below this section is history.
 
 **Where it stands**
-- Branch `redesign`, all committed locally, nothing pushed. Production header is still the run-in intro (`intro.lead` + paragraphs in home.ts, 18 to 20px, only the lead sentence medium weight).
-- Dev-only "Style options" panel (Site.astro + `styles/dev-options.css`, markup in `components/home/Intro.astro` behind `import.meta.env.DEV`, select with `?sx-header=r1..r3`) holds three header versions modeled on references Sam sent: r1 Grok, r2 Calendly, r3 Stripe. Plain boxes stand in for images. Headline is Sam's phrase "Helping people navigate systems they aren't experts in."
-- Dec 10: Sam dropped Titan (r4) and all header buttons (resume, "See my work"). Recommended r1: its two columns now use the work grid (same columns and gap), so the right paragraph starts on the right card's edge; it's the shortest read and keeps Selected work above the fold. Caveats: its statement is 60px (could drop to `--fs-3xl`), and it has the least space before the work of the three. `.r1__side` top padding is hand-tuned; redo it with tokens when folding in.
-- Sam's reference images are not in the repo (they live in the claude.ai project library).
+- Branch `redesign`, nothing pushed. Header decided Dec 10 and built for real (Intro.astro, `.intro` in home.css, copy in `intro` in home.ts): statement "Specialized systems for everyday users" left; right column "From business requirements to working products." in semibold ink-2, then a grey line; two pill buttons, "Selected work" (#work) and "Let's work together" (mailto, same as the footer). Columns and gap match the work grid, so the right column starts on the right card's edge. Grok-style; the dev header variants and their panel option are deleted.
+- Next open item: logo and font pairing (rounded blue samlucia wordmark vs the Manrope headings). Propose validated options before changing anything.
+- CLAUDE.md still says the intro follows Jenny Wen's bio format; needs Sam's OK to update.
 
 **Sam's standing header rules**
 - No name and no "product designer" (the logo has his name).
