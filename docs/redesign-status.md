@@ -6,6 +6,8 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 
 **Dec 11: ship prep.** Style guide is dropped from production builds (astro.config.mjs), the unlinked /explorations/fresh page is deleted. Fresh review passed the 360px, contrast, focus and production-output checks; fixed the clipped work card focus ring, the cramped two-column header at tablet width (breakpoint 44rem to 58rem), the squeezed Rangers AI logo in Experience, and two token gaps (pill radius, card ink). Open copy questions for Sam: "Founding designer" on the ClaimRunner build card vs "Co-founder, product design"; "RangersAI" chip vs "Rangers AI" elsewhere; the one "&" in the copy. Branch pushed with v1-live; PR to main is open, not merged.
 
+**Dec 11, later:** About was unlinked. Added a short About block under Selected work (copy taken from the approved About headline and first intro sentence, `aboutTeaser` in home.ts) with "More about me", and About as the first item in the "Let's work together" menu. Favicon is the blue star (`public/favicon.svg`) on every layout.
+
 Header is the only open design thread. Everything below this section is history.
 
 **Where it stands**

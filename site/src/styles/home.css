@@ -719,6 +719,42 @@
   }
 }
 
+/* ---------- About teaser ---------- */
+
+.about-teaser {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-2);
+}
+
+.about-teaser__lead {
+  max-width: var(--measure);
+  color: var(--c-ink-2);
+  font-size: var(--fs-read);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+.about-teaser__body {
+  max-width: var(--measure);
+  color: var(--c-ink-3);
+  font-size: var(--fs-read);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.about-teaser__link {
+  margin-top: var(--sp-3);
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 0.18em;
+}
+
+.about-teaser__link:hover { text-decoration-color: currentColor; }
+
 /* ---------- Contact ---------- */
 
 .contact {

@@ -390,3 +390,14 @@ export const contact = {
     { label: 'GitHub', href: 'https://github.com/slucia2' },
   ],
 }
+
+/**
+ * Short About block under Selected work. Lines are from Sam's approved About copy
+ * (`aboutPage.headline` and the first sentence of `aboutPage.intro`), not new writing.
+ */
+export const aboutTeaser = {
+  heading: 'About',
+  lead: "Complexity shouldn't be a barrier to getting things done.",
+  body: "I've always been interested in how people learn, navigate unfamiliar systems, and figure out what to do next.",
+  link: { label: 'More about me', href: '/about/' },
+};

@@ -1,0 +1,11 @@
+---
+/** Short About block under Selected work, linking to the full About page. Copy in `aboutTeaser` (home.ts). */
+import SectionHeading from '../ui/SectionHeading.astro';
+import { aboutTeaser } from '../../data/home';
+---
+<section class="about-teaser" aria-labelledby="about">
+  <SectionHeading id="about">{aboutTeaser.heading}</SectionHeading>
+  <p class="about-teaser__lead">{aboutTeaser.lead}</p>
+  <p class="about-teaser__body">{aboutTeaser.body}</p>
+  <a class="about-teaser__link" href={aboutTeaser.link.href}>{aboutTeaser.link.label} <span aria-hidden="true">→</span></a>
+</section>
