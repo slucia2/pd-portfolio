@@ -44,7 +44,7 @@ export const aboutPage = {
   bio: [
     "I've always been interested in how people learn, navigate unfamiliar systems, and figure out what to do next. Long before I knew what UX was, video games introduced me to the ways navigation, feedback, and storytelling could guide someone through a complicated system.",
     "My career has taken me across information architecture, enterprise product design, and business analysis. At T-Mobile, designing employee-facing products required understanding the technical requirements, business rules, and organizational structures behind them. More recently, I've been building new products in healthcare, legal technology, and education.",
-    "I'm pursuing my Master's in Information Management at the University of Washington, focusing on AI, UX, and product strategy. Completing a task is not the same as understanding it or being able to do it on your own.",
+    "I'm pursuing my Master's in Information Management at the University of Washington, focusing on AI, UX, and product strategy.",
     "Outside of work, you'll find me studying Mandarin, running around Washington, reading, or building things for my two cats.",
   ],
 

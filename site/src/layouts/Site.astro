@@ -118,8 +118,17 @@ const STAR =
 
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <p>© {year} {site.name} · {site.location}</p>
-        <p class="label">Built in Astro</p>
+        <p class="site-footer__meta"><span>© {year} {site.name}</span><span>{site.location}</span></p>
+        <nav aria-label="Footer">
+          <ul class="site-footer__links">
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/about/">About</a></li>
+            {resume && <li><a href={resume} target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a></li>}
+            {contact.links.map((l) => (
+              <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
 
@@ -467,6 +476,30 @@ const STAR =
     gap: var(--sp-2) var(--sp-5);
     padding-top: var(--sp-6);
     border-top: 1px solid var(--c-line);
+  }
+
+  .site-footer__meta,
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+  }
+
+  .site-footer__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__links a {
+    color: var(--c-ink-2);
+    text-decoration: none;
+  }
+
+  .site-footer__links a:hover {
+    color: var(--c-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   /* Intro */

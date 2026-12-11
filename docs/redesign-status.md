@@ -9,6 +9,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 **Dec 11, later:** About was unlinked. Added a short About block under Selected work (copy taken from the approved About headline and first intro sentence, `aboutTeaser` in home.ts) with "More about me", and About as the first item in the "Let's work together" menu. Favicon is the blue star (`public/favicon.svg`) on every layout.
 
 **Dec 11, About page:** cut to the live site's length (headline plus four short paragraphs, Sam's wording, the small claims and medical intake lines dropped at his request). "At a glance" is gone. Bio left, record player and bookshelf right as a split; they stack on small screens. About is not in the menu (Sam: doesn't make sense there); the home About block links to it.
+Footer: "© year Sam Lucia" and "Seattle, WA" without the dot, no "Built in Astro", links to Work, About, Resume, LinkedIn, GitHub. Cut "Completing a task..." from the About bio.
 
 Header is the only open design thread. Everything below this section is history.
 
