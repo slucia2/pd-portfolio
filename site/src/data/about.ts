@@ -55,18 +55,6 @@ export const aboutPage = {
   intro:
     "I've always been interested in how people learn, navigate unfamiliar systems, and figure out what to do next. Long before I knew what UX was, video games introduced me to the ways navigation, feedback, and storytelling could guide someone through a complicated system.",
 
-  glance: {
-    heading: 'At a glance',
-    items: [
-      { label: 'Currently', value: 'MSIM at UW' },
-      { label: 'Based', value: 'Seattle, WA' },
-      { label: 'Background', value: 'Product design and business analysis' },
-      { label: 'Specialization', value: 'Complex systems, information architecture, procedural UX' },
-      { label: 'Exploring', value: 'Human-AI interaction, cognitive science, applied AI' },
-      { label: 'Open to', value: 'Product, design, and consulting opportunities' },
-    ],
-  },
-
   sections: [
     {
       id: 'work-so-far',

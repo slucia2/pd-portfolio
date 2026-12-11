@@ -1,6 +1,5 @@
 ---
-/** Page header: headline, intro, and the "At a glance" list beside it at wide widths. */
-import Glance from './Glance.astro';
+/** Page header: headline and intro. */
 import { aboutPage } from '../../data/about';
 ---
 <header class="about-head">
@@ -9,7 +8,6 @@ import { aboutPage } from '../../data/about';
     <h1 class="about-head__title">{aboutPage.headline}</h1>
     <p class="about-head__intro">{aboutPage.intro}</p>
   </div>
-  <Glance />
 </header>
 
 <style>
@@ -44,14 +42,5 @@ import { aboutPage } from '../../data/about';
     font-size: var(--fs-read);
     line-height: var(--lh-body);
     text-wrap: pretty;
-  }
-
-  /* Wide: intro on the left at the reading measure, the list beside it. */
-  @media (min-width: 64rem) {
-    .about-head {
-      grid-template-columns: minmax(0, var(--measure-bio)) minmax(var(--glance-min), var(--glance-max));
-      justify-content: space-between;
-      column-gap: var(--sp-8);
-    }
   }
 </style>

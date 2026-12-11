@@ -103,9 +103,6 @@
 
   /* Layout */
   --measure: 46rem;          /* reading column, ~735px like v7 */
-  --glance-min: 17rem;       /* About: "At a glance" column beside the intro */
-  --glance-max: 22rem;
-  --glance-label: 7.5rem;    /* About: label column of "At a glance" */
   --about-object: 11rem;     /* About: record deck and bookshelf width */
   --about-object-sm: 8.5rem; /* the same, on phones */
   --about-shelf-h: 9.5rem;   /* About: bookshelf height, room for the tallest spine */
