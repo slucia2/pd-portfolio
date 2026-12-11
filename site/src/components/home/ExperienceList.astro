@@ -1,0 +1,103 @@
+---
+/**
+ * Compact experience list. Each row shows logo, name, role and dates.
+ * Click or tap a row (an accordion) to show the summary and a link to the company site.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import { experience, education } from '../../data/home';
+
+/** Split a summary around its highlight phrase so the outcome can be emphasized. */
+function parts(summary: string, highlight?: string) {
+  if (!highlight || !summary.includes(highlight)) return [summary, '', ''];
+  const i = summary.indexOf(highlight);
+  return [summary.slice(0, i), highlight, summary.slice(i + highlight.length)];
+}
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+<section class="exp" aria-labelledby="experience">
+  <SectionHeading id="experience">Experience</SectionHeading>
+  <ul class="exp__list">
+    {
+      experience.map((e, i) => {
+        const [before, hl, after] = parts(e.summary, e.highlight);
+        const id = `exp-${i}`;
+        return (
+          <li class="exp-row" data-exp>
+            <button class="exp-row__head" type="button" aria-expanded="false" aria-controls={id}>
+              <span class="exp__logo" aria-hidden="true">
+                {'src' in e.logo ? (
+                  <img src={e.logo.src} alt="" class:list={{ wide: e.logo.wide }} loading="lazy" />
+                ) : (
+                  <span class="exp__mark">{e.logo.mark}</span>
+                )}
+              </span>
+              <span class="exp-row__name">
+                {e.org}
+                {e.current && <span class="exp__now label">Now</span>}
+              </span>
+              <span class="exp-row__role">{e.label ?? e.roles[0].title}</span>
+              <span class="exp-row__years">{e.years}</span>
+              <svg class="exp-row__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="exp-row__panel" id={id} inert>
+              <div class="exp-row__inner">
+                {e.roles.length > 1 && (
+                  <ul class="exp-row__roles">
+                    {e.roles.map((r) => (
+                      <li>{r.title}{r.years && <span class="exp__role-years">, {r.years}</span>}</li>
+                    ))}
+                  </ul>
+                )}
+                <p class="exp__summary">{before}{hl && <strong>{hl}</strong>}{after}</p>
+                {e.href && (
+                  <a class="link exp-row__site" href={e.href} target="_blank" rel="noopener noreferrer">
+                    {host(e.href)} <span aria-hidden="true">↗</span>
+                    <span class="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })
+    }
+    <li class="exp-row exp-row--edu" data-exp>
+      <button class="exp-row__head" type="button" aria-expanded="false" aria-controls="exp-edu">
+        <span class="exp__logo" aria-hidden="true">
+          <img src="/images/logos/uw.svg" alt="" loading="lazy" />
+        </span>
+        <span class="exp-row__name">
+          University of Washington
+          <span class="exp__now label">Education</span>
+        </span>
+        <span class="exp-row__role">{education[0].degree}</span>
+        <span class="exp-row__years">{education[0].years}</span>
+        <svg class="exp-row__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <div class="exp-row__panel" id="exp-edu" inert>
+        <div class="exp-row__inner">
+          <ul class="exp-row__roles">
+            {education.map((ed) => (
+              <li>{ed.degree}, {ed.detail}<span class="exp__role-years">, {ed.years}</span></li>
+            ))}
+          </ul>
+          <p class="exp__summary">{education[0].school}</p>
+        </div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<script>
+  // Click-to-open accordion. Each row opens and closes on its own; hover only tints the row.
+  document.querySelectorAll<HTMLElement>('[data-exp]').forEach((row) => {
+    const button = row.querySelector<HTMLButtonElement>('.exp-row__head')!;
+    const panel = row.querySelector<HTMLElement>('.exp-row__panel')!;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      row.classList.toggle('is-open', open);
+      panel.inert = !open;
+    });
+  });
+</script>

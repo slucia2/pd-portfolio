@@ -1,0 +1,52 @@
+/*
+ * Dev only: style options Sam can flip on localhost. Loaded only in `npm run dev`.
+ * Once Sam picks, fold the winners into tokens/components and delete this file and the panel.
+ */
+
+/* Quiet logo-blue accents. */
+:root:is([data-sx-blue='border'], [data-sx-blue='both']) .menu__button {
+  border-color: var(--c-brand);
+}
+:root:is([data-sx-blue='links'], [data-sx-blue='both']) main :is(.link, .link--quiet) {
+  text-decoration-color: var(--c-brand);
+}
+
+/* The panel itself. */
+.dev-options {
+  position: fixed;
+  left: var(--sp-4);
+  bottom: var(--sp-4);
+  z-index: 50;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--sp-3);
+  background: var(--c-ink);
+  color: var(--c-bg);
+  font-size: var(--fs-xs);
+}
+.dev-options label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.dev-options select {
+  font: inherit;
+  color: var(--c-ink);
+}
+.dev-options__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-weight: var(--fw-semibold);
+}
+.dev-options button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

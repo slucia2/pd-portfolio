@@ -1,0 +1,22 @@
+---
+import Hat from '../ui/Hat.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { process } from '../../data/home';
+---
+<section class="process" aria-labelledby="how-i-work">
+  <SectionHeading id="how-i-work">How I work</SectionHeading>
+  <ol class="process__list">
+    {
+      process.map((s, i) => (
+        <li class="process__step">
+          <p class="process__head">
+            <span class="process__num" aria-hidden="true">{i + 1}</span>
+            <Hat color={s.hatColor}>{s.hat}</Hat>
+          </p>
+          <h3 class="process__title">{s.title}</h3>
+          <p class="process__body">{s.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,67 @@
+---
+/**
+ * Dev-only style guide: the logo and every type role from tokens.css, in one place.
+ * Redirects home in production builds.
+ */
+import Site from '../layouts/Site.astro';
+import Logo from '../components/ui/Logo.astro';
+if (!import.meta.env.DEV) return Astro.redirect('/');
+const roles = [
+  { name: 'Display', spec: '36–60 / 600 / -0.03em', cls: 'sg-display', sample: 'Specialized systems for everyday users' },
+  { name: 'Heading', spec: '28–36 / 600 / -0.03em', cls: 'sg-heading', sample: 'Selected work' },
+  { name: 'Title', spec: '24 / 600', cls: 'sg-title', sample: 'Enterprise Permissions' },
+  { name: 'Lead', spec: '18 / 600 / ink-2', cls: 'sg-lead', sample: 'From business requirements to working products.' },
+  { name: 'Read', spec: '18 / 400 / ink-3', cls: 'sg-read', sample: 'Combining product design, management, information architecture, and applied AI.' },
+  { name: 'Body', spec: '16 / 400', cls: 'sg-body', sample: 'Access changes took days and a ticket to IT.' },
+  { name: 'Small body', spec: '15 / 400 / ink-2', cls: 'sg-small', sample: 'Co-founder, product design' },
+  { name: 'Label', spec: '13 / 500 / ink-3', cls: 'sg-label', sample: 'Seattle, WA' },
+];
+---
+<Site title="Style guide · Sam Lucia" description="Dev only">
+  <main class="sg">
+    <div class="sg__logo"><Logo /></div>
+    {roles.map((r) => (
+      <div class="sg__row">
+        <p class="sg__meta"><strong>{r.name}</strong><br />{r.spec}</p>
+        <p class={r.cls}>{r.sample}</p>
+      </div>
+    ))}
+  </main>
+</Site>
+
+<style>
+  .sg {
+    display: grid;
+    gap: var(--sp-6);
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--sp-8) var(--gutter);
+  }
+  .sg__logo :global(.logo) { height: 3rem; }
+  .sg__row {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--sp-5);
+    align-items: baseline;
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--c-line);
+  }
+  .sg__meta { color: var(--c-ink-3); font-size: var(--fs-xs); }
+  .sg__meta strong { color: var(--c-ink); font-weight: var(--fw-medium); }
+  .sg-display, .sg-heading, .sg-title {
+    color: var(--c-ink);
+    font-family: var(--font-display);
+    font-weight: var(--fw-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
+  }
+  .sg-display { font-size: var(--fs-display-sm); }
+  .sg-heading { font-size: var(--fs-2xl); }
+  .sg-title { font-size: var(--fs-xl); }
+  .sg-lead { color: var(--c-ink-2); font-size: var(--fs-read); font-weight: var(--fw-semibold); }
+  .sg-read { color: var(--c-ink-3); font-size: var(--fs-read); line-height: var(--lh-body); }
+  .sg-body { color: var(--c-ink); font-size: var(--fs-md); }
+  .sg-small { color: var(--c-ink-2); font-size: var(--fs-sm); }
+  .sg-label { color: var(--c-ink-3); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+  @media (max-width: 44rem) { .sg__row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } }
+</style>

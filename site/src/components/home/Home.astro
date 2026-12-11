@@ -1,0 +1,25 @@
+---
+/**
+ * Home page composition. Section order and layout follow Figma v7 (254:259).
+ * "How I work" (ProcessList.astro, `process` in home.ts) is off the page for now; the story slot takes its place.
+ */
+import '../../styles/home.css';
+import Intro from './Intro.astro';
+import WorkList from './WorkList.astro';
+import AboutTeaser from './AboutTeaser.astro';
+import ExperienceList from './ExperienceList.astro';
+import AiDraft from './AiDraft.astro';
+import StoryDraft from './StoryDraft.astro';
+import BuildGrid from './BuildGrid.astro';
+import Contact from './Contact.astro';
+---
+<main id="main" class="home">
+  <Intro />
+  <WorkList />
+  <AboutTeaser />
+  <ExperienceList />
+  <AiDraft />
+  <StoryDraft />
+  <BuildGrid />
+  <Contact />
+</main>

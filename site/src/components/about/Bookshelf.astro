@@ -1,0 +1,212 @@
+---
+/** Bookshelf. Click or tap a spine to see the book and Sam's note on it. */
+import { shelf, defaultBook, aboutPage } from '../../data/about';
+const t = aboutPage.offClock.shelf;
+const tallest = Math.max(...shelf.map((b) => b.h));
+const active = shelf[defaultBook];
+---
+<figure class="shelf" data-shelf>
+  <div class="shelf__case">
+    <ul class="shelf__books" aria-label={t.label}>
+      {
+        shelf.map((b, i) => (
+          <li>
+            <button
+              class="shelf__spine"
+              type="button"
+              aria-pressed={i === defaultBook ? 'true' : 'false'}
+              data-title={b.title}
+              data-author={b.author}
+              data-note={b.note}
+              style={`--tone: var(--c-tone-${b.tone}); --h: ${(b.h / tallest).toFixed(3)}`}
+            >
+              <span class="visually-hidden">{b.title} by {b.author}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="shelf__plank" aria-hidden="true"></div>
+  </div>
+  <figcaption class="shelf__meta">
+    <p class="shelf__label label">{t.label}</p>
+    <div class="shelf__now" aria-live="polite" aria-atomic="true">
+      <p class="shelf__title" data-shelf-title>{active.title}</p>
+      <p class="shelf__author" data-shelf-author>{active.author}</p>
+      <p class="shelf__note" data-shelf-note>{active.note}</p>
+    </div>
+    <p class="shelf__hint">{t.hint}</p>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-shelf]').forEach((root) => {
+    const spines = root.querySelectorAll<HTMLButtonElement>('.shelf__spine');
+    const title = root.querySelector<HTMLElement>('[data-shelf-title]');
+    const author = root.querySelector<HTMLElement>('[data-shelf-author]');
+    const note = root.querySelector<HTMLElement>('[data-shelf-note]');
+    spines.forEach((spine) => {
+      spine.addEventListener('click', () => {
+        spines.forEach((s) => s.setAttribute('aria-pressed', String(s === spine)));
+        if (title) title.textContent = spine.dataset.title ?? '';
+        if (author) author.textContent = spine.dataset.author ?? '';
+        if (note) note.textContent = spine.dataset.note ?? '';
+      });
+    });
+  });
+</script>
+
+<style>
+  .shelf {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+  }
+
+  .shelf__case {
+    flex: none;
+    width: var(--about-object);
+  }
+
+  .shelf__books {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: var(--sp-1);
+    height: var(--about-shelf-h);
+    padding: 0 var(--sp-3);
+  }
+
+  .shelf__books li {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+  }
+
+  .shelf__spine {
+    --spine-h: calc(var(--about-shelf-h) - var(--sp-5));
+    position: relative;
+    display: block;
+    width: calc(var(--sp-6) - var(--sp-1));
+    height: calc(var(--spine-h) * var(--h));
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius-sm) / 2) calc(var(--radius-sm) / 2) 0 0;
+    background: var(--tone);
+    cursor: pointer;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  /* A little width variety, so the row reads as real books. */
+  .shelf__books li:nth-child(2) .shelf__spine { width: var(--sp-6); }
+  .shelf__books li:nth-child(4) .shelf__spine { width: calc(var(--sp-6) + var(--sp-1)); }
+
+  /* Two quiet bands near the top of each spine. */
+  .shelf__spine::before,
+  .shelf__spine::after {
+    content: '';
+    position: absolute;
+    left: var(--sp-1);
+    right: var(--sp-1);
+    height: calc(var(--sp-1) / 2);
+    border-radius: 999px;
+    background: var(--c-surface);
+    opacity: 0.45;
+  }
+
+  .shelf__spine::before {
+    top: var(--sp-3);
+  }
+
+  .shelf__spine::after {
+    top: calc(var(--sp-3) + var(--sp-2));
+    opacity: 0.25;
+  }
+
+  .shelf__spine:hover {
+    transform: translateY(calc(-1 * var(--sp-1)));
+  }
+
+  /* The picked book stays on the plank, marked with a dark band along its foot. */
+  .shelf__spine[aria-pressed='true'] {
+    box-shadow: inset 0 calc(-1 * var(--sp-1)) 0 var(--c-ink);
+  }
+
+  .shelf__spine[aria-pressed='true']:hover {
+    transform: none;
+  }
+
+  .shelf__spine:focus-visible {
+    outline-offset: calc(var(--sp-1) / 2);
+    border-radius: calc(var(--radius-sm) / 2) calc(var(--radius-sm) / 2) 0 0;
+  }
+
+  .shelf__plank {
+    height: var(--sp-2);
+    border-radius: var(--sp-1);
+    background: var(--c-line-strong);
+  }
+
+  .shelf__meta {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .shelf__label {
+    color: var(--c-ink-3);
+  }
+
+  .shelf__now {
+    margin-top: var(--sp-2);
+  }
+
+  .shelf__title {
+    color: var(--c-ink);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    text-wrap: balance;
+  }
+
+  .shelf__author {
+    margin-top: var(--sp-1);
+    color: var(--c-ink-3);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+  }
+
+  .shelf__note {
+    margin-top: var(--sp-3);
+    color: var(--c-ink-2);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+
+  .shelf__hint {
+    margin-top: var(--sp-3);
+    color: var(--c-ink-3);
+    font-size: var(--fs-xs);
+  }
+
+  @media (max-width: 26rem) {
+    .shelf {
+      gap: var(--sp-5);
+    }
+    .shelf__case {
+      width: var(--about-object-sm);
+    }
+    .shelf__books {
+      height: calc(var(--about-object-sm) - var(--sp-2));
+      padding: 0 var(--sp-1);
+      gap: calc(var(--sp-1) / 2);
+    }
+    .shelf__spine {
+      --spine-h: calc(var(--about-object-sm) - var(--sp-5));
+      width: var(--sp-5);
+    }
+    .shelf__books li:nth-child(2) .shelf__spine { width: calc(var(--sp-5) + var(--sp-1) / 2); }
+    .shelf__books li:nth-child(4) .shelf__spine { width: calc(var(--sp-6) - var(--sp-1)); }
+  }
+</style>

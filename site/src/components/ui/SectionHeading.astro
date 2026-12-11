@@ -1,0 +1,20 @@
+---
+/** Section heading. One size for every section so the lower page stays calm. */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+<h2 class="section-heading" id={id}><slot /></h2>
+
+<style>
+  .section-heading {
+    margin-bottom: var(--sp-6);
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
+    scroll-margin-top: var(--sp-6);
+  }
+</style>

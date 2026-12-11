@@ -1,0 +1,33 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { contact } from '../../data/home';
+const hasResume = fs.existsSync(path.join(process.cwd(), 'public', contact.resume.href));
+---
+<section class="contact" aria-labelledby="contact">
+  <h2 class="contact__line" id="contact">{contact.heading}</h2>
+  <p class="contact__body">{contact.body}</p>
+  <ul class="contact__actions">
+    <li><a class="contact__cta" href={`mailto:${contact.email}`}>{contact.cta}</a></li>
+    {
+      hasResume && (
+        <li>
+          <a class="contact__ext" href={contact.resume.href} target="_blank" rel="noopener noreferrer">
+            {contact.resume.label}
+            <span class="visually-hidden"> (PDF, opens in a new tab)</span>
+          </a>
+        </li>
+      )
+    }
+    {
+      contact.links.map((l) => (
+        <li>
+          <a class="contact__ext" href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label} <span aria-hidden="true">↗</span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

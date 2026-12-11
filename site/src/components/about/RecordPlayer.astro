@@ -1,0 +1,303 @@
+---
+/**
+ * Record player. Click or tap the record for the next one; Play starts the song.
+ * The record spins while a song plays (and holds still under reduced motion).
+ */
+import { albums, aboutPage } from '../../data/about';
+const t = aboutPage.offClock.record;
+const first = albums[0];
+const tracks = albums.map(({ title, artist, kind, tone, audioSrc }) => ({ title, artist, kind, tone, audioSrc }));
+---
+<figure class="record" data-record data-tracks={JSON.stringify(tracks)}>
+  <button class="record__deck" type="button" data-record-next aria-label={`${t.next}`} style={`--tone: var(--c-tone-${first.tone})`}>
+    <svg class="record__svg" viewBox="0 0 176 160" aria-hidden="true" focusable="false">
+      <!-- platter shadow ring -->
+      <circle class="record__platter" cx="74" cy="80" r="68" />
+      <g class="record__disc">
+        <circle class="record__vinyl" cx="74" cy="80" r="64" />
+        <circle class="record__groove" cx="74" cy="80" r="58" />
+        <circle class="record__groove" cx="74" cy="80" r="51" />
+        <circle class="record__groove" cx="74" cy="80" r="44" />
+        <circle class="record__groove" cx="74" cy="80" r="36" />
+        <circle class="record__groove" cx="74" cy="80" r="29" />
+        <circle class="record__label" cx="74" cy="80" r="22" />
+        <path class="record__label-mark" d="M60 74 a15 15 0 0 1 10 -8" />
+        <path class="record__label-mark" d="M88 86 a15 15 0 0 1 -6 8" />
+        <circle class="record__hole" cx="74" cy="80" r="2.5" />
+      </g>
+      <!-- light on the vinyl stays put while the record turns -->
+      <path class="record__sheen" d="M30 52 a52 52 0 0 1 30 -22" />
+      <path class="record__sheen" d="M118 108 a52 52 0 0 1 -30 22" />
+      <g class="record__arm">
+        <rect class="record__weight" x="149" y="6" width="12" height="10" rx="2" />
+        <line class="record__arm-line" x1="155" y1="20" x2="155" y2="112" />
+        <rect class="record__head" x="150" y="110" width="10" height="16" rx="2" />
+        <circle class="record__pivot" cx="155" cy="22" r="7" />
+      </g>
+    </svg>
+  </button>
+  <figcaption class="record__meta">
+    <p class="record__label-text label">{t.label}</p>
+    <div class="record__now" aria-live="polite" aria-atomic="true">
+      <p class="record__title" data-record-title>{first.title}</p>
+      <p class="record__artist" data-record-artist>{first.artist} · {first.kind}</p>
+    </div>
+    <button class="record__play" type="button" data-record-play data-play={t.play} data-pause={t.pause}>
+      <svg class="record__icon record__icon--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7.5-4.5Z" /></svg>
+      <svg class="record__icon record__icon--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" /></svg>
+      <span data-record-play-text>{t.play}</span>
+    </button>
+    <p class="record__hint">{t.hint}</p>
+  </figcaption>
+  <audio data-record-audio preload="none" src={first.audioSrc}></audio>
+</figure>
+
+<script>
+  type Track = { title: string; artist: string; kind: string; tone: string; audioSrc: string };
+  document.querySelectorAll<HTMLElement>('[data-record]').forEach((root) => {
+    const tracks: Track[] = JSON.parse(root.dataset.tracks || '[]');
+    const deck = root.querySelector<HTMLButtonElement>('[data-record-next]');
+    const play = root.querySelector<HTMLButtonElement>('[data-record-play]');
+    const playText = root.querySelector<HTMLElement>('[data-record-play-text]');
+    const title = root.querySelector<HTMLElement>('[data-record-title]');
+    const artist = root.querySelector<HTMLElement>('[data-record-artist]');
+    const audio = root.querySelector<HTMLAudioElement>('[data-record-audio]');
+    if (!deck || !play || !playText || !title || !artist || !audio || !tracks.length) return;
+    audio.volume = 0.4;
+    let current = 0;
+
+    const setPlaying = (on: boolean) => {
+      root.classList.toggle('is-playing', on);
+      playText.textContent = on ? play.dataset.pause! : play.dataset.play!;
+    };
+
+    deck.addEventListener('click', () => {
+      const wasPlaying = !audio.paused;
+      current = (current + 1) % tracks.length;
+      const t = tracks[current];
+      deck.style.setProperty('--tone', `var(--c-tone-${t.tone})`);
+      title.textContent = t.title;
+      artist.textContent = `${t.artist} · ${t.kind}`;
+      audio.src = t.audioSrc;
+      // Keep the music going if it was already playing.
+      if (wasPlaying) audio.play().catch(() => setPlaying(false));
+      else setPlaying(false);
+    });
+
+    play.addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => setPlaying(false));
+      else audio.pause();
+    });
+    audio.addEventListener('play', () => setPlaying(true));
+    audio.addEventListener('pause', () => setPlaying(false));
+    audio.addEventListener('ended', () => setPlaying(false));
+  });
+</script>
+
+<style>
+  .record {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+  }
+
+  /* The deck: a quiet line drawing, no card. The whole deck is the button. */
+  .record__deck {
+    flex: none;
+    width: var(--about-object);
+    padding: var(--sp-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: none;
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .record__deck:hover {
+    border-color: var(--c-line-strong);
+  }
+
+  .record__deck:focus-visible {
+    outline-offset: var(--sp-1);
+    border-radius: var(--radius-md);
+  }
+
+  .record__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .record__platter {
+    fill: var(--c-card-grey);
+  }
+
+  .record__disc {
+    transform-box: view-box;
+    transform-origin: 74px 80px;
+    animation: record-spin 1.8s linear infinite paused;
+  }
+
+  .record.is-playing .record__disc {
+    animation-play-state: running;
+  }
+
+  .record__vinyl {
+    fill: var(--c-vinyl);
+  }
+
+  .record__groove {
+    fill: none;
+    stroke: var(--c-vinyl-groove);
+    stroke-width: 1;
+  }
+
+  .record__label {
+    fill: var(--tone);
+    transition: fill var(--dur-hover) var(--ease);
+  }
+
+  .record__label-mark {
+    fill: none;
+    stroke: var(--c-surface);
+    stroke-opacity: 0.55;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .record__hole {
+    fill: var(--c-card-grey);
+  }
+
+  .record__sheen {
+    fill: none;
+    stroke: var(--c-surface);
+    stroke-opacity: 0.14;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  /* Tonearm rests off the record, and swings onto it while a song plays. */
+  .record__arm {
+    transform-box: view-box;
+    transform-origin: 155px 22px;
+    transition: transform var(--dur-slow) var(--ease);
+  }
+
+  .record.is-playing .record__arm {
+    transform: rotate(22deg);
+  }
+
+  .record__arm-line {
+    stroke: var(--c-ink-3);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .record__weight,
+  .record__head {
+    fill: var(--c-ink-3);
+  }
+
+  .record__pivot {
+    fill: var(--c-surface);
+    stroke: var(--c-line-strong);
+    stroke-width: 2;
+  }
+
+  @keyframes record-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .record__disc,
+    .record.is-playing .record__disc {
+      animation: none;
+    }
+  }
+
+  /* Meta */
+  .record__meta {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .record__label-text {
+    color: var(--c-ink-3);
+  }
+
+  .record__now {
+    margin-top: var(--sp-2);
+  }
+
+  .record__title {
+    color: var(--c-ink);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+  }
+
+  .record__artist {
+    margin-top: var(--sp-1);
+    color: var(--c-ink-3);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+  }
+
+  .record__play {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-4);
+    padding: var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-3);
+    border: 1px solid var(--c-ink-3);
+    border-radius: 999px;
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .record__play:hover {
+    border-color: var(--c-ink);
+  }
+
+  .record__icon {
+    width: var(--sp-4);
+    height: var(--sp-4);
+    fill: currentColor;
+  }
+
+  .record__icon--pause,
+  .record.is-playing .record__icon--play {
+    display: none;
+  }
+
+  .record.is-playing .record__icon--pause {
+    display: block;
+  }
+
+  .record__hint {
+    margin-top: var(--sp-3);
+    color: var(--c-ink-3);
+    font-size: var(--fs-xs);
+    text-wrap: balance;
+  }
+
+  @media (max-width: 26rem) {
+    .record {
+      gap: var(--sp-5);
+    }
+    .record__deck {
+      width: var(--about-object-sm);
+      padding: var(--sp-2);
+    }
+  }
+</style>

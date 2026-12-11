@@ -1,0 +1,42 @@
+---
+/** Page header: eyebrow, headline and the short bio. */
+import { aboutPage } from '../../data/about';
+---
+<header class="about-head">
+  <p class="about-head__eyebrow label">{aboutPage.eyebrow}</p>
+  <h1 class="about-head__title">{aboutPage.headline}</h1>
+  <div class="about-head__bio">
+    {aboutPage.bio.map((p) => <p>{p}</p>)}
+  </div>
+</header>
+
+<style>
+  .about-head {
+    display: grid;
+    gap: var(--sp-5);
+    max-width: var(--measure-bio);
+  }
+
+  .about-head__eyebrow {
+    color: var(--c-ink-3);
+  }
+
+  .about-head__title {
+    margin-top: calc(-1 * var(--sp-2));
+    font-family: var(--font-display);
+    font-size: var(--fs-display-sm);
+    font-weight: var(--fw-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
+    text-wrap: balance;
+  }
+
+  .about-head__bio {
+    display: grid;
+    gap: var(--sp-4);
+    color: var(--c-ink-2);
+    font-size: var(--fs-read);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+/** About page composition: bio left, record player and bookshelf right (stacked on small screens). Content in src/data/about.ts. */
+import '../../styles/home.css'; // Contact styles, shared with the home page
+import AboutHeader from './AboutHeader.astro';
+import RecordPlayer from './RecordPlayer.astro';
+import Bookshelf from './Bookshelf.astro';
+import Contact from '../home/Contact.astro';
+---
+<main id="main" class="about-page">
+  <div class="about-page__split">
+    <AboutHeader />
+    <aside class="about-page__things" aria-label="Off the clock">
+      <RecordPlayer />
+      <Bookshelf />
+    </aside>
+  </div>
+  <div class="about-page__contact">
+    <Contact />
+  </div>
+</main>
+
+<style>
+  .about-page {
+    display: grid;
+    gap: var(--section-gap);
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--sp-8) var(--gutter) var(--section-gap);
+  }
+
+  .about-page__split {
+    display: grid;
+    gap: var(--sp-8);
+  }
+
+  .about-page__things {
+    display: grid;
+    gap: var(--sp-7);
+    align-content: start;
+  }
+
+  @media (min-width: 60rem) {
+    .about-page__split {
+      grid-template-columns: minmax(0, var(--measure-bio)) minmax(0, 1fr);
+      justify-content: space-between;
+      column-gap: var(--sp-9);
+    }
+  }
+</style>
