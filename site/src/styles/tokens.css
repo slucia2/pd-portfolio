@@ -49,6 +49,15 @@
   --c-vinyl: #1e2327;
   --c-vinyl-groove: #343b41;
 
+  /* Type roles (the style guide; see /styleguide in dev). Every page uses only these:
+     Display   --fs-display-sm / --fw-display / --tracking-display / --lh-tight   home statement, page titles
+     Heading   --fs-2xl / --fw-display / --tracking-display                       section headings, feature card title
+     Title     --fs-xl / --fw-display                                             card titles
+     Lead      --fs-read / --fw-semibold, ink-2                                   the one bold sentence
+     Read      --fs-read / --fw-regular / --lh-body, ink-3 after a lead, else ink-2   intro and About prose
+     Body      --fs-md, small body --fs-sm                                        lists, cards, rows
+     Label     --fs-xs / --fw-medium                                              meta, tags
+     One display weight everywhere (600), close to the logo's heft. */
   /* Type: Inter only (Dec 10). The logo is the only expressive face.
      --font-display stays as a name for headings so they can be tuned in one place. */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

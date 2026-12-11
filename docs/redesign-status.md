@@ -9,6 +9,8 @@ Header is the only open design thread. Everything below this section is history.
 **Where it stands**
 - Branch `redesign`, nothing pushed. Header built for real (Dec 10, from Sam's screenshots): statement left; right 28rem column with a semibold lead and a grey line; under them a row of logo chips (@ ClaimRunner, RangersAI, T-Mobile, UW; `intro.places` in home.ts) left and Seattle plus live Pacific time right. No buttons (the nav has "Let's work together"). Spacing follows Sam's screenshot, not the work grid.
 - Type is Inter only; the logo is ink with a blue star. Manrope is no longer loaded.
+- Dec 10 evening: one type system. Roles are documented at the top of the type section in tokens.css and shown at /styleguide (dev only). One display weight (600) everywhere, statement included. About title and intro use the same roles as the home header. The @ before the chips is a briefcase icon that jumps to Experience.
+- Case studies are still the old system (Space Grotesk, Silkscreen, Helvetica, mono). Porting them to these roles is the next big step. About copy cuts are proposed to Sam and not applied.
 - Next: Sam's call on what comes next. Experience section and How I work rewrite are the other open items.
 
 **Sam's standing header rules**
