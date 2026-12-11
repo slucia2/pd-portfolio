@@ -1,0 +1,53 @@
+# Changelog
+
+Major versions of samlucia.com and the design calls behind them. Newest first.
+
+## v2: new home page (Dec 11, 2026)
+
+Shipped from the `redesign` branch (PR 4).
+
+### Getting the old site back
+
+- v1 (the cartridge/RPG site) is saved as the `v1-live` tag and the `v1-live` branch.
+- Vercel builds the branch as a preview, so the old home page stays one click away.
+- To look at it locally: `git checkout v1-live`, then `cd site && npm install && npm run dev`.
+
+### What changed
+
+- New home page on a token-based design system. Tokens in `site/src/styles/tokens.css`, all home copy in `site/src/data/home.ts`.
+- Section order follows the Figma "Hero v7" frame: header, Selected work, a short About block, Experience (with Education), Designed and built, contact.
+- Header: statement on the left, a lead and a grey line on the right, company chips and Seattle local time underneath. Built from Sam's reference screenshots after several rounds of options.
+- Selected work cards in each client's color with real client logos.
+- Experience and Education as click-to-open rows.
+- About page rebuilt in the new system: a short bio at the live site's length, with the record player and bookshelf beside it (they stack on small screens).
+- Footer: copyright and Seattle, links to Work, About, Resume, LinkedIn and GitHub.
+- "Let's work together" menu: Email, LinkedIn, GitHub, Resume (PDF without the phone number).
+- Once-per-session star intro on the home page. Skipped for reduced motion and on any click or key.
+- Page transitions are a quiet crossfade (old page fades out, new page fades in with a slight rise). Replaced the white swipe. Instant for reduced motion.
+- Favicon is the blue logo star.
+- Case study pages still use the old layouts. Porting them is a separate project.
+
+### Design decisions
+
+- Quiet, clean, work-first. Real screenshots carry the page. No themes, game styling or decorative illustration.
+- Inter only. Display styles share one weight (600). The logo is the only expressive piece: ink wordmark, blue star. The star appears only in the logo.
+- No name or "product designer" in the header, since the logo already says it. One bold sentence at most.
+- Generous space before Selected work so the work doesn't feel aggressively present.
+- Body links are quiet ink with a grey underline, not blue, so the intro doesn't pull the first click. The menu button stays neutral.
+- Work cards: client colors with white text. Enterprise Permissions is pink. Metrics only on the feature card. T-Mobile shows its T mark. All-blue, pastel and dotted-meta versions were rejected.
+- The briefcase icon before the company chips jumps to Experience.
+- Header goes single column below 58rem so tablets don't get a cramped two-column statement.
+- "How I work" is off the page (it read generic). The AI and story sections are draft slots that render nothing in production until Sam writes them.
+- Fact fix: Site Architecture went from 9,000 to 3,000 pages, which is 67% fewer (was 68%).
+- The style guide page is dev only, and the unused explorations page is deleted.
+
+### Quality checks at ship
+
+- No overflow at 360, 768 and 1440 px wide.
+- All text at least 5.28:1 contrast.
+- Visible keyboard focus everywhere. Menu and accordions work by keyboard.
+- No drafts, placeholders or broken links in the production build.
+
+## v1: cartridge site
+
+The original game-styled portfolio. Saved as `v1-live`.
