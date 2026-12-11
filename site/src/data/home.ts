@@ -26,10 +26,15 @@ export const intro = {
   statement: 'Specialized systems for everyday users',
   lead: 'From business requirements to working products.',
   body: 'Combining product design, management, information architecture, and applied AI.',
-  actions: {
-    work: { label: 'Selected work', href: '#work' },
-    /** Label and mailto come from `contact`. */
-  },
+  /** Row under the text: where Sam works and studies, as small logo chips. */
+  places: [
+    { name: 'ClaimRunner', logo: '/images/logos/claimrunner.png', href: 'https://www.claimrunner.ai/' },
+    { name: 'RangersAI', logo: '/images/logos/rangers-ai-mark.svg', href: 'https://www.rangersai.com/' },
+    { name: 'T-Mobile', logo: '/images/logos/tmobile.svg', href: 'https://www.t-mobile.com/' },
+    { name: 'UW', logo: '/images/logos/uw.svg', href: 'https://www.washington.edu/' },
+  ],
+  /** Local time shown next to the location. */
+  timeZone: 'America/Los_Angeles',
 };
 
 export interface Metric {

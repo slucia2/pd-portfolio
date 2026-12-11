@@ -7,9 +7,9 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 Header is the only open design thread. Everything below this section is history.
 
 **Where it stands**
-- Branch `redesign`, nothing pushed. Header decided Dec 10 and built for real (Intro.astro, `.intro` in home.css, copy in `intro` in home.ts): statement "Specialized systems for everyday users" left; right column "From business requirements to working products." in semibold ink-2, then a grey line; two pill buttons, "Selected work" (#work) and "Let's work together" (mailto, same as the footer). Columns and gap match the work grid, so the right column starts on the right card's edge. Grok-style; the dev header variants and their panel option are deleted.
-- Next open item: logo and font pairing (rounded blue samlucia wordmark vs the Manrope headings). Propose validated options before changing anything.
-- CLAUDE.md still says the intro follows Jenny Wen's bio format; needs Sam's OK to update.
+- Branch `redesign`, nothing pushed. Header built for real (Dec 10, from Sam's screenshots): statement left; right 28rem column with a semibold lead and a grey line; under them a row of logo chips (@ ClaimRunner, RangersAI, T-Mobile, UW; `intro.places` in home.ts) left and Seattle plus live Pacific time right. No buttons (the nav has "Let's work together"). Spacing follows Sam's screenshot, not the work grid.
+- Type is Inter only; the logo is ink with a blue star. Manrope is no longer loaded.
+- Next: Sam's call on what comes next. Experience section and How I work rewrite are the other open items.
 
 **Sam's standing header rules**
 - No name and no "product designer" (the logo has his name).

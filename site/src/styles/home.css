@@ -1,7 +1,6 @@
 /*
  * Home page layout. Section order follows Figma v7 (254:259).
- * Type rule: Manrope (--font-display) only for section headings, work card titles
- * and the contact line. Everything else is Inter. Every value comes from tokens.css.
+ * Type: Inter only. --font-display (also Inter) names heading type. Every value comes from tokens.css.
  */
 
 .home {
@@ -14,17 +13,18 @@
 
 /* ---------- Intro ---------- */
 
-/* Same two columns and gap as the work grid, so the text on the right starts on the right card's edge. */
+/* Statement left; text in a 28rem column on the right. The row under it follows the same columns. */
 .intro {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--sp-4);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  column-gap: var(--sp-8);
   row-gap: var(--sp-7);
-  align-items: start;
-  padding-top: var(--sp-6);
+  align-items: center;
+  padding: var(--sp-6) 0 var(--sp-8);
 }
 
 .intro__statement {
+  align-self: start;
   max-width: 11em;
   color: var(--c-ink);
   font-family: var(--font-display);
@@ -36,7 +36,7 @@
 }
 
 .intro__text {
-  max-width: var(--measure-bio);
+  align-self: start;
   /* Optically level with the statement's first line. */
   padding-top: var(--sp-2);
   color: var(--c-ink-3);
@@ -50,39 +50,73 @@
   font-weight: var(--fw-semibold);
 }
 
-.intro__actions {
-  grid-column: 1 / -1;
+.intro__places {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-3);
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.intro__btn {
+.intro__at {
+  margin-right: var(--sp-1);
+  color: var(--c-ink-3);
+  font-size: var(--fs-md);
+}
+
+.intro__chip {
   display: inline-flex;
   align-items: center;
-  padding: var(--sp-3) var(--sp-5);
-  border: 1px solid var(--c-line-strong);
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-2);
   border-radius: 999px;
+  background: var(--c-line);
   color: var(--c-ink);
   font-size: var(--fs-md);
-  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
   text-decoration: none;
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease);
 }
 
-.intro__btn:hover {
-  border-color: var(--c-ink);
+.intro__chip:hover {
+  background: var(--c-line-strong);
 }
 
-.intro__btn--solid {
-  border-color: var(--c-ink);
-  background: var(--c-ink);
-  color: var(--c-surface);
+.intro__chip img {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--sp-1);
+  object-fit: contain;
 }
 
-.intro__btn--solid:hover {
-  border-color: var(--c-ink-2);
-  background: var(--c-ink-2);
+.intro__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+}
+
+.intro__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.intro__meta svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.intro__time {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 44rem) {
@@ -92,13 +126,13 @@
     padding-top: 0;
   }
   .intro__text { padding-top: 0; }
-  .intro__actions { margin-top: var(--sp-2); }
+  .intro__places { margin-top: var(--sp-3); }
 }
 
 /* ---------- Selected work ---------- */
 
 .intro + .work {
-  margin-top: calc(var(--intro-gap) + var(--sp-7) - var(--section-gap));
+  margin-top: calc(var(--intro-gap) + var(--sp-5) - var(--section-gap));
 }
 
 .work__grid {

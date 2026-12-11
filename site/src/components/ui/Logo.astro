@@ -41,7 +41,12 @@ const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'tr
     display: block;
     height: 1.75rem;
     width: auto;
-    color: var(--c-brand);
+    color: var(--c-ink);
     overflow: visible;
+  }
+
+  /* Ink wordmark, blue star: blue stays a single accent. */
+  .logo :global(.logo__star) {
+    color: var(--c-brand);
   }
 </style>
