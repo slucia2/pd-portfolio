@@ -198,7 +198,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     org: 'Rangers AI',
-    logo: { src: '/images/logos/rangers-ai.svg', wide: true },
+    logo: { src: '/images/logos/rangers-ai-mark.svg' },
     highlight: 'ScamRanger onboarding from 15 to 8 steps',
     years: 'Apr – Jul 2026',
     roles: [{ title: 'Product design consultant' }],

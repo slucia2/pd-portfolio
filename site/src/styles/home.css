@@ -67,7 +67,7 @@
   width: 2rem;
   height: 2rem;
   margin-right: var(--sp-1);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--c-ink-2);
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -82,7 +82,7 @@
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--c-line);
   color: var(--c-ink);
   font-size: var(--fs-md);
@@ -131,7 +131,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 44rem) {
+@media (max-width: 58rem) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--sp-5);
@@ -163,7 +163,7 @@
   border-radius: var(--radius-lg);
   background: var(--card-bg);
   color: var(--card-ink);
-  --card-ink: #fff;
+  --card-ink: var(--c-surface);
 }
 
 .work-card--magenta { --card-bg: var(--c-card-magenta); }
@@ -224,8 +224,8 @@
 }
 
 .work-card__link:focus-visible::after {
-  outline: 3px solid var(--c-brand);
-  outline-offset: 3px;
+  outline: 3px solid var(--c-focus);
+  outline-offset: -3px;
 }
 
 .work-card:hover .work-card__link {
@@ -398,7 +398,7 @@
 .exp__now {
   padding: 0 var(--sp-2);
   border: 1px solid var(--c-line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--c-ink-2);
 }
 
@@ -756,7 +756,7 @@
   display: inline-flex;
   align-items: center;
   padding: var(--sp-2) var(--sp-4);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--c-ink);
   color: var(--c-surface);
   font-size: var(--fs-sm);
