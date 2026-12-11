@@ -393,7 +393,7 @@ export const contact = {
 
 /**
  * Short About block under Selected work. Lines are from Sam's approved About copy
- * (`aboutPage.headline` and the first sentence of `aboutPage.intro`), not new writing.
+ * (`aboutPage.headline` and the first sentence of `aboutPage.bio`), not new writing.
  */
 export const aboutTeaser = {
   heading: 'About',

@@ -4,7 +4,6 @@
  * record player and bookshelf. `profile` and `interests` are only used by the old
  * AboutSection (archive/home-v1).
  */
-import type { Inline } from './home';
 
 export const profile = [
   { k: 'CURRENTLY', v: 'Looking for my next product design role', tone: 'green' },
@@ -35,90 +34,21 @@ export const albums = [
   { title: 'Come and Get Your Love', artist: 'Redbone', kind: 'Song', side: 'REDBONE · SONG', color: '#42B46E', tone: 'green', audioSrc: '/audio/come-and-get-your-love.mp3' },
 ] as const;
 
-/** A paragraph, or a list whose items open with a bold lead-in. */
-export type AboutBlock =
-  | { kind: 'p'; text: Inline[] }
-  | { kind: 'list'; items: { lead: string; text: Inline[] }[] };
-
-const links = {
-  claimrunner: { text: 'ClaimRunner', href: 'https://www.claimrunner.ai/', external: true },
-  easyChinese: { text: 'Easy Chinese', href: 'https://easychineselearning-rosy.vercel.app/welcome', external: true },
-  myintake: { text: 'MyIntake', href: '/work/myintake/' },
-} as const;
-
 export const aboutPage = {
   title: 'About · Sam Lucia',
   description:
     'Sam Lucia is a product designer in Seattle. Information architecture, enterprise products and business analysis, now studying AI and UX at the University of Washington.',
   eyebrow: 'About',
   headline: "Complexity shouldn't be a barrier to getting things done.",
-  intro:
+  /** Short bio, cut from the Dec 9 copy to the live site's length (Sam OK'd the cuts Dec 11). */
+  bio: [
     "I've always been interested in how people learn, navigate unfamiliar systems, and figure out what to do next. Long before I knew what UX was, video games introduced me to the ways navigation, feedback, and storytelling could guide someone through a complicated system.",
-
-  sections: [
-    {
-      id: 'work-so-far',
-      heading: 'The work so far',
-      blocks: [
-        {
-          kind: 'p',
-          text: [
-            'My career has taken me across information architecture, enterprise product design, and business analysis. Each one added a layer to what I understand about how products get built. At ',
-            { text: 'T-Mobile', nowrap: true },
-            ', designing employee-facing products required understanding the technical requirements, business rules, and organizational structures behind them. Working as an analyst gave me another perspective on how these systems operate and how products are defined and delivered. Analysis wasn\'t a departure from design. It gave me experience with another layer of the systems I design for.',
-          ],
-        },
-        {
-          kind: 'p',
-          text: [
-            "More recently, I've been applying that experience to building new products in areas like healthcare, legal technology, and education. I'm particularly interested in systems where gaps in knowledge or technical capability can affect someone's access to essential services or their ability to participate in society. Small claims court assumes you already know the process. Medical intake assumes you can remember your own history. Both fail hardest for the people with the least support around them.",
-          ],
-        },
-      ],
-    },
-    {
-      id: 'ai-and-study',
-      heading: "AI and what I'm studying",
-      blocks: [
-        {
-          kind: 'p',
-          text: [
-            "I'm currently pursuing my Master's in Information Management at the University of Washington, focusing on AI, UX, and product strategy. I work with AI in three ways:",
-          ],
-        },
-        {
-          kind: 'list',
-          items: [
-            {
-              lead: 'In the product.',
-              text: [
-                links.claimrunner,
-                ' uses an LLM to guide people through filing a small claims case. In ',
-                links.easyChinese,
-                ', an AI tutor works alongside visual flashcards.',
-              ],
-            },
-            { lead: 'In how I build.', text: ['I shipped ', links.myintake, ' solo, working with AI coding agents inside constraints I set up front.'] },
-            {
-              lead: 'In organizations.',
-              text: ["Figuring out where AI is worth using, and how to use it responsibly. I'm still building this one."],
-            },
-          ],
-        },
-        {
-          kind: 'p',
-          text: [
-            'My interests have increasingly shifted toward human-AI teaming, cognitive science, and how technology changes both what we\'re capable of doing and what we need to understand. Completing a task is not the same as understanding it or being able to do it on your own. If an AI fills out the form, the person gets the outcome. Whether they could do it again, or catch a mistake, depends on how the tool was designed.',
-          ],
-        },
-      ],
-    },
-  ] as { id: string; heading: string; blocks: AboutBlock[] }[],
+    "My career has taken me across information architecture, enterprise product design, and business analysis. At T-Mobile, designing employee-facing products required understanding the technical requirements, business rules, and organizational structures behind them. More recently, I've been building new products in healthcare, legal technology, and education.",
+    "I'm pursuing my Master's in Information Management at the University of Washington, focusing on AI, UX, and product strategy. Completing a task is not the same as understanding it or being able to do it on your own.",
+    "Outside of work, you'll find me studying Mandarin, running around Washington, reading, or building things for my two cats.",
+  ],
 
   offClock: {
-    id: 'off-the-clock',
-    heading: 'Off the clock',
-    body: "Outside of work, you'll find me studying Mandarin, running around Washington, reading, or building things for my two cats.",
     record: { label: 'Now spinning', hint: 'Click or tap the record to change it', play: 'Play', pause: 'Pause', next: 'Next record' },
     shelf: { label: 'On the shelf', hint: 'Click or tap a spine' },
   },
