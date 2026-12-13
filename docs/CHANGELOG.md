@@ -2,6 +2,11 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Favicon fallbacks (Dec 13, 2026)
+
+- The blue logo spark is now the favicon everywhere, not just in browsers that read SVG icons. Added `favicon.ico` (32px) for older browsers and anything that asks for `/favicon.ico` directly, and `apple-touch-icon.png` (the spark on white, 180px) for iPhone home screens and bookmarks.
+- All three layouts link the ICO, SVG and touch icon.
+
 ## v2: new home page (Dec 11, 2026)
 
 Shipped from the `redesign` branch (PR 4).
