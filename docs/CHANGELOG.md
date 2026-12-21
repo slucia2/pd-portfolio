@@ -27,6 +27,12 @@ Shipped from the `redesign` branch (PR 4).
 - Favicon is the blue logo star.
 - Case study pages still use the old layouts. Porting them is a separate project.
 
+### Link preview (Dec 21, 2026)
+
+- Pasting samlucia.com into LinkedIn, iMessage or Slack now shows the site header instead of a blurry ClaimRunner icon. The site had no preview tags, so LinkedIn was picking an image off the page.
+- The image is `site/public/og-image.png`, a 1200x630 capture of the real home header without the menu button and clock. Retake it if the header changes.
+- Tags live in `site/src/components/ui/ShareMeta.astro` and all three layouts use it. Each page keeps its own title and description.
+
 ### Design decisions
 
 - Quiet, clean, work-first. Real screenshots carry the page. No themes, game styling or decorative illustration.
