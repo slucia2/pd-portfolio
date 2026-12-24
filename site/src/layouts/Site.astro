@@ -243,6 +243,7 @@ const STAR =
         const REVEAL_AT = 2750;
         const FLY_AT = 2920;
         const NAV_AT = 3540;
+        const SETTLE = getComputedStyle(root).getPropertyValue('--ease-reveal').trim();
         const OUT = 'cubic-bezier(0.33, 1, 0.68, 1)'; // quick start, even settle
         const IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'; // leaves from rest, lands at rest
 
@@ -272,8 +273,7 @@ const STAR =
           } catch {}
         };
         const stopListening = () => {
-          screen.removeEventListener('click', skip);
-          window.removeEventListener('keydown', skip);
+          ['click', 'keydown', 'wheel', 'touchmove'].forEach((e) => window.removeEventListener(e, skip));
         };
         const ignore = () => {}; // cancel() rejects `finished`; expected on skip
 
@@ -303,16 +303,28 @@ const STAR =
             }),
           ]);
           if (state !== 'playing') return;
-          // Same frame: screen goes, real logo star shows in the exact same spot.
+          land();
+        };
+
+        // Same frame: screen goes, real logo star shows in the exact same spot.
+        const land = () => {
           state = 'landed';
+          timers.forEach(clearTimeout);
+          stopListening();
           markSeen();
+          root.classList.add('intro-nav');
           root.classList.remove('is-intro');
           running.forEach((a) => a.cancel());
         };
 
-        // Click or any key: hold the current frame, fade the screen out, fade the page in.
+        // Before the page shows: hold the current frame, fade the screen out, fade the page in.
+        // After: the page is already arriving, so land the star at once and show the rest.
         function skip() {
           if (state !== 'playing') return;
+          if (root.classList.contains('intro-reveal')) {
+            root.classList.remove('reveal');
+            return land();
+          }
           state = 'skipped';
           timers.forEach(clearTimeout);
           stopListening();
@@ -330,8 +342,10 @@ const STAR =
           );
         }
 
-        screen.addEventListener('click', skip);
-        window.addEventListener('keydown', skip);
+        // Any click, key or scroll means "let me in".
+        ['click', 'keydown', 'wheel', 'touchmove'].forEach((e) =>
+          window.addEventListener(e, skip, { passive: true }),
+        );
 
         measure();
         play(
@@ -349,7 +363,7 @@ const STAR =
               { opacity: 0, filter: 'blur(8px)', transform: 'translateY(10px)' },
               { opacity: 1, filter: 'blur(0px)', transform: 'none' },
             ],
-            { duration: 750, delay: HI_AT + i * 90, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+            { duration: 750, delay: HI_AT + i * 90, easing: SETTLE },
           ).catch(ignore);
           play(
             word,
@@ -361,8 +375,6 @@ const STAR =
           ).catch(ignore);
         });
         at(REVEAL_AT, () => {
-          // From here the page is on screen, so there's nothing left to skip.
-          stopListening();
           root.classList.add('intro-reveal');
         });
         at(FLY_AT, () => fly().catch(ignore));
@@ -523,6 +535,11 @@ const STAR =
     text-underline-offset: 0.18em;
   }
 
+  /* Room for the scrollbar is always kept, so nothing shifts when the intro unlocks scrolling. */
+  :global(html) {
+    scrollbar-gutter: stable;
+  }
+
   /* Intro */
   .intro-screen {
     display: none;
@@ -578,7 +595,6 @@ const STAR =
   /* While the intro plays the page can't scroll, or the star would miss the logo. */
   :global(html.is-intro) {
     overflow: hidden;
-    scrollbar-gutter: stable;
   }
 
   :global(.is-intro:not(.intro-reveal)) :global(main),
@@ -607,7 +623,7 @@ const STAR =
   }
 
   @keyframes menu-in {
-    from { opacity: 0; filter: blur(6px); translate: 0 -6px; }
+    from { opacity: 0; filter: blur(6px); translate: 0 calc(-1 * var(--sp-2)); }
   }
 
   @keyframes intro-fade-in {

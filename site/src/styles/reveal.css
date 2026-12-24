@@ -10,18 +10,23 @@
   display: inline-block;
 }
 
-.reveal [data-reveal] {
+.reveal :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
   animation: reveal-in var(--dur-reveal) var(--ease-reveal) calc(var(--i, 0) * var(--reveal-step)) backwards;
 }
 
+/* Everything under the work cards arrives together, right after the last card. */
+.reveal :is(.home > :nth-child(n + 3), .site-footer) {
+  --i: 12;
+}
+
 /* First visit: hold everything until the star is about to leave (`.intro-reveal`, set by the intro script). */
-.reveal.is-intro:not(.intro-reveal) [data-reveal] {
+.reveal.is-intro:not(.intro-reveal) :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
   animation: none;
   opacity: 0;
 }
 
 /* Intro skipped: no stagger, the whole page fades in together. */
-.reveal.intro-skip [data-reveal] {
+.reveal.intro-skip :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
   animation: none;
 }
 
