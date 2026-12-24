@@ -1,0 +1,34 @@
+/*
+ * Page load: words and blocks arrive one after another, each rising out of a soft blur.
+ * Cadence measured from drewhansen.design (Dec 24): 90ms apart, 900ms each.
+ * Put `data-reveal` and an order (`--i`) on an element. It only hides when the head script
+ * in Site.astro adds `.reveal` to <html>, so no JS or reduced motion shows the page as is.
+ */
+
+/* Transforms need a box; the spaces between words stay in the text. */
+.reveal-word {
+  display: inline-block;
+}
+
+.reveal [data-reveal] {
+  animation: reveal-in var(--dur-reveal) var(--ease-reveal) calc(var(--i, 0) * var(--reveal-step)) backwards;
+}
+
+/* First visit: hold everything until the star is about to leave (`.intro-reveal`, set by the intro script). */
+.reveal.is-intro:not(.intro-reveal) [data-reveal] {
+  animation: none;
+  opacity: 0;
+}
+
+/* Intro skipped: no stagger, the whole page fades in together. */
+.reveal.intro-skip [data-reveal] {
+  animation: none;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(var(--sp-4));
+  }
+}

@@ -1,14 +1,18 @@
 ---
 import Screenshot from '../ui/Screenshot.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { work } from '../../data/home';
+import { intro, work } from '../../data/home';
+// Load order: the header's words, then its three blocks, then this heading and the cards.
+const first = intro.statement.split(' ').length + 3;
 ---
 <section class="work" aria-labelledby="work">
-  <SectionHeading id="work">Selected work</SectionHeading>
+  <div data-reveal style={`--i:${first}`}>
+    <SectionHeading id="work">Selected work</SectionHeading>
+  </div>
   <ul class="work__grid">
     {
       work.map((w, i) => (
-        <li class:list={['work-card', `work-card--${w.tint}`, { 'work-card--feature': w.feature }]}>
+        <li class:list={['work-card', `work-card--${w.tint}`, { 'work-card--feature': w.feature }]} data-reveal style={`--i:${first + 1 + i}`}>
           <div class="work-card__text">
             <p class="work-card__client">
               <img src={w.client.logo} alt={w.client.name} class:list={['work-card__logo--dark', { 'is-wordmark': w.client.logo.includes('scamranger') }]} />
