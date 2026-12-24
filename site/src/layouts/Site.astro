@@ -216,14 +216,14 @@ const STAR =
         });
       }
 
-      // Intro. The star is the clock; the page starts arriving before it lands. Cadence
-      // measured from drewhansen.design:
+      // Intro. The page starts arriving before the star lands. Modeled on drewhansen.design,
+      // with a shorter greeting since the star spins in faster than his logo draws:
       //   0.00s  star spins in
-      //   0.70s  "Hi, I'm Sam" arrives word by word
-      //   2.35s  greeting leaves word by word
-      //   2.75s  the page starts arriving behind it (reveal.css, `.intro-reveal`)
-      //   2.92s  star glides into the logo with one full turn
-      //   3.54s  wordmark and menu (`.intro-nav`)
+      //   0.35s  "Hi, I'm Sam" arrives word by word
+      //   1.45s  greeting leaves word by word
+      //   1.75s  the page starts arriving behind it (reveal.css, `.intro-reveal`)
+      //   1.90s  star glides into the logo with one full turn
+      //   2.52s  wordmark and menu (`.intro-nav`)
       const root = document.documentElement;
       // Reloaded part way down the page: show it as it was, no build-up.
       window.addEventListener('load', () => {
@@ -238,11 +238,11 @@ const STAR =
       if (root.classList.contains('is-intro') && screen && flyer && words.length && target) {
         const SPIN = 900;
         const FLY = 820;
-        const HI_AT = 700;
-        const HI_OUT_AT = 2350;
-        const REVEAL_AT = 2750;
-        const FLY_AT = 2920;
-        const NAV_AT = 3540;
+        const HI_AT = 350;
+        const HI_OUT_AT = 1450;
+        const REVEAL_AT = 1750;
+        const FLY_AT = 1900;
+        const NAV_AT = 2520;
         const SETTLE = getComputedStyle(root).getPropertyValue('--ease-reveal').trim();
         const OUT = 'cubic-bezier(0.33, 1, 0.68, 1)'; // quick start, even settle
         const IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'; // leaves from rest, lands at rest

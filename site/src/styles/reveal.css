@@ -1,6 +1,7 @@
 /*
  * Page load: words and blocks arrive one after another, each rising out of a soft blur.
- * Cadence measured from drewhansen.design (Dec 24): 90ms apart, 900ms each.
+ * Cadence measured from drewhansen.design (Dec 24): 90ms apart, 900ms each. Selected work and
+ * below come in with the headline's last word instead of trailing it (Sam's call).
  * Put `data-reveal` and an order (`--i`) on an element. It only hides when the head script
  * in Site.astro adds `.reveal` to <html>, so no JS or reduced motion shows the page as is.
  */
@@ -14,9 +15,9 @@
   animation: reveal-in var(--dur-reveal) var(--ease-reveal) calc(var(--i, 0) * var(--reveal-step)) backwards;
 }
 
-/* Everything under the work cards arrives together, right after the last card. */
+/* Everything under the work cards arrives with them. */
 .reveal :is(.home > :nth-child(n + 3), .site-footer) {
-  --i: 12;
+  --i: 4;
 }
 
 /* First visit: hold everything until the star is about to leave (`.intro-reveal`, set by the intro script). */
