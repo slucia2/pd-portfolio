@@ -1,14 +1,18 @@
 ---
 import Screenshot from '../ui/Screenshot.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { work } from '../../data/home';
+import { intro, work } from '../../data/home';
+// Load order: arrives with the headline's last word, so the first screen fills in together.
+const order = intro.statement.split(' ').length - 1;
 ---
 <section class="work" aria-labelledby="work">
-  <SectionHeading id="work">Selected work</SectionHeading>
+  <div data-reveal style={`--i:${order}`}>
+    <SectionHeading id="work">Selected work</SectionHeading>
+  </div>
   <ul class="work__grid">
     {
       work.map((w, i) => (
-        <li class:list={['work-card', `work-card--${w.tint}`, { 'work-card--feature': w.feature }]}>
+        <li class:list={['work-card', `work-card--${w.tint}`, { 'work-card--feature': w.feature }]} data-reveal style={`--i:${order}`}>
           <div class="work-card__text">
             <p class="work-card__client">
               <img src={w.client.logo} alt={w.client.name} class:list={['work-card__logo--dark', { 'is-wordmark': w.client.logo.includes('scamranger') }]} />
