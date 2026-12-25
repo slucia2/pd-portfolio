@@ -15,7 +15,7 @@ export const site = {
   title: 'Sam Lucia, product designer',
   /** Shows in Google results and link previews (LinkedIn, iMessage, Slack). */
   description:
-    'Product designer in Seattle. I take complex systems from business requirements to working products. See my work for T-Mobile, ClaimRunner and Rangers AI.',
+    "Product designer in Seattle and current master's student at UW. I take complex systems from business requirements to working products. See my work for T-Mobile, ClaimRunner and Rangers AI.",
   location: 'Seattle, WA',
 };
 
