@@ -1,0 +1,61 @@
+---
+/** Enterprise Permissions: the four group types and the rules they share. */
+---
+<svg viewBox="0 0 1000 520" role="img" aria-label="Group model diagram. A governance bar across the top applies owner-required-at-creation and expiration policy to all four group types. Launch types: Dynamic (attribute rules) and Exception (manual, expiring). Later types: Bulk Dynamic, which generates many dynamic groups from one rule set, and Nested, which composes dynamic and exception groups plus individuals into one audience.">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect x="60" y="40" width="880" height="52" rx="4" fill="var(--case-accent-soft)" stroke="var(--case-accent)" stroke-width="1.5"/>
+  <text x="80" y="63" font-size="11" fill="var(--case-accent)" font-weight="700" letter-spacing="1.2">ONE GOVERNANCE CONTRACT · ALL FOUR TYPES</text>
+  <text x="80" y="81" font-size="12.5" fill="var(--c-ink)">Owner named at creation · expiration policy attached · membership auditable</text>
+
+  <line x1="180" y1="92" x2="180" y2="128" stroke="var(--case-accent)" stroke-width="1.2" opacity=".45"/>
+  <line x1="420" y1="92" x2="420" y2="128" stroke="var(--case-accent)" stroke-width="1.2" opacity=".45"/>
+  <line x1="660" y1="92" x2="660" y2="128" stroke="var(--case-accent)" stroke-width="1.2" opacity=".45"/>
+  <line x1="860" y1="92" x2="860" y2="128" stroke="var(--case-accent)" stroke-width="1.2" opacity=".45"/>
+
+  <text x="60" y="146" font-size="11" fill="var(--c-ink)" font-weight="700" letter-spacing="1.2">SHIPPED AT LAUNCH</text>
+  <text x="560" y="146" font-size="11" fill="var(--c-ink-3)" font-weight="700" letter-spacing="1.2">ADDED LATER, BY REQUEST</text>
+  <line x1="60" y1="154" x2="530" y2="154" stroke="var(--c-ink)" stroke-width="1.5" opacity=".5"/>
+  <line x1="560" y1="154" x2="940" y2="154" stroke="currentColor" stroke-width="1.5" opacity=".25" stroke-dasharray="4 3"/>
+
+  <rect x="60" y="176" width="240" height="118" rx="4" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.8"/>
+  <text x="80" y="203" font-size="16" font-weight="650" fill="var(--c-ink)">Dynamic</text>
+  <rect x="180" y="189" width="60" height="18" rx="9" fill="var(--c-card-grey)"/>
+  <text x="210" y="202" text-anchor="middle" font-size="11" fill="var(--c-ink)" font-weight="700">DEFAULT</text>
+  <text x="80" y="228" font-size="12" fill="var(--c-ink-3)">Membership from attribute rules</text>
+  <text x="80" y="247" font-size="12" fill="var(--c-ink-3)">e.g. all People Managers</text>
+  <text x="80" y="275" font-size="11" fill="var(--c-ink-3)">Saves immediately · syncs overnight</text>
+
+  <rect x="60" y="316" width="240" height="118" rx="4" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.8"/>
+  <text x="80" y="343" font-size="16" font-weight="650" fill="var(--c-ink)">Exception</text>
+  <rect x="187" y="329" width="66" height="18" rx="9" fill="var(--case-accent-soft)"/>
+  <text x="220" y="342" text-anchor="middle" font-size="11" fill="var(--case-accent)" font-weight="700">EXPIRING</text>
+  <text x="80" y="368" font-size="12" fill="var(--c-ink-3)">Manual members - contractors,</text>
+  <text x="80" y="387" font-size="12" fill="var(--c-ink-3)">testing, short-lived needs</text>
+  <text x="80" y="415" font-size="11" fill="var(--case-accent)">Must renew or it stops granting access</text>
+
+  <rect x="560" y="176" width="380" height="118" rx="4" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 3" opacity=".85"/>
+  <text x="580" y="203" font-size="16" font-weight="650" fill="var(--c-ink)">Bulk dynamic</text>
+  <text x="580" y="228" font-size="12" fill="var(--c-ink-3)">One rule set generates many groups -</text>
+  <text x="580" y="247" font-size="12" fill="var(--c-ink-3)">one per value of an attribute</text>
+  <text x="580" y="275" font-size="11" fill="var(--c-ink-3)">e.g. a group for every store, or HR in each state</text>
+
+  <rect x="560" y="316" width="380" height="118" rx="4" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 3" opacity=".85"/>
+  <text x="580" y="343" font-size="16" font-weight="650" fill="var(--c-ink)">Nested</text>
+  <text x="580" y="368" font-size="12" fill="var(--c-ink-3)">Composes existing groups and individuals</text>
+  <text x="580" y="387" font-size="12" fill="var(--c-ink-3)">into one audience</text>
+  <text x="580" y="415" font-size="11" fill="var(--c-ink-3)">Reuse without rewriting rules</text>
+
+  <path d="M 300 224 L 430 224 L 430 214 L 554 214" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5" marker-end="url(#ar2)"/>
+  <text x="428" y="204" text-anchor="middle" font-size="10.5" fill="var(--c-ink-3)">generates many</text>
+
+  <path d="M 300 262 L 400 262 L 400 366 L 554 366" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5" marker-end="url(#ar2)"/>
+  <path d="M 300 396 L 400 396 L 400 380 L 554 380" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5" marker-end="url(#ar2)"/>
+  <text x="452" y="344" text-anchor="middle" font-size="10.5" fill="var(--c-ink-3)">composed into</text>
+
+  <text x="60" y="478" font-size="12" fill="var(--c-ink-3)">The later types add no new governance rules - they compose the launch types, so ownership and expiry carry through.</text>
+</svg>
