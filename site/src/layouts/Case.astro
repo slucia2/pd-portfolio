@@ -1,0 +1,93 @@
+---
+/**
+ * Case study layout on the new design system (Site.astro + tokens.css).
+ * Enterprise Permissions is the first page on it. The others still use CaseStudy.astro.
+ * Build pages from CaseSection and CaseFigure, plus the classes in case.css.
+ */
+import '../styles/case.css';
+import Site from './Site.astro';
+
+interface Props {
+  title: string;
+  /** One plain sentence under the title. */
+  summary: string;
+  /** Page color. Matches the home work card. */
+  accent?: 'magenta' | 'charcoal' | 'indigo';
+  /** Client mark above the title, white on the accent color. */
+  logo?: { src: string; alt: string; width: number; height: number };
+  /** `image` is the whole hero, or the first frame when there's a `video`. */
+  hero: { video?: string; image: string; alt: string; width: number; height: number; caption?: string };
+  next: { href: string; title: string };
+}
+
+const { title, summary, accent = 'magenta', logo, hero, next } = Astro.props;
+---
+<Site title={`${title} · Sam Lucia`} description={summary}>
+  <main id="main" class={`case case--${accent}`}>
+    <header class="case-hero">
+      <div class="case-wrap">
+        <a class="case-back" href="/#work"><span aria-hidden="true">←</span> Back to home</a>
+        {logo && <img class="case-hero__logo" src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} />}
+        <h1 class="case-title">{title}</h1>
+        <p class="case-summary">{summary}</p>
+      </div>
+    </header>
+
+    <div class="case-hero-media">
+      <div class="case-hero-media__band">
+        <div class="case-wrap">
+          {hero.video ? (
+            <video
+              src={hero.video}
+              poster={hero.image}
+              width={hero.width}
+              height={hero.height}
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label={hero.alt}
+              data-case-video
+            />
+          ) : (
+            <img src={hero.image} alt={hero.alt} width={hero.width} height={hero.height} />
+          )}
+        </div>
+      </div>
+      {(hero.caption || hero.video) && (
+        <div class="case-wrap case-hero-media__foot">
+          {hero.caption && <p>{hero.caption}</p>}
+          {hero.video && <button type="button" data-case-toggle hidden>Pause video</button>}
+        </div>
+      )}
+    </div>
+
+    <slot />
+
+    <div class="case-wrap case-next-wrap">
+      <a class="case-next" href={next.href}>
+        <span class="case-next__label label">Next case study</span>
+        <span class="case-next__title">{next.title}</span>
+        <span class="case-next__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </main>
+</Site>
+
+<script>
+  // Plays on its own unless the visitor prefers reduced motion. The button always works.
+  const video = document.querySelector<HTMLVideoElement>('[data-case-video]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-case-toggle]');
+  if (video && toggle) {
+    const sync = () => (toggle.textContent = video.paused ? 'Play video' : 'Pause video');
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    toggle.addEventListener('click', () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    toggle.hidden = false;
+    sync();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+  }
+</script>

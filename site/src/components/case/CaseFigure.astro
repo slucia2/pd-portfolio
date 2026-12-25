@@ -1,0 +1,24 @@
+---
+/**
+ * A screenshot with an optional caption. Always shows the whole image.
+ * full: edge to edge with a hairline border
+ * mat: on a white mat, kept near its real size
+ * fit: fixed 2:1 frame, image fitted inside (for rows of mixed sizes)
+ * dark: on a dark panel, for boards
+ */
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  frame?: 'full' | 'mat' | 'fit' | 'dark';
+}
+const { src, alt, width, height, caption, frame = 'full' } = Astro.props;
+---
+<figure class={`case-fig case-fig--${frame}`}>
+  <div class="case-fig__frame">
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </div>
+  {(caption || Astro.slots.has('default')) && <figcaption>{caption}<slot /></figcaption>}
+</figure>

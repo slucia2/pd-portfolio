@@ -1,0 +1,41 @@
+/*
+ * Page load: words and blocks arrive one after another, each rising with a light blur.
+ * Cadence measured from drewhansen.design (Dec 24): 90ms apart.
+ * The blur and fade are lighter and shorter than his (3px and 700ms, his are 10px and 900ms). Selected work and
+ * below come in with the headline's last word instead of trailing it (Sam's call).
+ * Put `data-reveal` and an order (`--i`) on an element. It only hides when the head script
+ * in Site.astro adds `.reveal` to <html>, so no JS or reduced motion shows the page as is.
+ */
+
+/* Transforms need a box; the spaces between words stay in the text. */
+.reveal-word {
+  display: inline-block;
+}
+
+.reveal :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
+  animation: reveal-in var(--dur-reveal) var(--ease-reveal) calc(var(--i, 0) * var(--reveal-step)) backwards;
+}
+
+/* Everything under the work cards arrives with them. */
+.reveal :is(.home > :nth-child(n + 3), .site-footer) {
+  --i: 4;
+}
+
+/* First visit: hold everything until the star lands (the intro script drops `.is-intro`). */
+.reveal.is-intro :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
+  animation: none;
+  opacity: 0;
+}
+
+/* Intro skipped: no stagger, the whole page fades in together. */
+.reveal.intro-skip :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
+  animation: none;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(var(--sp-4));
+  }
+}

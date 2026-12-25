@@ -1,0 +1,19 @@
+---
+/**
+ * One full-width case study section: accent label, heading, then whatever goes inside.
+ * Alternate `plain` and `white`. Use `dark` and `accent` once each at most.
+ */
+interface Props {
+  label: string;
+  heading: string;
+  tone?: 'plain' | 'white' | 'dark' | 'accent';
+}
+const { label, heading, tone = 'plain' } = Astro.props;
+---
+<section class={`case-band case-band--${tone}`}>
+  <div class="case-wrap">
+    <p class="case-label">{label}</p>
+    <h2 class="case-heading">{heading}</h2>
+    <slot />
+  </div>
+</section>
