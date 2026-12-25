@@ -8,6 +8,7 @@ import path from 'node:path';
 import '@fontsource-variable/inter';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import ShareMeta from '../components/ui/ShareMeta.astro';
 import '../styles/reveal.css';
 import Logo from '../components/ui/Logo.astro';
 import { site, navCta, contact } from '../data/home';
@@ -38,6 +39,7 @@ const STAR =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f8f6" />
+    <ShareMeta title={title} description={description} />
     {
       intro && (
         <script is:inline>

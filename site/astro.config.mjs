@@ -5,6 +5,8 @@ import { rm } from 'node:fs/promises';
 const devOnlyPages = ['styleguide'];
 
 export default defineConfig({
+  // Live address. Link preview tags need full URLs.
+  site: 'https://samlucia.com',
   devToolbar: { enabled: false },
   integrations: [
     {

@@ -2,6 +2,12 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Link preview (Dec 25, 2026)
+
+- Pasting samlucia.com into LinkedIn, iMessage or Slack now shows the site header instead of a blurry ClaimRunner icon. The site had no preview tags, so LinkedIn was picking an image off the page.
+- The image is `site/public/og-image.png`, a 1200x630 capture of the real home header without the menu button, briefcase icon and clock. Retake it if the header changes.
+- Tags live in `site/src/components/ui/ShareMeta.astro` and all three layouts use it. Each page keeps its own title and description.
+
 ## v2.2: Enterprise Permissions case study (Dec 25, 2026)
 
 - Rebuilt on the new design system from Figma version G (344:2). First page on the shared case study layout: `Case.astro`, `site/src/components/case/`, `site/src/styles/case.css`.

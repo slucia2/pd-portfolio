@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/motion.css';
+import ShareMeta from '../components/ui/ShareMeta.astro';
 
 interface Props {
   title: string;
@@ -37,6 +38,7 @@ const isCase = path.startsWith('/work');
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <ShareMeta title={title} description={description} />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
