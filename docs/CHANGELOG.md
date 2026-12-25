@@ -2,6 +2,13 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Case study scale (Dec 25, 2026)
+
+- Smaller type on the shared case study layout. On desktop: page title 60 to 44px, section headings 44 to 32px, section labels and subheads 24 to 20px, metrics 64 to 44px, quotes 20 to 18px. Phones step down too.
+- Case study content is 1040px wide instead of 1200px, and text columns are 640px instead of 736px (about 80 characters a line). The nav and footer stay at 1200px like the rest of the site.
+- A bit less space above and below each section.
+- Figma version G still shows the old, larger sizes. The code is the reference for scale.
+
 ## Favicon fallbacks (Dec 25, 2026)
 
 - The blue logo spark is now the favicon everywhere, not just in browsers that read SVG icons. Added `favicon.ico` (32px) for older browsers and anything that asks for `/favicon.ico` directly, and `apple-touch-icon.png` (the spark on white, 180px) for iPhone home screens and bookmarks.
@@ -13,6 +20,12 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 - The image is `site/public/og-image.png`, a 1200x630 capture of the real home header without the menu button, briefcase icon and clock. Retake it if the header changes.
 - Tags live in `site/src/components/ui/ShareMeta.astro` and all three layouts use it. Each page keeps its own title and description.
 - The home page title and description (link previews and Google) are written for search: name, product designer, Seattle, then where Sam has worked and the master's at UW.
+
+## v2.2.1: shorter nav and case study opening (Dec 25, 2026)
+
+- Nav is 66px tall on desktop and 58px on phones, down from 90px everywhere.
+- Case study header is about half as tall: client mark beside the title, summary to the right (they stack below 64rem).
+- The hero video is sized so all of it shows on load at common laptop, tablet and phone sizes. It still fills the page width when the window is tall enough.
 
 ## v2.2: Enterprise Permissions case study (Dec 25, 2026)
 

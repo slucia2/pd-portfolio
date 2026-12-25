@@ -1,7 +1,7 @@
 /*
  * Case study pages on the new design system. Reference: Figma version G (344:2).
- * Every value comes from tokens.css. Text sits in the reading column (--measure),
- * figures use the full page width.
+ * Every value comes from tokens.css. Text sits in the reading column (--case-measure),
+ * figures use the full case width (--case-max).
  */
 
 .case {
@@ -21,7 +21,7 @@
 .case--indigo { --case-accent: var(--c-card-indigo); }
 
 .case-wrap {
-  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  max-width: calc(var(--case-max) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -30,42 +30,79 @@
 
 .case-hero {
   --c-focus: var(--c-surface);
-  padding-block: var(--sp-6);
+  padding-block: var(--sp-4) var(--sp-5);
   background: var(--case-accent);
   color: var(--c-surface);
 }
 
+/* Back link and client mark share a row on small screens. Kept short so the hero fits the first screen. */
+.case-hero__grid {
+  display: grid;
+  grid-template: 'back logo' auto 'title title' auto 'summary summary' auto / minmax(0, 1fr) auto;
+  align-items: center;
+}
+
 .case-back {
-  display: inline-block;
+  grid-area: back;
+  justify-self: start;
   padding-block: var(--sp-1);
   font-size: var(--fs-sm);
   text-decoration: none;
 }
 
 .case-back:hover { text-decoration: underline; text-underline-offset: 0.18em; }
-.case-hero__logo { margin-top: var(--sp-6); }
+.case-hero__logo { grid-area: logo; }
 
 .case-title {
-  margin-top: var(--sp-4);
+  grid-area: title;
+  margin-top: var(--sp-3);
   color: inherit;
   font-family: var(--font-display);
-  font-size: var(--fs-4xl);
+  font-size: var(--fs-case-title);
   font-weight: var(--fw-display);
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
 .case-summary {
+  grid-area: summary;
   max-width: 34em;
-  margin-top: var(--sp-4);
-  font-size: var(--fs-lead);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-read);
+  line-height: var(--lh-intro);
   text-wrap: pretty;
+}
+
+@media (min-width: 64rem) {
+  .case-hero__grid {
+    grid-template: 'back back back' auto 'logo title summary' auto / auto auto minmax(0, 1fr);
+    column-gap: var(--sp-4);
+  }
+
+  .case-hero__logo,
+  .case-title,
+  .case-summary { margin-top: var(--sp-3); }
+  .case-summary { justify-self: end; max-width: 24em; padding-left: var(--sp-5); }
 }
 
 /* The accent color runs behind a little over half of the hero, whatever its height. */
 .case-hero-media__band {
   margin-top: -1px;
   background: linear-gradient(var(--case-accent) 55%, transparent 55%);
+}
+
+/* As wide as the page, unless that would push the bottom of the screen off the first view.
+   --hero-chrome is the nav, the header and the caption row. */
+.case-hero-media { --hero-chrome: 18rem; }
+
+@media (min-width: 64rem) and (max-width: 72rem) {
+  .case-hero-media { --hero-chrome: 20rem; } /* the summary runs a line longer here */
+}
+
+.case-hero-media__fit > *,
+.case-hero-media__foot {
+  max-width: max(36rem, calc((100svh - var(--hero-chrome)) * var(--hero-ratio)));
+  margin-inline: auto;
 }
 
 .case-hero-media video,
@@ -78,16 +115,18 @@
 
 .case-hero-media__foot {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--sp-1) var(--sp-5);
-  margin-top: var(--sp-4);
+  align-items: baseline;
+  gap: var(--sp-5);
+  padding-top: var(--sp-4);
   color: var(--c-ink-3);
   font-size: var(--fs-sm);
   line-height: var(--lh-snug);
 }
 
+.case-hero-media__foot p { flex: 1; text-wrap: pretty; }
+
 .case-hero-media__foot button {
+  flex: none;
   margin-left: auto;
   padding: 0;
   border: 0;
@@ -172,7 +211,7 @@
 
 .case-label,
 .case-subhead {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-case-label);
   font-weight: var(--fw-display);
   letter-spacing: var(--tracking-title);
   line-height: 1.25;
@@ -193,14 +232,14 @@
 }
 
 .case-subhead {
-  max-width: var(--measure);
+  max-width: var(--case-measure);
   margin-top: var(--sp-8);
   color: var(--case-ink);
   text-wrap: pretty;
 }
 
 .case-body {
-  max-width: var(--measure);
+  max-width: var(--case-measure);
   margin-top: var(--sp-4);
   text-wrap: pretty;
 }
@@ -237,7 +276,7 @@
 .case-fig--dark img { border-radius: var(--radius-sm); }
 
 .case-fig figcaption {
-  max-width: var(--measure);
+  max-width: var(--case-measure);
   margin-top: var(--sp-3);
   color: var(--case-meta);
   font-size: var(--fs-sm);
@@ -272,7 +311,7 @@
   grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
   gap: var(--sp-5) var(--sp-7);
   align-items: center;
-  margin-top: var(--sp-9);
+  margin-top: var(--sp-8);
 }
 
 .case-split .case-subhead,
@@ -303,7 +342,7 @@
 .case-note__title { color: var(--case-ink); font-size: var(--fs-md); line-height: var(--lh-snug); }
 .case-note__label + .case-note__title { margin-top: var(--sp-1); }
 .case-note__text { margin-top: var(--sp-2); font-size: var(--fs-sm); text-wrap: pretty; }
-.case-note--solo { max-width: var(--measure); margin-top: var(--sp-6); }
+.case-note--solo { max-width: var(--case-measure); margin-top: var(--sp-6); }
 
 .case-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
 
@@ -328,7 +367,7 @@
   border-radius: var(--radius-md);
   background: var(--c-bg);
   color: var(--c-ink);
-  font-size: var(--fs-lead);
+  font-size: var(--fs-read);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tracking-quote);
   line-height: var(--lh-quote);
@@ -338,7 +377,7 @@
 /* Two-column table of old and new names. */
 .case-table {
   width: 100%;
-  max-width: var(--measure);
+  max-width: var(--case-measure);
   margin-top: var(--sp-5);
   border-collapse: collapse;
   table-layout: fixed;
@@ -357,11 +396,11 @@
 .case-change { width: 100%; margin-top: var(--sp-7); border-collapse: collapse; text-align: left; }
 .case-change th { padding: 0 var(--sp-7) var(--sp-3) 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
 .case-change td { padding: var(--sp-5) var(--sp-7) var(--sp-5) 0; border-top: 1px solid var(--case-line); }
-.case-change td:first-child { width: 37.5%; font-size: var(--fs-lead); font-weight: var(--fw-medium); letter-spacing: var(--tracking-quote); line-height: var(--lh-quote); }
+.case-change td:first-child { width: 37.5%; font-size: var(--fs-read); font-weight: var(--fw-medium); letter-spacing: var(--tracking-quote); line-height: var(--lh-quote); }
 
 .case-change td:last-child {
   padding-right: 0;
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-xl);
   font-weight: var(--fw-display);
   letter-spacing: var(--tracking-display);
   line-height: 1.15;
@@ -436,6 +475,6 @@
   .case-change tr { padding-block: var(--sp-5); border-top: 1px solid var(--case-line); }
   .case-change td { padding: 0; border: 0; }
   .case-change td:first-child { width: auto; font-size: var(--fs-md); }
-  .case-change td:last-child { margin-top: var(--sp-3); }
+  .case-change td:last-child { margin-top: var(--sp-3); font-size: var(--fs-lead); }
   .case-change td::before { content: attr(data-label); display: block; font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: 0; line-height: var(--lh-body); }
 }
