@@ -216,14 +216,13 @@ const STAR =
         });
       }
 
-      // Intro. The page starts arriving before the star lands. Modeled on drewhansen.design,
-      // with a shorter greeting since the star spins in faster than his logo draws:
+      // Intro. Modeled on drewhansen.design, but quicker, and the star lands before anything
+      // on the page shows (Sam's call):
       //   0.00s  star spins in
-      //   0.45s  "Hi, I'm Sam" arrives word by word
-      //   1.95s  greeting leaves word by word
-      //   2.25s  the page starts arriving behind it (reveal.css, `.intro-reveal`)
-      //   2.40s  star glides into the logo with one full turn
-      //   3.02s  wordmark and menu (`.intro-nav`)
+      //   0.20s  "Hi, I'm Sam" arrives word by word
+      //   1.15s  greeting leaves word by word
+      //   1.35s  star glides into the logo with one full turn
+      //   2.00s  star lands; wordmark, menu and page start arriving (reveal.css)
       const root = document.documentElement;
       // Reloaded part way down the page: show it as it was, no build-up.
       window.addEventListener('load', () => {
@@ -237,12 +236,10 @@ const STAR =
       const target = document.querySelector<SVGGElement>('.site-nav .logo__star');
       if (root.classList.contains('is-intro') && screen && flyer && words.length && target) {
         const SPIN = 900;
-        const FLY = 820;
-        const HI_AT = 450;
-        const HI_OUT_AT = 1950;
-        const REVEAL_AT = 2250;
-        const FLY_AT = 2400;
-        const NAV_AT = 3020;
+        const FLY = 650;
+        const HI_AT = 200;
+        const HI_OUT_AT = 1150;
+        const FLY_AT = 1350;
         const SETTLE = getComputedStyle(root).getPropertyValue('--ease-reveal').trim();
         const OUT = 'cubic-bezier(0.33, 1, 0.68, 1)'; // quick start, even settle
         const IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'; // leaves from rest, lands at rest
@@ -265,8 +262,6 @@ const STAR =
         };
 
         let state: 'playing' | 'landed' | 'skipped' = 'playing';
-        const timers: number[] = [];
-        const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
         const markSeen = () => {
           try {
             sessionStorage.setItem('intro-seen', '1');
@@ -309,24 +304,18 @@ const STAR =
         // Same frame: screen goes, real logo star shows in the exact same spot.
         const land = () => {
           state = 'landed';
-          timers.forEach(clearTimeout);
           stopListening();
           markSeen();
-          root.classList.add('intro-nav');
+          root.classList.add('intro-landed');
           root.classList.remove('is-intro');
           running.forEach((a) => a.cancel());
         };
 
-        // Before the page shows: hold the current frame, fade the screen out, fade the page in.
-        // After: the page is already arriving, so land the star at once and show the rest.
+        // Hold the current frame, fade the screen out, fade the page in.
         function skip() {
           if (state !== 'playing') return;
-          if (root.classList.contains('intro-reveal')) {
-            root.classList.remove('reveal');
-            return land();
-          }
           state = 'skipped';
-          timers.forEach(clearTimeout);
+          clearTimeout(flight);
           stopListening();
           markSeen();
           running.forEach((a) => a.pause());
@@ -363,7 +352,7 @@ const STAR =
               { opacity: 0, filter: 'blur(3px)', transform: 'translateY(10px)' },
               { opacity: 1, filter: 'blur(0px)', transform: 'none' },
             ],
-            { duration: 750, delay: HI_AT + i * 90, easing: SETTLE },
+            { duration: 600, delay: HI_AT + i * 90, easing: SETTLE },
           ).catch(ignore);
           play(
             word,
@@ -371,14 +360,10 @@ const STAR =
               { opacity: 1, filter: 'blur(0px)', transform: 'none' },
               { opacity: 0, filter: 'blur(2px)', transform: 'translateY(-0.7em)' },
             ],
-            { duration: 450, delay: HI_OUT_AT + i * 60, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+            { duration: 350, delay: HI_OUT_AT + i * 60, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
           ).catch(ignore);
         });
-        at(REVEAL_AT, () => {
-          root.classList.add('intro-reveal');
-        });
-        at(FLY_AT, () => fly().catch(ignore));
-        at(NAV_AT, () => root.classList.add('intro-nav'));
+        const flight = window.setTimeout(() => fly().catch(ignore), FLY_AT);
       }
     </script>
 
@@ -572,12 +557,6 @@ const STAR =
     will-change: transform, opacity;
   }
 
-  /* The page shows through while the star travels over it. */
-  :global(.is-intro.intro-reveal) .intro-screen {
-    background: none;
-    pointer-events: none;
-  }
-
   .intro-screen__hi {
     color: var(--c-ink);
     font-family: var(--font-display);
@@ -597,19 +576,19 @@ const STAR =
     overflow: hidden;
   }
 
-  :global(.is-intro:not(.intro-reveal)) :global(main),
-  :global(.is-intro:not(.intro-reveal)) .site-footer,
-  :global(.is-intro:not(.intro-nav)) .menu,
-  :global(.is-intro:not(.intro-nav)) .site-nav :global(.logo__word),
+  :global(.is-intro) :global(main),
+  :global(.is-intro) .site-footer,
+  :global(.is-intro) .menu,
+  :global(.is-intro) .site-nav :global(.logo__word),
   :global(.is-intro) .site-nav :global(.logo__star) {
     opacity: 0;
   }
 
-  :global(.intro-nav) .menu {
+  :global(.intro-landed) .menu {
     animation: menu-in var(--dur-reveal) var(--ease-reveal) backwards;
   }
 
-  :global(.intro-nav) .site-nav :global(.logo__word) {
+  :global(.intro-landed) .site-nav :global(.logo__word) {
     animation: intro-fade-in var(--dur-reveal) var(--ease-reveal) backwards;
   }
 

@@ -21,8 +21,8 @@
   --i: 4;
 }
 
-/* First visit: hold everything until the star is about to leave (`.intro-reveal`, set by the intro script). */
-.reveal.is-intro:not(.intro-reveal) :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
+/* First visit: hold everything until the star lands (the intro script drops `.is-intro`). */
+.reveal.is-intro :is([data-reveal], .home > :nth-child(n + 3), .site-footer) {
   animation: none;
   opacity: 0;
 }
