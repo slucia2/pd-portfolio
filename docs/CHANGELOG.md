@@ -12,7 +12,7 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 - Pasting samlucia.com into LinkedIn, iMessage or Slack now shows the site header instead of a blurry ClaimRunner icon. The site had no preview tags, so LinkedIn was picking an image off the page.
 - The image is `site/public/og-image.png`, a 1200x630 capture of the real home header without the menu button, briefcase icon and clock. Retake it if the header changes.
 - Tags live in `site/src/components/ui/ShareMeta.astro` and all three layouts use it. Each page keeps its own title and description.
-- The home page description (link previews and Google) now says what Sam does and whose work is on the page, instead of listing job titles.
+- The home page title and description (link previews and Google) are written for search: name, product designer, Seattle, then where Sam has worked and the master's at UW.
 
 ## v2.2: Enterprise Permissions case study (Dec 25, 2026)
 
