@@ -125,7 +125,7 @@
   --dur: 180ms;
   --dur-hover: 320ms;
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1); /* page load: fast start, long settle */
-  --dur-reveal: 900ms;
+  --dur-reveal: 700ms;
   --reveal-step: 90ms;       /* gap between one word or block and the next */
   --dur-slow: 600ms;         /* tonearm swing on the About record player */
 }

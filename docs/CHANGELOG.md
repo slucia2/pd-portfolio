@@ -4,8 +4,8 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 
 ## Unreleased: page load
 
-- The home page now loads in the cadence of drewhansen.design, measured from the live site: headline word by word, 90ms apart, with the text, chips, location and Selected work coming in alongside its last words, each rising out of a soft blur over 900ms.
-- First visit in a tab: the spinning star stays. "Hi, I'm Sam" arrives and leaves word by word, and the page starts arriving while the star is still on its way to the logo (it used to wait for the landing). The page starts showing at about 1.75s and is settled by about 3s.
+- The home page now loads in the cadence of drewhansen.design, measured from the live site: headline word by word, 90ms apart, with the text, chips, location and Selected work coming in alongside its last words, each rising with a light blur over 700ms (Drew's is heavier: 10px and 900ms).
+- First visit in a tab: the spinning star stays. "Hi, I'm Sam" arrives and leaves word by word, and the page starts arriving while the star is still on its way to the logo (it used to wait for the landing). The page starts showing at about 2.25s and is settled by about 3.3s.
 - Later home page loads skip the star and play only the page build-up. The back button, section links and reduced motion show the page right away.
 - Any click, key or scroll skips the intro.
 - Timing lives in `reveal.css`, the motion tokens and the constants in the intro script in `Site.astro`.

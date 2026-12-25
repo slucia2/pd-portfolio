@@ -1,6 +1,7 @@
 /*
- * Page load: words and blocks arrive one after another, each rising out of a soft blur.
- * Cadence measured from drewhansen.design (Dec 24): 90ms apart, 900ms each. Selected work and
+ * Page load: words and blocks arrive one after another, each rising with a light blur.
+ * Cadence measured from drewhansen.design (Dec 24): 90ms apart.
+ * The blur and fade are lighter and shorter than his (3px and 700ms, his are 10px and 900ms). Selected work and
  * below come in with the headline's last word instead of trailing it (Sam's call).
  * Put `data-reveal` and an order (`--i`) on an element. It only hides when the head script
  * in Site.astro adds `.reveal` to <html>, so no JS or reduced motion shows the page as is.
@@ -34,7 +35,7 @@
 @keyframes reveal-in {
   from {
     opacity: 0;
-    filter: blur(10px);
+    filter: blur(3px);
     transform: translateY(var(--sp-4));
   }
 }
