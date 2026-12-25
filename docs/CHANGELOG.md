@@ -2,6 +2,14 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Unreleased: Enterprise Permissions case study
+
+- Rebuilt on the new design system from Figma version G (344:2). First page on the shared case study layout: `Case.astro`, `site/src/components/case/`, `site/src/styles/case.css`.
+- Magenta opening with the project name, one plain sentence and the screen recording (pause button, no autoplay with reduced motion).
+- Metric cards up top: 0 IT tickets, 3,000+ pages in the first month, under 50 groups. The close is before and now rows.
+- Key screens at full width. The group detail screen is redrawn in Figma with sample text. The page permissions screen is a frame from the recording.
+- The old page is on the `v1-live` branch.
+
 ## v2: new home page (Dec 11, 2026)
 
 Shipped from the `redesign` branch (PR 4).

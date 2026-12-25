@@ -32,7 +32,7 @@ Every word on the site is Sam's voice. Follow these for any copy, alt text, comm
 - Tokens live in `site/src/styles/tokens.css`. Use tokens, never raw hex, px font sizes or one-off spacing in components.
 - Type: Inter only (decided Dec 10). The logo is the only expressive face: ink wordmark, blue star.
 - Shared components live in `site/src/components/ui/`. Home-specific sections live in `site/src/components/home/`.
-- Case study pages still use the old layouts (`Base.astro`, `CaseStudy.astro`). Porting them to the new system is a separate project.
+- Case studies are moving to the new system one page at a time. Enterprise Permissions uses `Case.astro`, `site/src/components/case/` and `case.css`; build the next ones from the same parts (Figma version G, 344:2, is the reference). The others still use the old layouts (`Base.astro`, `CaseStudy.astro`).
 - Quality floor on every change: works down to 360px wide, WCAG AA contrast, visible keyboard focus, respects reduced motion.
 
 ## Content
