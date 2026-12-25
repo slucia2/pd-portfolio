@@ -8,6 +8,7 @@ import path from 'node:path';
 import '@fontsource-variable/inter';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/reveal.css';
 import Logo from '../components/ui/Logo.astro';
 import { site, navCta, contact } from '../data/home';
 import devOptionsCss from '../styles/dev-options.css?raw';
@@ -43,14 +44,17 @@ const STAR =
           (function () {
             try {
               var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              if (!reduce && !sessionStorage.getItem('intro-seen')) {
+              if (reduce) return;
+              // Coming back, or jumping to a section: show the page as it was, no build-up.
+              var nav = performance.getEntriesByType('navigation')[0];
+              if (location.hash || (nav && nav.type === 'back_forward')) return;
+              document.documentElement.classList.add('reveal');
+              if (!sessionStorage.getItem('intro-seen')) {
                 document.documentElement.classList.add('is-intro');
                 // Safety net: never leave the page hidden if the intro script fails.
                 setTimeout(function () {
                   var r = document.documentElement;
-                  if (r.classList.contains('is-intro') && !r.classList.contains('intro-landed')) {
-                    r.classList.remove('is-intro');
-                  }
+                  r.classList.remove('is-intro');
                 }, 8000);
               }
             } catch (e) {}
@@ -66,7 +70,7 @@ const STAR =
           <svg class="intro-screen__star" viewBox="0 0 115 114">
             <path d={STAR} fill="currentColor" />
           </svg>
-          <p class="intro-screen__hi">Hi, I'm Sam</p>
+          <p class="intro-screen__hi"><span>Hi,</span> <span>I'm</span> <span>Sam</span></p>
         </div>
       )
     }
@@ -212,37 +216,49 @@ const STAR =
         });
       }
 
-      // Intro, three phases that never overlap, each started when the last one finishes:
-      //   1. star spins in with "Hi, I'm Sam" (one spin, one easing curve)
-      //   2. short hold, then the greeting fades out while the star stays still
-      //   3. star glides into the logo star (translate + scale only, no extra rotation)
-      // Once it lands, the screen is removed and the page rises in (CSS, `.intro-landed`).
+      // Intro. Modeled on drewhansen.design, but quicker, and the star lands before anything
+      // on the page shows (Sam's call):
+      //   0.00s  star spins in
+      //   0.20s  "Hi, I'm Sam" arrives word by word
+      //   1.15s  greeting leaves word by word
+      //   1.35s  star glides into the logo with one full turn
+      //   2.00s  star lands; wordmark, menu and page start arriving (reveal.css)
       const root = document.documentElement;
+      // Reloaded part way down the page: show it as it was, no build-up.
+      window.addEventListener('load', () => {
+        if (!root.classList.contains('is-intro') && window.scrollY > window.innerHeight / 2) {
+          root.classList.remove('reveal');
+        }
+      });
       const screen = document.querySelector<HTMLElement>('.intro-screen');
       const flyer = document.querySelector<SVGSVGElement>('.intro-screen__star');
-      const hi = document.querySelector<HTMLElement>('.intro-screen__hi');
+      const words = document.querySelectorAll<HTMLElement>('.intro-screen__hi span');
       const target = document.querySelector<SVGGElement>('.site-nav .logo__star');
-      if (root.classList.contains('is-intro') && screen && flyer && hi && target) {
+      if (root.classList.contains('is-intro') && screen && flyer && words.length && target) {
         const SPIN = 900;
-        const HOLD = 160;
-        const HI_OUT = 250;
-        const FLY = 820;
+        const FLY = 650;
+        const HI_AT = 200;
+        const HI_OUT_AT = 1150;
+        const FLY_AT = 1350;
+        const SETTLE = getComputedStyle(root).getPropertyValue('--ease-reveal').trim();
         const OUT = 'cubic-bezier(0.33, 1, 0.68, 1)'; // quick start, even settle
         const IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'; // leaves from rest, lands at rest
-
-        // Measure before any transform is applied. Use the star path's box (not the svg's
-        // viewBox) so it matches the logo star's box exactly, and scale around its center.
-        let box = flyer.getBoundingClientRect();
-        let star = (flyer.querySelector('path') ?? flyer).getBoundingClientRect();
-        let cx = star.left + star.width / 2;
-        let cy = star.top + star.height / 2;
-        flyer.style.transformOrigin = `${cx - box.left}px ${cy - box.top}px`;
 
         const running: Animation[] = [];
         const play = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
           const a = el.animate(frames, { fill: 'forwards', ...opts });
           running.push(a);
           return a.finished;
+        };
+        // Spin and scale around the star path's own center, not the svg's viewBox, so it
+        // matches the logo star's box exactly.
+        const measure = () => {
+          const box = flyer.getBoundingClientRect();
+          const star = (flyer.querySelector('path') ?? flyer).getBoundingClientRect();
+          const cx = star.left + star.width / 2;
+          const cy = star.top + star.height / 2;
+          flyer.style.transformOrigin = `${cx - box.left}px ${cy - box.top}px`;
+          return { cx, cy, width: star.width };
         };
 
         let state: 'playing' | 'landed' | 'skipped' = 'playing';
@@ -252,49 +268,16 @@ const STAR =
           } catch {}
         };
         const stopListening = () => {
-          screen.removeEventListener('click', skip);
-          window.removeEventListener('keydown', skip);
+          ['click', 'keydown', 'wheel', 'touchmove'].forEach((e) => window.removeEventListener(e, skip));
         };
+        const ignore = () => {}; // cancel() rejects `finished`; expected on skip
 
-        // Phase 1 + 2 + 3, chained on `finished`.
-        const run = async () => {
-          await Promise.all([
-            play(
-              flyer,
-              [
-                { opacity: 0, transform: 'scale(0.6) rotate(-200deg)' },
-                { opacity: 1, transform: 'scale(1) rotate(0deg)' },
-              ],
-              { duration: SPIN, easing: OUT },
-            ),
-            play(
-              hi,
-              [
-                { opacity: 0, transform: 'translateY(8px)' },
-                { opacity: 1, transform: 'none' },
-              ],
-              { duration: SPIN - 120, delay: 120, easing: OUT },
-            ),
-          ]);
-          await play(
-            hi,
-            [
-              { opacity: 1, transform: 'none' },
-              { opacity: 0, transform: 'translateY(-6px)' },
-            ],
-            { duration: HI_OUT, delay: HOLD, easing: 'cubic-bezier(0.4, 0, 1, 1)' },
-          );
-          // Re-measure both stars now that fonts and layout have settled. The flyer is at
-          // rest here (scale 1, rotate 0), so its box is its true box.
-          box = flyer.getBoundingClientRect();
-          star = (flyer.querySelector('path') ?? flyer).getBoundingClientRect();
-          cx = star.left + star.width / 2;
-          cy = star.top + star.height / 2;
-          flyer.style.transformOrigin = `${cx - box.left}px ${cy - box.top}px`;
+        const fly = async () => {
+          // The star is at rest here (scale 1, rotate 0) and fonts have settled.
+          const from = measure();
           const to = target.getBoundingClientRect();
-          const dx = to.left + to.width / 2 - cx;
-          const dy = to.top + to.height / 2 - cy;
-          const s = to.width / star.width;
+          const dx = to.left + to.width / 2 - from.cx;
+          const dy = to.top + to.height / 2 - from.cy;
           // Travel and one full turn run together but on separate easings: the turn uses a
           // gentler curve so its peak speed stays well under the star's 90 degree symmetry
           // (no wagon-wheel flicker), and it still stops upright exactly on landing.
@@ -305,7 +288,7 @@ const STAR =
                 // Individual properties, so the separate `rotate` spins the star in place
                 // instead of swinging the translation around the screen.
                 { translate: '0px 0px', scale: '1' },
-                { translate: `${dx}px ${dy}px`, scale: `${s}` },
+                { translate: `${dx}px ${dy}px`, scale: `${to.width / from.width}` },
               ],
               { duration: FLY, easing: IN_OUT },
             ),
@@ -315,19 +298,24 @@ const STAR =
             }),
           ]);
           if (state !== 'playing') return;
-          // Same frame: screen goes, real logo star shows in the exact same spot.
+          land();
+        };
+
+        // Same frame: screen goes, real logo star shows in the exact same spot.
+        const land = () => {
           state = 'landed';
           stopListening();
           markSeen();
-          root.classList.remove('is-intro');
           root.classList.add('intro-landed');
+          root.classList.remove('is-intro');
           running.forEach((a) => a.cancel());
         };
 
-        // Click or any key: hold the current frame, fade the screen out, fade the page in.
+        // Hold the current frame, fade the screen out, fade the page in.
         function skip() {
           if (state !== 'playing') return;
           state = 'skipped';
+          clearTimeout(flight);
           stopListening();
           markSeen();
           running.forEach((a) => a.pause());
@@ -343,9 +331,39 @@ const STAR =
           );
         }
 
-        screen.addEventListener('click', skip);
-        window.addEventListener('keydown', skip);
-        run().catch(() => {}); // cancel() rejects `finished`; that's expected on skip
+        // Any click, key or scroll means "let me in".
+        ['click', 'keydown', 'wheel', 'touchmove'].forEach((e) =>
+          window.addEventListener(e, skip, { passive: true }),
+        );
+
+        measure();
+        play(
+          flyer,
+          [
+            { opacity: 0, transform: 'scale(0.6) rotate(-200deg)' },
+            { opacity: 1, transform: 'scale(1) rotate(0deg)' },
+          ],
+          { duration: SPIN, easing: OUT },
+        ).catch(ignore);
+        words.forEach((word, i) => {
+          play(
+            word,
+            [
+              { opacity: 0, filter: 'blur(3px)', transform: 'translateY(10px)' },
+              { opacity: 1, filter: 'blur(0px)', transform: 'none' },
+            ],
+            { duration: 600, delay: HI_AT + i * 90, easing: SETTLE },
+          ).catch(ignore);
+          play(
+            word,
+            [
+              { opacity: 1, filter: 'blur(0px)', transform: 'none' },
+              { opacity: 0, filter: 'blur(2px)', transform: 'translateY(-0.7em)' },
+            ],
+            { duration: 350, delay: HI_OUT_AT + i * 60, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+          ).catch(ignore);
+        });
+        const flight = window.setTimeout(() => fly().catch(ignore), FLY_AT);
       }
     </script>
 
@@ -502,6 +520,11 @@ const STAR =
     text-underline-offset: 0.18em;
   }
 
+  /* Room for the scrollbar is always kept, so nothing shifts when the intro unlocks scrolling. */
+  :global(html) {
+    scrollbar-gutter: stable;
+  }
+
   /* Intro */
   .intro-screen {
     display: none;
@@ -540,11 +563,19 @@ const STAR =
     font-size: var(--fs-2xl);
     font-weight: var(--fw-display);
     letter-spacing: var(--tracking-display);
-    opacity: 0; /* the script animates it in and out */
+  }
+
+  .intro-screen__hi span {
+    display: inline-block;
+    opacity: 0; /* the script animates each word in and out */
     will-change: transform, opacity;
   }
 
-  /* While the intro plays: page, wordmark, menu and nav star hidden. */
+  /* While the intro plays the page can't scroll, or the star would miss the logo. */
+  :global(html.is-intro) {
+    overflow: hidden;
+  }
+
   :global(.is-intro) :global(main),
   :global(.is-intro) .site-footer,
   :global(.is-intro) .menu,
@@ -553,22 +584,13 @@ const STAR =
     opacity: 0;
   }
 
-  /* After the star lands: nav and page fade in, sections rise lightly one after another.
-     Fill is backwards only, so nothing is left transformed once it's done. */
-  :global(.intro-landed) .site-nav :global(.logo__word),
   :global(.intro-landed) .menu {
-    animation: intro-fade-in 450ms var(--ease) backwards;
+    animation: menu-in var(--dur-reveal) var(--ease-reveal) backwards;
   }
 
-  :global(.intro-landed) :global(main > *),
-  :global(.intro-landed) .site-footer {
-    animation: page-in 520ms var(--ease) backwards;
+  :global(.intro-landed) .site-nav :global(.logo__word) {
+    animation: intro-fade-in var(--dur-reveal) var(--ease-reveal) backwards;
   }
-
-  :global(.intro-landed) :global(main > *:nth-child(2)) { animation-delay: 50ms; }
-  :global(.intro-landed) :global(main > *:nth-child(3)) { animation-delay: 100ms; }
-  :global(.intro-landed) :global(main > *:nth-child(n + 4)),
-  :global(.intro-landed) .site-footer { animation-delay: 150ms; }
 
   /* Skipped: everything fades in together, no rise. */
   :global(.intro-skip) :global(main),
@@ -579,9 +601,8 @@ const STAR =
     animation: intro-fade-in 250ms var(--ease) backwards;
   }
 
-  @keyframes page-in {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: none; }
+  @keyframes menu-in {
+    from { opacity: 0; filter: blur(2px); translate: 0 calc(-1 * var(--sp-2)); }
   }
 
   @keyframes intro-fade-in {

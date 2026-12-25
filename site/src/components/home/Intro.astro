@@ -1,12 +1,14 @@
 ---
 import { intro, site } from '../../data/home';
 /** Home header: the statement left, the lead and body right, then a row of place chips left and location and local time right. */
+const words = intro.statement.split(' ');
+const last = words.length - 1; // the text comes in just before the last word, the row under it with that word
 ---
 <section class="intro" aria-labelledby="intro-name">
   <h1 id="intro-name" class="visually-hidden">{site.name}</h1>
-  <p class="intro__statement">{intro.statement}</p>
-  <p class="intro__text"><span class="intro__lead">{intro.lead}</span> {intro.body}</p>
-  <ul class="intro__places" role="list" aria-label="Where I work and study">
+  <p class="intro__statement"><span class="visually-hidden">{intro.statement}</span><span aria-hidden="true">{words.map((w, i) => (<><span class="reveal-word" data-reveal style={`--i:${i}`}>{w}</span>{' '}</>))}</span></p>
+  <p class="intro__text" data-reveal style={`--i:${last - 1}`}><span class="intro__lead">{intro.lead}</span> {intro.body}</p>
+  <ul class="intro__places" data-reveal style={`--i:${last}`} role="list" aria-label="Where I work and study">
     <li>
       <a class="intro__at" href="#experience" aria-label="Experience">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" /></svg>
@@ -21,7 +23,7 @@ import { intro, site } from '../../data/home';
       </li>
     ))}
   </ul>
-  <p class="intro__meta">
+  <p class="intro__meta" data-reveal style={`--i:${last}`}>
     <span class="intro__meta-item">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
       {site.location}
