@@ -2,6 +2,13 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Case study scale (Dec 25, 2026)
+
+- Smaller type on the shared case study layout. On desktop: page title 60 to 44px, section headings 44 to 32px, section labels and subheads 24 to 20px, metrics 64 to 44px, quotes 20 to 18px. Phones step down too.
+- Case study content is 1040px wide instead of 1200px, and text columns are 640px instead of 736px (about 80 characters a line). The nav and footer stay at 1200px like the rest of the site.
+- A bit less space above and below each section.
+- Figma version G still shows the old, larger sizes. The code is the reference for scale.
+
 ## Favicon fallbacks (Dec 25, 2026)
 
 - The blue logo spark is now the favicon everywhere, not just in browsers that read SVG icons. Added `favicon.ico` (32px) for older browsers and anything that asks for `/favicon.ico` directly, and `apple-touch-icon.png` (the spark on white, 180px) for iPhone home screens and bookmarks.
