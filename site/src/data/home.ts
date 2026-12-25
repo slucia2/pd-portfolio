@@ -12,9 +12,10 @@ export type Inline =
 
 export const site = {
   name: 'Sam Lucia',
-  title: 'Sam Lucia, product designer',
+  title: 'Sam Lucia, product designer in Seattle',
+  /** Shows in Google results and link previews (LinkedIn, iMessage, Slack). */
   description:
-    'Sam Lucia is co-founder and design lead at ClaimRunner. Before that, product designer and analyst at T-Mobile on Magenta Pulse.',
+    "Sam Lucia is a product designer in Seattle and current master's student at UW. Enterprise and AI products for T-Mobile, ClaimRunner and Rangers AI.",
   location: 'Seattle, WA',
 };
 
