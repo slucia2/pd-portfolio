@@ -120,6 +120,7 @@
   --about-shelf-h: 9.5rem;   /* About: bookshelf height, room for the tallest spine */
   --measure-bio: 36rem;      /* intro and About prose, about 60 to 68 characters a line at 18 to 20px */
   --page-max: 75rem;         /* 1200, v7 content width */
+  --nav-pad: clamp(0.5rem, 0.35rem + 0.65vw, 0.75rem); /* above and below the nav: 58px tall on phones, 66px on desktop */
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
   --band-pad: clamp(4rem, 2.5rem + 4.4vw, 6rem); /* above and below each case study section */
   --section-gap: clamp(4.5rem, 3rem + 5vw, 8rem);

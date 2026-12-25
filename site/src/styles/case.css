@@ -30,42 +30,79 @@
 
 .case-hero {
   --c-focus: var(--c-surface);
-  padding-block: var(--sp-6);
+  padding-block: var(--sp-4) var(--sp-5);
   background: var(--case-accent);
   color: var(--c-surface);
 }
 
+/* Back link and client mark share a row on small screens. Kept short so the hero fits the first screen. */
+.case-hero__grid {
+  display: grid;
+  grid-template: 'back logo' auto 'title title' auto 'summary summary' auto / minmax(0, 1fr) auto;
+  align-items: center;
+}
+
 .case-back {
-  display: inline-block;
+  grid-area: back;
+  justify-self: start;
   padding-block: var(--sp-1);
   font-size: var(--fs-sm);
   text-decoration: none;
 }
 
 .case-back:hover { text-decoration: underline; text-underline-offset: 0.18em; }
-.case-hero__logo { margin-top: var(--sp-6); }
+.case-hero__logo { grid-area: logo; }
 
 .case-title {
-  margin-top: var(--sp-4);
+  grid-area: title;
+  margin-top: var(--sp-3);
   color: inherit;
   font-family: var(--font-display);
-  font-size: var(--fs-4xl);
+  font-size: var(--fs-display-sm);
   font-weight: var(--fw-display);
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
 .case-summary {
+  grid-area: summary;
   max-width: 34em;
-  margin-top: var(--sp-4);
-  font-size: var(--fs-lead);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-read);
+  line-height: var(--lh-intro);
   text-wrap: pretty;
+}
+
+@media (min-width: 64rem) {
+  .case-hero__grid {
+    grid-template: 'back back back' auto 'logo title summary' auto / auto auto minmax(0, 1fr);
+    column-gap: var(--sp-4);
+  }
+
+  .case-hero__logo,
+  .case-title,
+  .case-summary { margin-top: var(--sp-3); }
+  .case-summary { justify-self: end; max-width: 24em; padding-left: var(--sp-5); }
 }
 
 /* The accent color runs behind a little over half of the hero, whatever its height. */
 .case-hero-media__band {
   margin-top: -1px;
   background: linear-gradient(var(--case-accent) 55%, transparent 55%);
+}
+
+/* As wide as the page, unless that would push the bottom of the screen off the first view.
+   --hero-chrome is the nav, the header and the caption row. */
+.case-hero-media { --hero-chrome: 18rem; }
+
+@media (min-width: 64rem) and (max-width: 72rem) {
+  .case-hero-media { --hero-chrome: 20rem; } /* the summary runs a line longer here */
+}
+
+.case-hero-media__fit > *,
+.case-hero-media__foot {
+  max-width: max(36rem, calc((100svh - var(--hero-chrome)) * var(--hero-ratio)));
+  margin-inline: auto;
 }
 
 .case-hero-media video,
@@ -78,16 +115,18 @@
 
 .case-hero-media__foot {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--sp-1) var(--sp-5);
-  margin-top: var(--sp-4);
+  align-items: baseline;
+  gap: var(--sp-5);
+  padding-top: var(--sp-4);
   color: var(--c-ink-3);
   font-size: var(--fs-sm);
   line-height: var(--lh-snug);
 }
 
+.case-hero-media__foot p { flex: 1; text-wrap: pretty; }
+
 .case-hero-media__foot button {
+  flex: none;
   margin-left: auto;
   padding: 0;
   border: 0;

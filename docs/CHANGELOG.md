@@ -13,6 +13,12 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 - The image is `site/public/og-image.png`, a 1200x630 capture of the real home header without the menu button, briefcase icon and clock. Retake it if the header changes.
 - Tags live in `site/src/components/ui/ShareMeta.astro` and all three layouts use it. Each page keeps its own title and description.
 
+## v2.2.1: shorter nav and case study opening (Dec 25, 2026)
+
+- Nav is 66px tall on desktop and 58px on phones, down from 90px everywhere.
+- Case study header is about half as tall: client mark beside the title, summary to the right (they stack below 64rem).
+- The hero video is sized so all of it shows on load at common laptop, tablet and phone sizes. It still fills the page width when the window is tall enough.
+
 ## v2.2: Enterprise Permissions case study (Dec 25, 2026)
 
 - Rebuilt on the new design system from Figma version G (344:2). First page on the shared case study layout: `Case.astro`, `site/src/components/case/`, `site/src/styles/case.css`.

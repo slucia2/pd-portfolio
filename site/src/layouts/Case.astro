@@ -25,7 +25,7 @@ const { title, summary, accent = 'magenta', logo, hero, next } = Astro.props;
 <Site title={`${title} · Sam Lucia`} description={summary}>
   <main id="main" class={`case case--${accent}`}>
     <header class="case-hero">
-      <div class="case-wrap">
+      <div class="case-wrap case-hero__grid">
         <a class="case-back" href="/#work"><span aria-hidden="true">←</span> Back to home</a>
         {logo && <img class="case-hero__logo" src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} />}
         <h1 class="case-title">{title}</h1>
@@ -33,9 +33,9 @@ const { title, summary, accent = 'magenta', logo, hero, next } = Astro.props;
       </div>
     </header>
 
-    <div class="case-hero-media">
+    <div class="case-hero-media" style={`--hero-ratio: ${hero.width / hero.height}`}>
       <div class="case-hero-media__band">
-        <div class="case-wrap">
+        <div class="case-wrap case-hero-media__fit">
           {hero.video ? (
             <video
               src={hero.video}
@@ -55,9 +55,11 @@ const { title, summary, accent = 'magenta', logo, hero, next } = Astro.props;
         </div>
       </div>
       {(hero.caption || hero.video) && (
-        <div class="case-wrap case-hero-media__foot">
-          {hero.caption && <p>{hero.caption}</p>}
-          {hero.video && <button type="button" data-case-toggle hidden>Pause video</button>}
+        <div class="case-wrap">
+          <div class="case-hero-media__foot">
+            {hero.caption && <p>{hero.caption}</p>}
+            {hero.video && <button type="button" data-case-toggle hidden>Pause video</button>}
+          </div>
         </div>
       )}
     </div>
