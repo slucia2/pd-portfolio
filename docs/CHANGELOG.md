@@ -2,6 +2,28 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Link preview (Dec 25, 2026)
+
+- Pasting samlucia.com into LinkedIn, iMessage or Slack now shows the site header instead of a blurry ClaimRunner icon. The site had no preview tags, so LinkedIn was picking an image off the page.
+- The image is `site/public/og-image.png`, a 1200x630 capture of the real home header without the menu button, briefcase icon and clock. Retake it if the header changes.
+- Tags live in `site/src/components/ui/ShareMeta.astro` and all three layouts use it. Each page keeps its own title and description.
+
+## v2.2: Enterprise Permissions case study (Dec 25, 2026)
+
+- Rebuilt on the new design system from Figma version G (344:2). First page on the shared case study layout: `Case.astro`, `site/src/components/case/`, `site/src/styles/case.css`.
+- Magenta opening with the project name, one plain sentence and the screen recording (pause button, no autoplay with reduced motion).
+- Metric cards up top: 0 IT tickets, 3,000+ pages in the first month, under 50 groups. The close is before and now rows.
+- Key screens at full width. The group detail screen is redrawn in Figma with sample text. The page permissions screen is a frame from the recording.
+- The old page is on the `v1-live` branch.
+
+## v2.1: page load (Dec 25, 2026)
+
+- The home page now loads in the cadence of drewhansen.design, measured from the live site: headline word by word, 90ms apart, with the text, chips, location and Selected work coming in alongside its last words, each rising with a light blur over 700ms (Drew's is heavier: 10px and 900ms).
+- First visit in a tab: the spinning star stays. "Hi, I'm Sam" arrives and leaves word by word, then the star lands in the logo at about 2s, and only then does the page start arriving. Settled by about 3.1s.
+- Later home page loads skip the star and play only the page build-up. The back button, section links and reduced motion show the page right away.
+- Any click, key or scroll skips the intro.
+- Timing lives in `reveal.css`, the motion tokens and the constants in the intro script in `Site.astro`.
+
 ## v2: new home page (Dec 11, 2026)
 
 Shipped from the `redesign` branch (PR 4).
@@ -26,12 +48,6 @@ Shipped from the `redesign` branch (PR 4).
 - Page transitions are a quiet crossfade (old page fades out, new page fades in with a slight rise). Replaced the white swipe. Instant for reduced motion.
 - Favicon is the blue logo star.
 - Case study pages still use the old layouts. Porting them is a separate project.
-
-### Link preview (Dec 21, 2026)
-
-- Pasting samlucia.com into LinkedIn, iMessage or Slack now shows the site header instead of a blurry ClaimRunner icon. The site had no preview tags, so LinkedIn was picking an image off the page.
-- The image is `site/public/og-image.png`, a 1200x630 capture of the real home header without the menu button and clock. Retake it if the header changes.
-- Tags live in `site/src/components/ui/ShareMeta.astro` and all three layouts use it. Each page keeps its own title and description.
 
 ### Design decisions
 
