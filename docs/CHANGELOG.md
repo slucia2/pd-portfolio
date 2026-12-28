@@ -2,6 +2,11 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Fix: page load in Safari and on iPhone (Dec 25, 2026)
+
+- In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.
+- The star scales with the screen: about 55px on an iPhone, 72px from tablet up. Same timing and motion as desktop.
+
 ## Favicon fallbacks (Dec 25, 2026)
 
 - The blue logo spark is now the favicon everywhere, not just in browsers that read SVG icons. Added `favicon.ico` (32px) for older browsers and anything that asks for `/favicon.ico` directly, and `apple-touch-icon.png` (the spark on white, 180px) for iPhone home screens and bookmarks.

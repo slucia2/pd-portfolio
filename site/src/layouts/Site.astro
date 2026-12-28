@@ -56,7 +56,7 @@ const STAR =
               if (!sessionStorage.getItem('intro-seen')) {
                 document.documentElement.classList.add('is-intro');
                 // Safety net: never leave the page hidden if the intro script fails.
-                setTimeout(function () {
+                window.introSafety = setTimeout(function () {
                   var r = document.documentElement;
                   r.classList.remove('is-intro');
                 }, 8000);
@@ -238,13 +238,15 @@ const STAR =
       const flyer = document.querySelector<SVGSVGElement>('.intro-screen__star');
       const words = document.querySelectorAll<HTMLElement>('.intro-screen__hi span');
       const target = document.querySelector<SVGGElement>('.site-nav .logo__star');
-      if (root.classList.contains('is-intro') && screen && flyer && words.length && target) {
+      const startIntro = () => {
+        // The safety net may have already shown the page on a very slow connection.
+        if (!root.classList.contains('is-intro') || !screen || !flyer || !words.length || !target) return;
         const SPIN = 900;
         const FLY = 650;
         const HI_AT = 200;
         const HI_OUT_AT = 1150;
         const FLY_AT = 1350;
-        const SETTLE = getComputedStyle(root).getPropertyValue('--ease-reveal').trim();
+        const SETTLE = getComputedStyle(root).getPropertyValue('--ease-reveal').trim() || 'ease-out';
         const OUT = 'cubic-bezier(0.33, 1, 0.68, 1)'; // quick start, even settle
         const IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'; // leaves from rest, lands at rest
 
@@ -368,6 +370,33 @@ const STAR =
           ).catch(ignore);
         });
         const flight = window.setTimeout(() => fly().catch(ignore), FLY_AT);
+      };
+
+      // Safari can run this script before the stylesheets load (Chrome waits). Starting then
+      // reads empty tokens and wrong positions, so wait for the CSS first.
+      const cssReady = Promise.all(
+        [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map(
+          (link) =>
+            link.sheet ||
+            new Promise((done) => {
+              link.addEventListener('load', done, { once: true });
+              link.addEventListener('error', done, { once: true });
+            }),
+        ),
+      );
+      if (root.classList.contains('is-intro')) {
+        cssReady.then(() => {
+          // Time the safety net from the real start, so a slow load can't cut the intro short.
+          clearTimeout((window as Window & { introSafety?: number }).introSafety);
+          const safety = window.setTimeout(() => root.classList.remove('is-intro'), 4000);
+          try {
+            startIntro();
+          } catch {
+            // Never hold the page back if something here isn't supported.
+            clearTimeout(safety);
+            root.classList.remove('is-intro');
+          }
+        });
       }
     </script>
 
@@ -555,8 +584,9 @@ const STAR =
   }
 
   .intro-screen__star {
-    width: 4.5rem;
-    height: 4.5rem;
+    /* Scales with the screen: about 3.4rem on a phone, 4.5rem from tablet up. */
+    width: clamp(3rem, 14vw, 4.5rem);
+    height: clamp(3rem, 14vw, 4.5rem);
     opacity: 0; /* the script animates it in */
     will-change: transform, opacity;
   }
