@@ -23,7 +23,7 @@
   /* Color: work cards in each client's color. White text on all (all AA). */
   --c-card-magenta: #c41870;  /* T-Mobile, Enterprise Permissions */
   --c-card-charcoal: #46546a; /* slate, spare */
-  --c-card-blue: #0268a0;     /* T-Mobile, IA and Navigation. Hue sits well clear of the indigo, and it's less saturated than both, so the three cards don't compete */
+  --c-card-blue: #0262ab;     /* T-Mobile, IA and Navigation. Clear of the indigo in hue and calmer than the magenta, so the three cards don't compete */
   --c-card-indigo: #5241b8;   /* ScamRanger */
 
   /* Color: quiet surfaces */

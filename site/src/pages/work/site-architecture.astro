@@ -24,8 +24,35 @@ const facts = [
 
 const audit = [
   { value: '9,000+', label: 'pages in the T-Nation collection.' },
-  { value: '7.85M', label: 'page views in 2024.' },
+  { value: '7.85M', label: 'page views in 2023.' },
   { value: '3,500', label: 'pages with viewership.' },
+];
+
+// Page views by site, 2023. Shares are of the 6,054,040 views across the site list.
+const viewShare = [
+  { value: 61, label: 'Home and news' },
+  { value: 22, label: 'The next nine sites' },
+  { value: 17, label: 'Everything else, 40+ sites' },
+];
+
+const topSites = [
+  { site: 'Pay & Time', views: 213979 },
+  { site: 'Travel, Expense & Corporate Card', views: 194930 },
+  { site: 'myHR', views: 189431 },
+  { site: 'Procurement & Supply', views: 175407 },
+  { site: 'Benefits', views: 153942 },
+  { site: 'Diversity, Equity & Inclusion', views: 142872 },
+  { site: 'Lead Up (managers)', views: 106752 },
+  { site: 'Campuses & Locations', views: 93660 },
+  { site: 'SecureT', views: 83489 },
+];
+
+const calls = [
+  { site: 'Emergency Notifications', views: 2231, call: 'Keep', why: 'Few people need it, and that’s a good thing. It still has to be there.' },
+  { site: 'Diversity, Equity & Inclusion Learning', views: 45850, call: 'Merge', why: 'It competed with the main DE&I site for the same topic.' },
+  { site: 'Working & Leading in Hybrid', views: 821, call: 'Cut', why: 'Written for COVID.' },
+  { site: 'Workforce Experience', views: 299, call: 'Cut', why: 'Not updated since 2021.' },
+  { site: 'Civic Engagement', views: 181, call: 'Cut', why: 'Low views, and not content for the whole company.' },
 ];
 
 const factors = [
@@ -34,6 +61,13 @@ const factors = [
   { title: 'Completeness', text: 'Does it follow design standards, end to end?' },
   { title: 'Engagement', text: 'Is it visited, and how do people interact?' },
   { title: 'Redundancy', text: 'Can it be consolidated or removed?' },
+];
+
+const steps = [
+  { when: 'March 12 to 14, 2024', title: 'Stakeholder workshop', text: 'Stakeholders drafted their own version of the site map.' },
+  { when: 'March 22 to 29', title: 'Card sort', text: 'Employees sorted content into groups, named them, and told us why.' },
+  { when: 'April 3 and 10', title: 'Content team workshops', text: 'Subject experts worked through those groups and agreed on names.' },
+  { when: 'After approval', title: 'Content mapping', text: 'Every page got a place in the new structure, and matching tags.' },
 ];
 
 const participants = [
@@ -55,10 +89,40 @@ const moves = [
   { from: 'Appreciation', to: 'Company & culture', text: 'It could have gone under career growth. The content team put it next to employee profiles.' },
 ];
 
-const groups = [
-  { title: 'Pay & benefits', items: ['Pay', 'Benefits', 'Time & schedule', 'Onboarding'] },
-  { title: 'Company & culture', items: ['Employee news', 'People & teams', 'Campuses', 'Employee resources'] },
-  { title: 'Career growth', items: ['How am I doing', 'Career development', 'Learning'] },
+const results = [
+  { title: 'Customer support', cards: ['Compare devices', 'Rate plan details', 'Promo eligibility', 'Device return policy'], quote: 'Anything with customer interactions, frontline policy and procedure dealing with customers.' },
+  { title: 'Pay & benefits', cards: ['Pay stubs', 'Change health benefits', 'Request PTO', 'Employee handbook'], quote: 'All of these fall under pay and benefits an employee can use or need.' },
+  { title: 'Company & culture', cards: ['Org chart', 'Department pages', 'Parking information', 'Give appreciation'], quote: 'Connecting to a different department shouldn’t be difficult.' },
+  { title: 'Career growth', cards: ['Job listings for me', 'Development plan', 'Performance metrics', 'Approve my team’s PTO'], quote: 'These were things that employees could do to improve themselves as employees and further their careers.' },
+  { title: 'User preferences', cards: ['Pages I bookmarked', 'Saved apps', 'Settings'], quote: 'These are control of how I would interact with the rest of the application.' },
+  { title: 'Communications', cards: ['Leadership updates', 'Announcements', 'Today’s events'], quote: 'This way I don’t have to track that info down in other places.' },
+];
+
+// Site map drafts. `debated` marks the topics in `moves`.
+const maps = [
+  {
+    title: '1. The stakeholder workshop',
+    text: 'Built around the person: my profile, my day, my career.',
+    columns: [
+      { title: 'All about me', items: ['My pay', 'My benefits', 'PTO', 'My interests', 'Onboarding'] },
+      { title: 'My day dashboard', items: ['My schedule', 'My team', 'My campus', 'My performance', 'Give recognition'] },
+      { title: 'Developing my career', items: ['Learning path', 'Career growth training', 'Development plan', 'Open jobs'] },
+      { title: 'Company information', items: ['Culture', 'Policies', 'Department pages', 'Org charts', 'Leaders'] },
+      { title: 'Serving and selling', items: ['Products', 'Policies', 'Plans', 'Promos', 'Resolution tools'] },
+    ],
+  },
+  {
+    title: '2. After the card sort and content team workshops',
+    text: 'Built around topics, because that’s how people sorted. The filled topics are the three we debated.',
+    columns: [
+      { title: 'Customer support', items: ['Devices', 'Plans', 'Features', 'Promos'] },
+      { title: 'Pay & benefits', items: ['Pay', 'Benefits', 'Time & schedule', 'Onboarding'], debated: 'Time & schedule' },
+      { title: 'Company & culture', items: ['How we work', 'People & teams', 'Campuses', 'Appreciation'], debated: 'Appreciation' },
+      { title: 'Career growth', items: ['How am I doing', 'Manager tools', 'Growth opportunities', 'Learning'], debated: 'Manager tools' },
+      { title: 'User preferences', items: ['Bookmarks', 'Saved apps', 'Settings'] },
+      { title: 'Communications', items: ['Leadership updates', 'Events'] },
+    ],
+  },
 ];
 
 const approved = ['Customer support', 'Company & culture', 'Pay & benefits', 'People & teams', 'Development & growth'];
@@ -191,6 +255,52 @@ const takeaways = [
       ))}
     </dl>
 
+    <h3 class="case-subhead">Where the views went</h3>
+    <p class="case-body">
+      The home page and news took most of the traffic. After that, people came for pay, travel, HR, and supplies. Twenty sites had fewer than 10,000 views each, about 1.5% of the total between them.
+    </p>
+    <figure class="case-fig">
+      <div class="case-fig__frame ia-card">
+        <h4>Share of page views, 2023</h4>
+        <dl class="ia-share ia-share--views">
+          {viewShare.map((v) => (
+            <div style={`--share: ${v.value}`}>
+              <dt>{v.label}</dt>
+              <dd>{v.value}%</dd>
+            </div>
+          ))}
+        </dl>
+        <h4>The next nine sites, by page views</h4>
+        <dl class="ia-bars">
+          {topSites.map((t) => (
+            <div>
+              <dt>{t.site}</dt>
+              <dd><span class="ia-bars__bar" style={`--size: ${t.views / topSites[0].views}`} aria-hidden="true" />{t.views.toLocaleString('en-US')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figcaption>Home and news had 3.7M views on its own. Shares are of the 6M views in our site list.</figcaption>
+    </figure>
+
+    <h3 class="case-subhead">Low views didn’t always mean cut</h3>
+    {/* The roles keep it a table for screen readers when the phone layout changes its display. */}
+    <table class="ia-calls" role="table">
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Site</th><th role="columnheader" scope="col">Views in 2023</th><th role="columnheader" scope="col">Recommendation</th><th role="columnheader" scope="col">Why</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        {calls.map((c) => (
+          <tr role="row">
+            <th role="rowheader" scope="row">{c.site}</th>
+            <td role="cell">{c.views.toLocaleString('en-US')}<span class="ia-calls__unit"> views</span></td>
+            <td role="cell"><span class:list={['ia-effort', { 'is-on': c.call === 'Keep' }]}>{c.call}</span></td>
+            <td role="cell">{c.why}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
     <h3 class="case-subhead">What we judged content on</h3>
     <dl class="ia-factors">
       {factors.map((f) => (
@@ -202,7 +312,7 @@ const takeaways = [
     </dl>
     <figure class="case-fig">
       <div class="case-fig__frame ia-scroll" role="group" aria-label="Audit row, scrolls sideways on small screens" tabindex="0">
-        <img src={`${img}/ia-heuristic.webp`} alt="Audit row for the Campuses site: 44 live pages and 23 documents, 93,660 views in one quarter, content accurate and up to date, with a recommendation to merge it with company real estate and security badging content" width="2080" height="596" loading="lazy" decoding="async" />
+        <img src={`${img}/ia-heuristic.webp`} alt="Audit row for the Campuses site: 44 live pages and 23 documents, 93,660 views in 2023, which puts it in the top quartile, content accurate and up to date, with a recommendation to merge it with company real estate and security badging content" width="2080" height="596" loading="lazy" decoding="async" />
       </div>
       <figcaption>One row of the audit: the Campuses site, with a recommendation to merge it<span class="ia-scroll-hint">. Scroll sideways to see the rest.</span></figcaption>
     </figure>
@@ -221,6 +331,17 @@ const takeaways = [
     <p class="case-body">
       I mapped topics into a first two-level hierarchy from existing site maps, SME input, content journeys, and AI-assisted grouping. A senior UX researcher led the hybrid card sort. I helped run sessions and owned the taxonomy before and after.
     </p>
+    <ol class="ia-steps">
+      {steps.map((t) => (
+        <li>
+          <p class="ia-steps__when">{t.when}</p>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h3 class="case-subhead">Who took part in the card sort</h3>
     <dl class="ia-share">
       {participants.map((p) => (
         <div style={`--share: ${p.value}`}>
@@ -241,54 +362,64 @@ const takeaways = [
       <figcaption>The hybrid card sort: provided groups, plus an optional group people could name themselves<span class="ia-scroll-hint">. Scroll sideways to see the rest.</span></figcaption>
     </figure>
 
-    <h3 class="case-subhead">What the research and workshops moved</h3>
-    <p class="case-body">
-      A stakeholder workshop gave us a starting structure. The card sort and two workshops with content teams then changed it. Some names changed again before approval.
-    </p>
+    <h3 class="case-subhead">What came back: six groups, and why people made them</h3>
+    <p class="case-body">People could use the groups we gave them or name their own. After two workshops with content teams, it came down to these six.</p>
+    <ul class="ia-results">
+      {results.map((g) => (
+        <li>
+          <h4>{g.title}</h4>
+          <ul class="ia-tags">{g.cards.map((c) => <li>{c}</li>)}</ul>
+          <p>“{g.quote}”</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="case-subhead">Where three debated topics landed</h3>
     <ul class="ia-moves">
       {moves.map((m) => (
         <li>
-          <p class="ia-move"><span>{m.from}</span> <span class="ia-move__arrow" aria-hidden="true">→</span><span class="ia-sr">moved to</span> <span class="is-on">{m.to}</span></p>
+          <p class="ia-move"><span>{m.from}</span> <span class="ia-move__arrow" aria-hidden="true">→</span><span class="ia-sr">went under</span> <span class="is-on">{m.to}</span></p>
           <p>{m.text}</p>
         </li>
       ))}
     </ul>
 
-    <h3 class="case-subhead">From how people grouped it to what got approved</h3>
-    <p class="case-body">
-      Content owners largely approved the first two levels. A second survey asked content teams and project owners to refine the terms. Content teams then mapped the remaining topics and pages into four levels.
-    </p>
-    <div class="case-grid">
-      <figure class="case-fig ia-card-fig">
-        <div class="case-fig__frame ia-card ia-groups">
-          {groups.map((g) => (
-            <div>
-              <h4>{g.title}</h4>
-              <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-        <figcaption>How employees grouped it: three categories</figcaption>
-      </figure>
-      <figure class="case-fig ia-card-fig">
-        <div class="case-fig__frame ia-card">
-          <h4>Level 1: five approved categories</h4>
-          <ul class="ia-tags">
-            {approved.map((a) => <li class:list={[{ 'is-on': a === path[0] }]}>{a}</li>)}
-          </ul>
-          <h4>One path, all the way down</h4>
-          <dl class="ia-path">
-            {path.map((p, i) => (
-              <div>
-                <dt>Level {i + 1}</dt>
-                <dd>{p}</dd>
-              </div>
+    <h3 class="case-subhead">How the site map changed</h3>
+    <div class="ia-maps">
+      {maps.map((m) => (
+        <figure class="ia-map">
+          <figcaption>
+            <h4>{m.title}</h4>
+            <p>{m.text}</p>
+          </figcaption>
+          <ul class="ia-map__tree" style={`--columns: ${m.columns.length}`}>
+            {m.columns.map((c) => (
+              <li>
+                <strong>{c.title}</strong>
+                <ul>{c.items.map((i) => <li class:list={[{ 'is-on': i === c.debated }]}>{i}{i === c.debated && <span class="ia-sr"> (debated)</span>}</li>)}</ul>
+              </li>
             ))}
-          </dl>
-        </div>
-        <figcaption>What content owners approved: five categories, four levels</figcaption>
+          </ul>
+        </figure>
+      ))}
+      <figure class="ia-map ia-map--final">
+        <figcaption>
+          <h4>3. The final structure</h4>
+          <p>Five categories, four levels. News and bookmarks moved out of the structure and into the nav and profile menu. Here’s one path, all the way down.</p>
+        </figcaption>
+        <ul class="ia-map__tree" style={`--columns: ${approved.length}`}>
+          {approved.map((a) => (
+            <li>
+              <strong>{a}</strong>
+              {a === path[0] && <ol>{path.slice(1).map((p, i) => <li><span>Level {i + 2}</span>{p}</li>)}</ol>}
+            </li>
+          ))}
+        </ul>
       </figure>
     </div>
+    <p class="case-body ia-close">
+      Content owners largely approved the first two levels. A second survey asked content teams and project owners to refine the terms. Content teams then mapped the remaining topics and pages into four levels.
+    </p>
   </CaseSection>
 
   <CaseSection tone="dark" label="The migration" heading="The structure became the plan for moving three platforms into one.">
@@ -518,28 +649,57 @@ const takeaways = [
 
   .ia-scroll-hint { display: none; }
 
-  .ia-card-fig { display: flex; flex-direction: column; }
-  .ia-card { flex: 1; padding: var(--sp-5); }
-  .ia-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
-  .ia-groups li { padding-block: var(--sp-3); border-top: 1px solid var(--c-line); font-size: var(--fs-sm); line-height: var(--lh-snug); }
-  .ia-groups h4 { min-height: 2.6em; margin-bottom: var(--sp-2); }
+  .ia-card { padding: var(--sp-5); }
+
+  /* Page views. Shares on top, then the next nine sites on their own scale. */
+  .ia-share--views { margin-block: var(--sp-3) var(--sp-6); }
+  .ia-bars { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .ia-bars div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: var(--sp-4); align-items: center; font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .ia-bars dd { display: flex; align-items: center; gap: var(--sp-2); color: var(--case-ink); font-variant-numeric: tabular-nums; }
+  .ia-bars__bar { flex: none; width: calc((100% - 5rem) * var(--size)); height: var(--sp-4); border-radius: 0 var(--sp-1) var(--sp-1) 0; background: var(--case-accent); }
+
+  .ia-calls { width: 100%; margin-top: var(--sp-4); border-collapse: collapse; font-size: var(--fs-sm); line-height: var(--lh-snug); text-align: left; }
+  .ia-calls th,
+  .ia-calls td { padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; border-bottom: 1px solid var(--case-line); vertical-align: baseline; }
+  .ia-calls thead th { color: var(--case-meta); font-weight: var(--fw-regular); }
+  .ia-calls tbody th { color: var(--case-ink); font-weight: var(--fw-semibold); }
+  .ia-calls td:nth-child(2) { font-variant-numeric: tabular-nums; }
+  .ia-calls__unit { display: none; }
+
+  .ia-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-6); }
+  .ia-steps li { padding-top: var(--sp-4); border-top: 2px solid var(--case-accent); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+  .ia-steps h3 { margin-block: var(--sp-1); color: var(--case-ink); font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+  .ia-steps__when { color: var(--case-meta); }
+
+  .ia-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-5); }
+  .ia-results > li { display: flex; flex-direction: column; padding: var(--sp-5); border: 1px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); }
+  .ia-results p { margin-top: auto; padding-top: var(--sp-5); font-size: var(--fs-sm); text-wrap: pretty; }
+
+  /* Site maps: a line across the top joins the categories, and topics hang below. */
+  .ia-maps { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); }
+  .ia-map { padding: var(--sp-5); border: 1px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); }
+  .ia-map figcaption p { margin-top: var(--sp-1); font-size: var(--fs-sm); text-wrap: pretty; }
+  .ia-map__tree { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); margin-top: var(--sp-5); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .ia-map__tree > li { position: relative; padding: var(--sp-5) var(--sp-3) 0 0; }
+  .ia-map__tree > li::before { content: ''; position: absolute; top: 0; left: var(--sp-5); width: 100%; height: var(--sp-5); border-top: 1px solid var(--c-line-strong); border-left: 1px solid var(--c-line-strong); }
+  .ia-map__tree > li:last-child::before { width: 0; }
+  .ia-map__tree strong { display: grid; align-items: center; min-height: 3.6em; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: var(--case-tint); color: var(--case-ink); font-weight: var(--fw-semibold); }
+  .ia-map--final strong { background: var(--case-accent); color: var(--c-surface); }
+  .ia-map__tree li li { margin-top: var(--sp-2); padding: var(--sp-1) var(--sp-3); }
+  .ia-map__tree .is-on { border-radius: var(--radius-sm); background: var(--case-accent); color: var(--c-surface); }
+  .ia-map__tree ol li { border-left: 2px solid var(--case-accent); color: var(--case-ink); }
+  .ia-map__tree ol span { display: block; color: var(--case-meta); font-size: var(--fs-xs); }
 
   .ia-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
-  .ia-tags + h4 { margin-top: var(--sp-5); }
   .ia-tags li,
   .ia-move span:not(.ia-sr, .ia-move__arrow),
   .ia-effort { padding: var(--sp-1) var(--sp-3); border: 1px solid transparent; border-radius: var(--radius-sm); background: var(--case-tint); color: var(--c-ink); font-size: var(--fs-sm); line-height: var(--lh-snug); }
   .ia-tags .is-on,
+  .ia-effort.is-on,
   .ia-move span.is-on:not(.ia-sr),
   .is-pick .ia-effort { background: var(--case-accent); color: var(--c-surface); }
   .ia-tags .is-off { border-color: var(--c-line-strong); background: transparent; }
   .ia-key { margin-top: var(--sp-3); color: var(--case-meta); font-size: var(--fs-sm); }
-
-  .ia-path { margin-top: var(--sp-1); }
-  .ia-path div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding-block: var(--sp-3); border-bottom: 1px solid var(--c-line); font-size: var(--fs-sm); line-height: var(--lh-snug); }
-  .ia-path div:last-child { padding-bottom: 0; border-bottom: 0; }
-  .ia-path dt { color: var(--case-meta); }
-  .ia-path dd { color: var(--case-ink); font-weight: var(--fw-semibold); }
 
   /* One square is 100 pages */
   .ia-pages { margin-top: var(--sp-7); }
@@ -612,9 +772,9 @@ const takeaways = [
   @media (max-width: 58rem) {
     .ia-old,
     .ia-moves,
-    .ia-groups,
     .ia-devices { grid-template-columns: minmax(0, 1fr); }
-    .ia-groups h4 { min-height: 0; }
+    .ia-steps,
+    .ia-results,
     .ia-factors,
     .ia-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ia-device--phone > div { max-width: 26rem; }
@@ -625,6 +785,14 @@ const takeaways = [
     .ia-journey { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
     .ia-journey li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--sp-4); align-items: center; }
     .ia-journey p { margin-top: 0; }
+
+    /* Site maps turn into rows, category on the left. */
+    .ia-map__tree { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+    .ia-map__tree > li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--sp-4); align-items: center; padding: 0; }
+    .ia-map__tree > li::before { content: none; }
+    .ia-map__tree strong { min-height: 0; }
+    .ia-map__tree > li > ul { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+    .ia-map__tree li li { margin-top: 0; padding: var(--sp-1) var(--sp-2); }
   }
 
   @media (max-width: 44rem) {
@@ -651,6 +819,24 @@ const takeaways = [
     .ia-share { flex-direction: column; }
     .ia-share div { flex: none; }
     .ia-mapped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ia-card { padding: var(--sp-4); }
+    .ia-steps,
+    .ia-results { grid-template-columns: minmax(0, 1fr); }
+    .ia-card,
+    .ia-map { padding: var(--sp-4); }
+    .ia-map__tree > li { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+
+    .ia-bars { gap: var(--sp-4); }
+    .ia-bars div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
+
+    /* Each call becomes a block. */
+    .ia-calls thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ia-calls,
+    .ia-calls tbody { display: block; }
+    .ia-calls tr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding-block: var(--sp-4); border-bottom: 1px solid var(--case-line); }
+    .ia-calls tbody th,
+    .ia-calls td { padding: 0; border: 0; }
+    .ia-calls tbody th,
+    .ia-calls td:last-child { flex-basis: 100%; }
+    .ia-calls__unit { display: inline; }
   }
 </style>
