@@ -85,7 +85,7 @@ export interface WorkItem {
     | { kind: 'image'; shot: Shot }
     | { kind: 'fan'; screens: [Shot, Shot, Shot] };
   /** Card fill: each case study in its own client color, white text on all. */
-  tint: 'magenta' | 'charcoal' | 'indigo';
+  tint: 'magenta' | 'charcoal' | 'blue' | 'indigo';
   /** Client logo shown at the top of the card, in white. Real logo files only. */
   client: { logo: string; name: string };
   /** First item renders as the full-width feature card. */
@@ -125,12 +125,12 @@ export const work: WorkItem[] = [
   },
   {
     slug: 'site-architecture',
-    title: 'Platform Site Architecture',
+    title: 'IA and Navigation',
     org: 'T-Mobile',
     years: '2023–24',
     role: 'Associate product designer',
     summary:
-      'I simplified a 9,000-page intranet to 3,000 pages and cut the category tree by 37%. Grounded in 7M pageviews, a heuristic evaluation, and a 39-person card sort.',
+      'I simplified a 9,000-page intranet to 3,000 pages and cut the category tree by 37%. Grounded in 7.85M pageviews, a heuristic evaluation, and a 39-person card sort.',
     metrics: [
       { value: '67%', label: 'fewer pages' },
       { value: '37%', label: 'smaller category tree' },
@@ -145,7 +145,7 @@ export const work: WorkItem[] = [
         height: 908,
       },
     },
-    tint: 'charcoal',
+    tint: 'blue',
     client: { logo: '/images/logos/tmobile-t-white.svg', name: 'T-Mobile' },
   },
   {
