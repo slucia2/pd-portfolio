@@ -19,7 +19,7 @@
 }
 
 .case--charcoal { --case-accent: var(--c-card-charcoal); }
-.case--blue { --case-accent: var(--c-case-blue); }
+.case--blue { --case-accent: var(--c-card-blue); }
 .case--indigo { --case-accent: var(--c-card-indigo); }
 
 .case-wrap {

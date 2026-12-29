@@ -22,8 +22,8 @@
 
   /* Color: work cards in each client's color. White text on all (all AA). */
   --c-card-magenta: #c41870;  /* T-Mobile, Enterprise Permissions */
-  --c-card-charcoal: #46546a; /* T-Mobile, Site Architecture (slate) */
-  --c-case-blue: #1447d4;     /* IA and Navigation page. Bolder than the brand blue, white text is AA */
+  --c-card-charcoal: #46546a; /* slate, spare */
+  --c-card-blue: #1447d4;     /* T-Mobile, IA and Navigation. Bolder than the brand blue */
   --c-card-indigo: #5241b8;   /* ScamRanger */
 
   /* Color: quiet surfaces */

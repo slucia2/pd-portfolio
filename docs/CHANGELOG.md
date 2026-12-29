@@ -4,10 +4,11 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 
 ## v2.3: IA and Navigation case study (Dec 29, 2026)
 
-- The Site Architecture page is rebuilt on the shared case study layout and renamed "IA and Navigation". Same URL, `/work/site-architecture/`. Its own blue (`--c-case-blue`), because the home card's slate looked washed out at page size.
+- The Site Architecture page is rebuilt on the shared case study layout and renamed "IA and Navigation". Same URL, `/work/site-architecture/`. A bold blue (`--c-card-blue`) replaces the slate, on the page and its home card.
 - The IA work leads: audit, research, migration, and how pages were placed. The navigation follows, then the last-minute rebrand and the device versions.
 - The three nav levels are interactive (`NavLevels.astro`): pick a level, or open Customer support and Accounts on the mockup itself.
 - Fact fix: the old page said 3,500 of 9,000 pages was 62%. It now says 3,500 pages with viewership, no percentage.
+- Home card: new title, blue, and 7.85M pageviews (was 7M).
 - New `tint` tone in `CaseSection.astro`, a light wash of the page color.
 - The old page and its images are on the `v1-live` branch.
 
