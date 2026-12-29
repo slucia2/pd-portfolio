@@ -11,6 +11,13 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 - Rows of small screens scroll sideways on phones instead of shrinking.
 - The old page is on the `v1-live` branch.
 
+## MyIntake on the new case study layout (Dec 29, 2026)
+
+- Rebuilt on `Case.astro` in the app's own green (`--c-card-green`) and cut down: interview findings and what each led to, requirements, what got cut, the visit journey, key screens, the AI build and the result.
+- Motion: a hero video of the patient-to-clinic flow, two screens that scroll inside their frame (`CaseScroll.astro`) and two short recordings (`CaseVideo.astro`, plays only on screen). All of it stays still with reduced motion.
+- Removed: market research cards, the study list, jobs to be done and the embedded live pages. The old page is on the `v1-live` branch.
+- The $3.5B and 1.5M stats are gone. They were credited to a 2005 paper that doesn't look like their source.
+
 ## v2.3: IA and Navigation case study (Dec 29, 2026)
 
 - The Site Architecture page is rebuilt on the shared case study layout and renamed "IA and Navigation". Same URL, `/work/site-architecture/`. A blue Sam picked (`--c-card-blue`), chosen to balance with the magenta and indigo cards, replaces the slate, on the page and its home card.

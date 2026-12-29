@@ -1,0 +1,62 @@
+---
+/**
+ * A tall screen that scrolls inside its frame, like the real app.
+ * `side` stays put while the main image scrolls (for screens with a fixed sidebar).
+ * It nudges down and back once when it comes into view, so people can tell it scrolls.
+ */
+interface Shot { src: string; width: number; height: number }
+interface Props {
+  main: Shot;
+  side?: Shot;
+  /** Describes the screen, for the image and the scroll area. */
+  alt: string;
+}
+const { main, side, alt } = Astro.props;
+const total = main.width + (side?.width ?? 0);
+---
+<figure class="case-fig case-scroll">
+  <div class="case-fig__frame case-scroll__view" tabindex="0" role="region" aria-label={`${alt}. Scrolls.`} data-case-scroll>
+    <div class="case-scroll__cols">
+      {side && <img class="case-scroll__side" src={side.src} alt="" width={side.width} height={side.height} loading="lazy" decoding="async" style={`width:${(side.width / total) * 100}%`} />}
+      <img src={main.src} alt={alt} width={main.width} height={main.height} loading="lazy" decoding="async" style={`width:${(main.width / total) * 100}%`} />
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<script>
+  const views = document.querySelectorAll<HTMLElement>('[data-case-scroll]');
+  if (views.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nudge = (el: HTMLElement) => {
+      if (el.scrollTop > 0) return;
+      let stop = false;
+      const cancel = () => (stop = true);
+      (['wheel', 'touchstart', 'pointerdown', 'keydown'] as const).forEach((e) => el.addEventListener(e, cancel, { once: true, passive: true }));
+      const dist = el.clientHeight * 0.45;
+      const dur = 2600;
+      let start = 0;
+      const step = (now: number) => {
+        if (stop) return;
+        start ||= now;
+        const t = Math.min(1, (now - start) / dur);
+        el.scrollTop = dist * Math.sin(Math.PI * t) ** 2;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        nudge(e.target as HTMLElement);
+      });
+    }, { threshold: 0.6 });
+    views.forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .case-scroll__view { aspect-ratio: 1640 / 2096; overflow: hidden auto; scrollbar-width: thin; }
+  .case-scroll__cols { display: flex; align-items: flex-start; }
+  .case-scroll__side { position: sticky; top: 0; }
+</style>

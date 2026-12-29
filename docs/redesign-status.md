@@ -4,7 +4,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 
 ## Start here (Dec 10 handoff)
 
-**Dec 24, case studies:** Enterprise Permissions is rebuilt on the new shared layout (see CHANGELOG). IA and Navigation (the old Site Architecture page, same URL) followed on Dec 29. ScamRanger followed the same day from Figma version C (389:2), with `CasePhone.astro` for phone screens. MyIntake is the last one on the old layout.
+**Dec 24, case studies:** Enterprise Permissions is rebuilt on the new shared layout (see CHANGELOG). IA and Navigation (the old Site Architecture page, same URL) followed on Dec 29. ScamRanger followed the same day from Figma version C (389:2), with `CasePhone.astro` for phone screens.
 
 **Dec 25, page load (shipped):** load sequence follows drewhansen.design, spinning star kept (Sam's ask). Home only; About and case studies are untouched. Details in CHANGELOG.
 
