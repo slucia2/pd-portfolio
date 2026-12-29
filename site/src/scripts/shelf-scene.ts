@@ -33,7 +33,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 export type Book = { title: string; author: string; tone: string; h: number };
 export type Album = { title: string; artist: string; tone: string };
-export type Box = { x: number; y: number; w: number; h: number }; // fractions of the stage
+export type Box = { x: number; y: number; w: number; h: number; z: number }; // fractions of the stage; higher z is nearer
 
 export interface ShelfOptions {
   canvas: HTMLCanvasElement;
@@ -562,7 +562,8 @@ export async function createShelf(opts: ShelfOptions) {
       y0 = Math.min(y0, y);
       y1 = Math.max(y1, y);
     }
-    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    v.setFromMatrixPosition(o.matrixWorld);
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, z: Math.round((60 - v.distanceTo(camera.position)) * 10) };
   };
   const layout = () => {
     const boxes: Record<string, Box> = { deck: boxOf(deck, DECK.w, DECK.h + 0.3, DECK.d, 0.3) };
@@ -740,7 +741,12 @@ export async function createShelf(opts: ShelfOptions) {
       if (on === playing) return;
       playing = on;
       const a0 = arm.rotation.y;
-      if (!tweens.has('disc')) tween('arm', 700, (t) => (arm.rotation.y = lerp(a0, on ? ARM_ON : REST, smooth(t, 0, 1))));
+      const flip = tweens.get('disc');
+      // Mid record change: that move already ends in the right place, or wait for the disc to land.
+      if (!(flip && tweens.has('arm'))) {
+        const wait = flip ? Math.max(0, flip.start + flip.dur - performance.now()) : 0;
+        tween('arm', 700, (t) => (arm.rotation.y = lerp(a0, playing ? ARM_ON : REST, smooth(t, 0, 1))), wait);
+      }
       wake();
     },
     hover(name: string) {

@@ -10,22 +10,22 @@ import { shelf, albums, defaultBook, aboutPage } from '../../data/about';
 const t = aboutPage.offClock;
 const books = shelf.map(({ title, author, tone, h }) => ({ title, author, tone, h }));
 const tracks = albums.map(({ title, artist, tone, audioSrc }) => ({ title, artist, tone, audioSrc }));
-// Where things sit in the still picture, in % of the stage: left, top, width, height.
+// Where things sit in the still picture, in % of the stage: left, top, width, height, then stacking order.
 // The scene takes over as soon as it draws. After changing the scene, copy
 // these from the live buttons and retake the picture.
 const rest: Record<string, number[]> = {
-  'deck': [9.4, 27.5, 42.8, 20.2],
-  'album-0': [61, 8.6, 22.9, 29.5],
-  'album-1': [60, 54, 22.2, 29],
-  'album-2': [67.6, 51.1, 21.5, 28.2],
-  'book-0': [37.2, 48.5, 20.2, 36.7],
-  'book-1': [15.7, 58.5, 8.5, 29.5],
-  'book-2': [23.2, 53.7, 7.8, 33.6],
-  'book-3': [30.5, 56, 8.2, 30.7],
+  'deck': [9.4, 27.5, 42.8, 20.2, 350],
+  'album-0': [61, 8.6, 22.9, 29.5, 345],
+  'album-1': [60, 54, 22.2, 29, 342],
+  'album-2': [67.6, 51.1, 21.5, 28.2, 334],
+  'book-0': [37.2, 48.5, 20.2, 36.7, 345],
+  'book-1': [15.7, 58.5, 8.5, 29.5, 353],
+  'book-2': [23.2, 53.7, 7.8, 33.6, 353],
+  'book-3': [30.5, 56, 8.2, 30.7, 352],
 };
 const at = (key: string) => {
   const b = rest[key];
-  return b ? `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%` : undefined;
+  return b ? `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%;--z:${b[4]}` : undefined;
 };
 ---
 <figure class="shelf" data-shelf data-books={JSON.stringify(books)} data-tracks={JSON.stringify(tracks)} data-book={defaultBook}>
@@ -49,7 +49,7 @@ const at = (key: string) => {
     }
   </div>
   <figcaption class="shelf__meta">
-    <p class="shelf__hint">{t.hint}</p>
+    <p class="shelf__hint">{t.hint}<span class="shelf__drag"> {t.dragHint}</span></p>
     <div class="shelf__col">
       <p class="shelf__label label">{t.shelf.label}</p>
       <div class="shelf__stack">
@@ -202,6 +202,7 @@ const at = (key: string) => {
         el.style.top = `${(b.y * 100).toFixed(2)}%`;
         el.style.width = `${(b.w * 100).toFixed(2)}%`;
         el.style.height = `${(b.h * 100).toFixed(2)}%`;
+        el.style.setProperty('--z', String(b.z)); // nearer things take the click
       }
     };
 
@@ -216,8 +217,8 @@ const at = (key: string) => {
       made.pickAlbum(album);
       made.setPlaying(!audio.paused);
       root.classList.add('is-live');
+      // If the browser drops the 3D context, go back to the still picture and stay there.
       canvas.addEventListener('webglcontextlost', () => root.classList.remove('is-live'));
-      canvas.addEventListener('webglcontextrestored', () => root.classList.add('is-live'));
       new IntersectionObserver(([e]) => made.setVisible(e.isIntersecting)).observe(stage);
     };
     const near = new IntersectionObserver(
@@ -240,14 +241,18 @@ const at = (key: string) => {
 
   .shelf__stage {
     position: relative;
+    isolation: isolate;
     aspect-ratio: 10 / 8;
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
+  }
+
+  .is-live .shelf__stage {
     cursor: grab;
   }
 
-  .is-dragging .shelf__stage,
+  .is-dragging.is-live .shelf__stage,
   .is-dragging .shelf__hit {
     cursor: grabbing;
   }
@@ -274,6 +279,8 @@ const at = (key: string) => {
 
   .shelf__hit {
     position: absolute;
+    z-index: var(--z, 1);
+    min-width: var(--sp-5); /* 24px, the smallest comfortable target */
     padding: 0;
     border: 0;
     border-radius: calc(var(--radius-sm) / 2);
@@ -285,7 +292,7 @@ const at = (key: string) => {
 
   /* Keep the ring on top of the neighbors. */
   .shelf__hit:focus-visible {
-    z-index: 2;
+    z-index: 999;
     outline-offset: calc(var(--sp-1) / 2);
     border-radius: calc(var(--radius-sm) / 2);
   }
@@ -301,6 +308,10 @@ const at = (key: string) => {
     color: var(--c-ink-3);
     font-size: var(--fs-xs);
     text-align: center;
+  }
+
+  .shelf:not(.is-live) .shelf__drag {
+    visibility: hidden;
   }
 
   .shelf__col {

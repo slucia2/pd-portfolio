@@ -51,7 +51,8 @@ export const aboutPage = {
 
   offClock: {
     label: 'Bookshelf and record player',
-    hint: 'Pick a book or a record. Drag to look around.',
+    hint: 'Pick a book or a record.',
+    dragHint: 'Drag to look around.',
     record: { label: 'Now spinning', play: 'Play', pause: 'Pause' },
     shelf: { label: 'On the shelf' },
   },
