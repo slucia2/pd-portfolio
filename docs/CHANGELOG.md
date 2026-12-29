@@ -2,6 +2,15 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## v2.3: IA and Navigation case study (Dec 29, 2026)
+
+- The Site Architecture page is rebuilt on the shared case study layout and renamed "IA and Navigation". Same URL, `/work/site-architecture/`. Slate, to match its home card.
+- The IA work leads: audit, research, migration, and how pages were placed. The navigation follows, then the last-minute rebrand and the device versions.
+- The three nav levels are interactive (`NavLevels.astro`): pick a level, or open Customer support and Accounts on the mockup itself.
+- Fact fix: the old page said 3,500 of 9,000 pages was 62%. It now says 3,500 pages with viewership, no percentage.
+- New `tint` tone in `CaseSection.astro`, a light wash of the page color.
+- The old page and its images are on the `v1-live` branch.
+
 ## Fix: page load in Safari and on iPhone (Dec 25, 2026)
 
 - In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.

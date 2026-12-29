@@ -7,6 +7,7 @@
 .case {
   --case-accent: var(--c-card-magenta);
   --case-accent-soft: color-mix(in srgb, var(--case-accent) 8%, var(--c-surface));
+  --case-tint: color-mix(in srgb, var(--case-accent) 14%, var(--c-surface));
   --case-lane-admin: color-mix(in srgb, var(--c-hat-blue-bg) 45%, var(--c-surface));
   --case-lane-author: color-mix(in srgb, var(--c-hat-green-bg) 45%, var(--c-surface));
   /* Text roles. The dark and accent bands swap these. */
@@ -150,6 +151,7 @@
 .case-band { padding-block: var(--band-pad); color: var(--case-text); }
 .case-stats-wrap + .case-band { padding-top: var(--sp-8); }
 .case-band--white { background: var(--c-surface); }
+.case-band--tint { --case-meta: var(--c-ink-2); background: var(--case-tint); }
 
 .case-band--dark {
   --c-focus: var(--c-surface);

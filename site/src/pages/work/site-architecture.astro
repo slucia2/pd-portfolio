@@ -1,246 +1,605 @@
 ---
-import CaseStudy from '../../layouts/CaseStudy.astro';
-import { cases } from '../../data/cases';
+/**
+ * IA and Navigation case study (the URL keeps its old name). Design: Figma draft 5 (351:216).
+ * Shared parts come from case.css. The diagrams that only this page uses are styled at the bottom.
+ */
+import Case from '../../layouts/Case.astro';
+import CaseSection from '../../components/case/CaseSection.astro';
+import CaseFigure from '../../components/case/CaseFigure.astro';
+import NavLevels from '../../components/case/NavLevels.astro';
 
-const c = cases.find((x) => x.slug === 'site-architecture')!;
-const next = cases.find((x) => x.slug === 'scamranger')!;
+const img = '/images/site-architecture';
 
-const inventory = [
-  { label: 'SITE COMPLEXITY', text: 'High. Diverse content structures across 58 SharePoint sites, with complex sub-navigation throughout.' },
-  { label: 'UPDATE FREQUENCY', text: 'Highly varied by microsite. Reported average for homepages: about once a month.' },
-  { label: 'CONTENT TYPES', text: 'Primarily text- and image-heavy resources, documents, news, and training.' },
-  { label: 'ACCESS RESTRICTIONS', text: 'Available to all internal employees, with specific restrictions for contract, care, and global service partners.' },
-  { label: 'VOLUME', text: 'Over 9,000 pages. 7,850,130 page views in 2024.' },
-  { label: 'ENGAGEMENT', text: '3,500 pages with any views at all: 62% of the collection.' },
+const stats = [
+  { value: '67%', label: 'fewer T-Nation pages, from 9,000 to 3,000.' },
+  { value: '37%', label: 'fewer T-Nation topics, from 60 to 38.' },
+  { value: '3 → 1', label: 'intranets merged into one content structure.' },
+];
+
+const facts = [
+  { title: 'The constraint', text: 'No centralized metrics existed for what content there was, how relevant it was, or how it was being used.' },
+  { title: 'The problem', text: 'T-Nation alone was spread across 58 SharePoint sites. Two more platforms were coming with it.' },
+  { title: 'The outcome', text: 'One content structure that guided the migration and became the platform’s navigation. Content teams manage it without developers.', accent: true },
+];
+
+const audit = [
+  { value: '9,000+', label: 'pages in the T-Nation collection.' },
+  { value: '7.85M', label: 'page views in 2024.' },
+  { value: '3,500', label: 'pages with viewership.' },
 ];
 
 const factors = [
-  { name: 'RELEVANCE', text: 'What is the content purpose and audience?' },
-  { name: 'ACCURACY', text: 'Is content up to date? Do components function properly?' },
-  { name: 'COMPLETENESS', text: 'Does it follow design standards? What is the scope end to end?' },
-  { name: 'ENGAGEMENT', text: 'Is the content visited, and to what degree? How do users interact?' },
-  { name: 'REDUNDANCY', text: 'Can the content be consolidated or removed?' },
+  { title: 'Relevance', text: 'What is the content purpose and audience?' },
+  { title: 'Accuracy', text: 'Is it up to date? Do components work?' },
+  { title: 'Completeness', text: 'Does it follow design standards, end to end?' },
+  { title: 'Engagement', text: 'Is it visited, and how do people interact?' },
+  { title: 'Redundancy', text: 'Can it be consolidated or removed?' },
+];
+
+const participants = [
+  { value: 38, label: 'Corporate: back-office employees' },
+  { value: 34, label: 'Retail: frontline workers in stores' },
+  { value: 28, label: 'Care: phone support' },
 ];
 
 const quotes = [
-  { text: 'I want to be able to find the information I’m used to in a similar place.', who: 'CARD SORT PARTICIPANT' },
-  { text: 'I like that I won’t have to switch between platforms.', who: 'CARD SORT PARTICIPANT' },
-  { text: 'Will I be able to find my most needed resources quickly?', who: 'CARD SORT PARTICIPANT' },
-  { text: 'I’ve noticed this section has a lot of outdated pages.', who: 'CARD SORT PARTICIPANT' },
+  'I want to be able to find the information I’m used to in a similar place.',
+  'I like that I won’t have to switch between platforms.',
+  'Will I be able to find my most needed resources quickly?',
+  'I’ve noticed this section has a lot of outdated pages.',
 ];
 
-const results = [
-  'Content topics reduced from 60 to 38: 37% fewer.',
-  'Total pages reduced 67%, from 9,000 to 3,000.',
-  'Structure validated through user research and business collaboration across three platforms.',
-  'Surfaced the need for a governance model, opening how content gets managed and maintained going forward.',
-  'Navigation shipped on time for MVP launch: reduced click depth, no developer dependency for updates, a pattern adopted across the platform.',
+const moves = [
+  { from: 'Time & schedule', to: 'Pay & benefits', text: 'It’s part of the same agreement as pay: what you get for doing the job.' },
+  { from: 'Manager tools', to: 'Career growth', text: 'Managers think of them as growing and leading their team.' },
+  { from: 'Appreciation', to: 'Company & culture', text: 'It could have gone under career growth. The content team put it next to employee profiles.' },
+];
+
+const groups = [
+  { title: 'Pay & benefits', items: ['Pay', 'Benefits', 'Time & schedule', 'Onboarding'] },
+  { title: 'Company & culture', items: ['Employee news', 'People & teams', 'Campuses', 'Employee resources'] },
+  { title: 'Career growth', items: ['How am I doing', 'Career development', 'Learning'] },
+];
+
+const approved = ['Customer support', 'Company & culture', 'Pay & benefits', 'People & teams', 'Development & growth'];
+const path = ['Pay & benefits', 'My benefits', 'Financial benefits', '401k enrollment'];
+
+const migration = [
+  { value: '58', label: 'SharePoint sites audited. Fewer than 52 were kept.' },
+  { value: '60 → 38', label: 'T-Nation topics, after merging the overlap.' },
+  { value: '20+', label: 'content partners placing their own pages.' },
+];
+
+const journey = [
+  { stage: 'Awareness', text: 'Hears about benefits at onboarding or in a company message', on: true },
+  { stage: 'Take action', text: 'Decides to change their benefits' },
+  { stage: 'Set up', text: 'Reads how to enroll or make a change' },
+  { stage: 'Use', text: 'Picks a health plan in the benefits hub' },
+  { stage: 'Re-engage', text: 'Comes back to confirm the choice or get help' },
+  { stage: 'Retention', text: 'Weighs a partner’s plan against this one' },
+  { stage: 'Leave', text: 'Cancels their enrollment' },
+];
+
+const mapped = [
+  { label: 'Category', value: 'Corporate' },
+  { label: 'Topic', value: 'Company & culture' },
+  { label: 'Sub-topic', value: 'Our culture' },
+  { label: 'Parent site', value: 'DE&I' },
+  { label: 'Page', value: 'Employee groups' },
+  { label: 'Journey stage', value: 'Awareness', on: true },
+  { label: 'Size', value: 'Medium' },
+];
+
+const oldNav = [
+  { title: 'You had to pick an audience first', text: 'Topics sat under Company or Frontline. News and career development serve both groups, so the split felt exclusive.', now: 'Now: one list of topics for everyone.' },
+  { title: 'The menu stopped at level 2', text: 'Development & growth opened to broad links like Plan and Develop. Anything more specific had to be found on the pages themselves.', now: 'Now: a third level opens each topic to its pages.' },
+  { title: 'The side nav itself worked', text: 'People liked having it on the side, and how it opened on hover.', now: 'Kept.' },
+];
+
+const benchmark = {
+  always: ['Gmail', 'Canva', 'Paylocity', 'Outlook 1', 'Outlook 2', 'eBay', 'Viva Engage', 'Spotify', 'Material Design'],
+  sometimes: ['Notion', 'Workday', 'Asana'],
+};
+
+const options = [
+  { id: 'a', title: 'A. Logo inside the nav', effort: 'Low effort', text: 'What was already built. The logo only shows when the nav is open.', alt: 'Option A: a black side nav with the logo at the top of it' },
+  { id: 'b', title: 'B. Logo centered on top', effort: 'Low effort', text: 'Always in view, but leaves little room on a phone.', alt: 'Option B: a black side nav, with the logo in the middle of the top bar' },
+  { id: 'c', title: 'C. Logo on the left', effort: 'Medium effort', text: 'The most common spot, but an open nav covers it on a tablet or phone.', alt: 'Option C: a black side nav, with the logo at the left of the top bar' },
+  { id: 'd', title: 'D. Nav opens below the logo', effort: 'High effort', text: 'Always in view, with a white nav to match the top bar. The VP’s pick.', alt: 'Option D: a white side nav that sits below a full-width top bar with the logo', pick: true },
+];
+
+const features = [
+  { title: 'Top navigation', items: ['Search', 'Notifications', 'AI tools'] },
+  { title: 'Side navigation', items: ['News page', 'Content wayfinding', 'Team toolbox', 'Bookmarks'] },
+  { title: 'Profile menu', items: ['Profile', 'Personal page', 'Language switcher', 'Bookmark manager', 'Log out'] },
+  { title: 'Home', items: ['Personalized news', 'Events', 'Persona switching', 'HR microapps'] },
+];
+
+const changes = [
+  { before: 'Content spread across three platforms', now: 'One structure that guided the migration' },
+  { before: '9,000 T-Nation pages, 60 topics', now: '3,000 T-Nation pages, 38 topics' },
+  { before: 'Navigation stopped at two levels', now: 'Three levels, on every device' },
+  { before: 'Company or Frontline first', now: 'One list of topics, run by content teams' },
+];
+
+const takeaways = [
+  { strong: 'Audit first, architecture second.', rest: ' Every category earned its place with usage data behind it.' },
+  { strong: 'Two audiences didn’t need two navigations.', rest: ' Much of what they were looking for overlapped.' },
 ];
 ---
-<CaseStudy
-  case={c}
-  intro="Consolidating three enterprise platforms into a unified information architecture: 37% fewer content topics, 67% fewer pages."
-  meta={[
-    { key: 'ROLE', value: 'IA & content strategy' },
-    { key: 'YEAR', value: '2024' },
-    { key: 'SCOPE', value: '58 sites audited' },
-  ]}
-  heroAlt="Site hierarchy: one root branching into four color-coded L1 categories, each cascading through deeper levels"
-  problem="Over 9,000 pages scattered and duplicated across SharePoint, AEM, and Bigtincan, with no unified structure to bring them together."
-  outcome="A validated architecture: 60 topics down to 38, 9,000 pages down to 3,000, shipped as the platform's navigation."
+<Case
+  title="IA and Navigation"
+  summary="Helping 150,000+ T-Mobile employees find their way, as three intranets became one."
+  accent="charcoal"
+  logo={{ src: '/images/logos/tmobile-t-white.svg', alt: 'T-Mobile', width: 32, height: 38 }}
+  hero={{
+    image: `${img}/ia-cover.webp`,
+    alt: 'The Magenta Pulse home page with a white side nav below a top bar that holds the full logo',
+    width: 2400,
+    height: 1358,
+    caption: 'The navigation that shipped, after a last-minute rebrand.',
+  }}
+  next={{ href: '/work/scamranger/', title: 'ScamRanger: scam protection, redesigned for the people fraud targets' }}
 >
-  <section class="sec">
-    <div class="sec-label">THE CONTEXT</div>
-    <h2 class="sec-heading">One employee experience, three platforms' worth of content.</h2>
-    <p class="sec-body">T-Mobile was consolidating three core internal platforms into a single employee experience, but lacked a unified content structure. Content was scattered and duplicated, making it hard for employees to find what they needed. I owned the inventory, heuristic analysis, and initial categorization for T-Nation, the platform's largest repository: a full audit across 58 SharePoint sites. Then card sorting and business validation alongside UX researchers and content SMEs.</p>
-    <div class="case-grid-3">
-      <div class="case-card accent">
-        <div class="case-card-label">TOPICS</div>
-        <div class="case-stat-num">60→38</div>
-        <div class="case-card-body">content topics, 37% fewer.</div>
-      </div>
-      <div class="case-card accent">
-        <div class="case-card-label">PAGES</div>
-        <div class="case-stat-num">9K→3K</div>
-        <div class="case-card-body">pages, 67% fewer.</div>
-      </div>
-      <div class="case-card accent">
-        <div class="case-card-label">VALIDATION</div>
-        <div class="case-stat-num">39</div>
-        <div class="case-card-body">employees in card sorts.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-label">CONTENT INVENTORY</div>
-    <h2 class="sec-heading">Before any architecture decision: a clear picture of everything that existed.</h2>
-    <p class="sec-body">There were no centralized metrics of what content existed, how relevant it was, or how it was used. I pulled metrics for content across T-Nation's 58 SharePoint sites: page volume, engagement, update frequency, access restrictions, and content type. Partner teams ran the same process on the other platforms.</p>
-    <h3 class="sec-subhead">Example: the T-Nation inventory, the platform's largest content repository.</h3>
-    <div class="case-grid-3">
-      {inventory.map((iv) => (
-        <div class="case-card">
-          <div class="case-card-label">{iv.label}</div>
-          <div class="case-card-body">{iv.text}</div>
+  <div class="case-wrap case-stats-wrap">
+    <dl class="case-stats">
+      {stats.map((s) => (
+        <div class="case-stat">
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
         </div>
       ))}
-    </div>
-    <div class="case-grid-3">
-      <div class="case-card accent">
-        <div class="case-stat-num">9,000+</div>
-        <div class="case-card-body">pages across the T-Nation collection alone.</div>
+    </dl>
+  </div>
+
+  <section class="case-band">
+    <div class="case-wrap case-context">
+      <div>
+        <p class="case-label">The context</p>
+        <h2 class="case-heading">One employee experience, three platforms’ worth of content.</h2>
+        <p class="case-body">
+          T-Mobile was consolidating three core internal platforms into a single employee experience, but lacked a unified content structure. Content was scattered and duplicated, making it hard for employees to find what they needed.
+        </p>
+        <p class="case-body">
+          I owned the content inventory, heuristic analysis, and taxonomy for T-Nation, the largest content repository of the three. A year later I designed the new platform’s primary navigation.
+        </p>
+        <p class="case-body case-body--strong">Partnered with UX research, content owners, engineering, and platform governance.</p>
       </div>
-      <div class="case-card accent">
-        <div class="case-stat-num">7.85M</div>
-        <div class="case-card-body">page views in 2024.</div>
-      </div>
-      <div class="case-card accent">
-        <div class="case-stat-num">62%</div>
-        <div class="case-card-body">of pages with any visits at all: 3,500 of 9,000.</div>
-      </div>
+      <dl class="case-facts">
+        {facts.map((f) => (
+          <div class:list={['case-fact', { 'case-fact--accent': f.accent }]}>
+            <dt>{f.title}</dt>
+            <dd>{f.text}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-label">HEURISTIC ANALYSIS</div>
-    <h2 class="sec-heading">Five factors decided what migrated, what consolidated, and what got removed.</h2>
-    <p class="sec-body">Using the inventory metrics, I analyzed each content area for migration value. The analysis reduced topics from 60 to 38 and pages from 9,000 to 3,000.</p>
-    <ol class="case-factors">
-      {factors.map((fc, i) => (
-        <li class="case-factor">
-          <span class="case-factor-num">{String(i + 1).padStart(2, '0')}</span>
-          <div class="case-factor-body">
-            <div class="case-card-label">{fc.name}</div>
-            <div class="case-card-body">{fc.text}</div>
-          </div>
+  <CaseSection tone="white" label="The audit" heading="Five factors decided what migrated, what consolidated, and what got removed.">
+    <p class="case-body">
+      I pulled metrics across T-Nation’s 58 SharePoint sites: page volume, engagement, update frequency, access restrictions, and content type. Then I analyzed each content area for migration value.
+    </p>
+    <dl class="ia-numbers">
+      {audit.map((s) => (
+        <div>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 class="case-subhead">What we judged content on</h3>
+    <dl class="ia-factors">
+      {factors.map((f) => (
+        <div>
+          <dt>{f.title}</dt>
+          <dd>{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <figure class="case-fig">
+      <div class="case-fig__frame ia-scroll" role="group" aria-label="Audit row, scrolls sideways on small screens" tabindex="0">
+        <img src={`${img}/ia-heuristic.webp`} alt="Audit row for the Campuses site: 44 live pages and 23 documents, 93,660 views in one quarter, content accurate and up to date, with a recommendation to merge it with company real estate and security badging content" width="2080" height="596" loading="lazy" decoding="async" />
+      </div>
+      <figcaption>One row of the audit: the Campuses site, with a recommendation to merge it<span class="ia-scroll-hint">. Scroll sideways to see the rest.</span></figcaption>
+    </figure>
+
+    <h3 class="case-subhead">My first pass at the structure</h3>
+    <p class="case-body">I mapped T-Nation’s topics, noted which team owned each one, and marked what I recommended merging in green.</p>
+    <figure class="case-fig">
+      <div class="case-fig__frame ia-scroll" role="group" aria-label="Topic map, scrolls sideways on small screens" tabindex="0">
+        <img src={`${img}/ia-first-map.webp`} alt="Part of a topic map with Company & culture and Employee Resources groups. Each topic shows its owner, and green boxes group topics to merge, like Travel, Expense & Corporate Card with Travel Security" width="1860" height="1229" loading="lazy" decoding="async" />
+      </div>
+      <figcaption>Part of the first map of T-Nation content, before testing it with employees. Green means merge.<span class="ia-scroll-hint"> Scroll sideways to see the rest.</span></figcaption>
+    </figure>
+  </CaseSection>
+
+  <CaseSection label="The research" heading="A proposed taxonomy, pressure-tested by 39 employees across three archetypes.">
+    <p class="case-body">
+      I mapped topics into a first two-level hierarchy from existing site maps, SME input, content journeys, and AI-assisted grouping. A senior UX researcher led the hybrid card sort. I helped run sessions and owned the taxonomy before and after.
+    </p>
+    <dl class="ia-share">
+      {participants.map((p) => (
+        <div style={`--share: ${p.value}`}>
+          <dt>{p.label}</dt>
+          <dd>{p.value}%</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 class="case-subhead">What they told us</h3>
+    <ul class="case-quotes">
+      {quotes.map((q) => <li>“{q}”</li>)}
+    </ul>
+    <figure class="case-fig case-fig--mat">
+      <div class="case-fig__frame ia-scroll" role="group" aria-label="Card sort board, scrolls sideways on small screens" tabindex="0">
+        <img src={`${img}/ia-card-sort.webp`} alt="Card sort board with four provided groups (Human Resources, Talent Development, Company & Culture, Employee Resources), one optional group, and topic cards like Pay, Benefits, Our leaders and Campuses" width="1920" height="743" loading="lazy" decoding="async" />
+      </div>
+      <figcaption>The hybrid card sort: provided groups, plus an optional group people could name themselves<span class="ia-scroll-hint">. Scroll sideways to see the rest.</span></figcaption>
+    </figure>
+
+    <h3 class="case-subhead">What the research and workshops moved</h3>
+    <p class="case-body">
+      A stakeholder workshop gave us a starting structure. The card sort and two workshops with content teams then changed it. Some names changed again before approval.
+    </p>
+    <ul class="ia-moves">
+      {moves.map((m) => (
+        <li>
+          <p class="ia-move"><span>{m.from}</span> <span class="ia-move__arrow" aria-hidden="true">→</span><span class="ia-sr">moved to</span> <span class="is-on">{m.to}</span></p>
+          <p>{m.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="case-subhead">From how people grouped it to what got approved</h3>
+    <p class="case-body">
+      Content owners largely approved the first two levels. A second survey asked content teams and project owners to refine the terms. Content teams then mapped the remaining topics and pages into four levels.
+    </p>
+    <div class="case-grid">
+      <figure class="case-fig ia-card-fig">
+        <div class="case-fig__frame ia-card ia-groups">
+          {groups.map((g) => (
+            <div>
+              <h4>{g.title}</h4>
+              <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <figcaption>How employees grouped it: three categories</figcaption>
+      </figure>
+      <figure class="case-fig ia-card-fig">
+        <div class="case-fig__frame ia-card">
+          <h4>Level 1: five approved categories</h4>
+          <ul class="ia-tags">
+            {approved.map((a) => <li class:list={[{ 'is-on': a === path[0] }]}>{a}</li>)}
+          </ul>
+          <h4>One path, all the way down</h4>
+          <dl class="ia-path">
+            {path.map((p, i) => (
+              <div>
+                <dt>Level {i + 1}</dt>
+                <dd>{p}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <figcaption>What content owners approved: five categories, four levels</figcaption>
+      </figure>
+    </div>
+  </CaseSection>
+
+  <CaseSection tone="dark" label="The migration" heading="The structure became the plan for moving three platforms into one.">
+    <p class="case-body">
+      Every T-Nation page was marked keep, merge, or cut, and what was left got a place in the new structure. I made those calls by category, and content teams worked through their own pages. A teammate and I then moved most of the content that stayed.
+    </p>
+    <figure class="ia-pages">
+      <p class="ia-pages__title">9,000 → 3,000 pages</p>
+      <div class="ia-pages__grid" aria-hidden="true">
+        {Array.from({ length: 90 }, (_, i) => <span class:list={[{ 'is-kept': i < 30 }]} />)}
+      </div>
+      <figcaption>Each square is 100 T-Nation pages. The bright ones moved to the new platform. The rest were merged or cut.</figcaption>
+    </figure>
+    <dl class="ia-numbers">
+      {migration.map((s) => (
+        <div>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </CaseSection>
+
+  <CaseSection tone="white" label="How pages found their place" heading="Pages were placed by what employees were trying to do.">
+    <p class="case-body">I mapped the journey people take through a topic, then content teams used it to decide where each page belonged.</p>
+
+    <h3 class="case-subhead">One journey: employee benefits</h3>
+    <ol class="ia-journey">
+      {journey.map((j) => (
+        <li class:list={[{ 'is-on': j.on }]}>
+          <strong>{j.stage}</strong>
+          <p>{j.text}</p>
         </li>
       ))}
     </ol>
+
+    <h3 class="case-subhead">What every page got before it moved</h3>
     <figure class="case-fig">
-      <img src="/images/site-architecture/sa-heuristic.png" alt="Campuses site heuristic analysis: relevance, accuracy, completeness, views, and content recommendation" />
-      <figcaption>Example: Campuses site heuristic analysis</figcaption>
+      <dl class="case-fig__frame ia-mapped">
+        {mapped.map((m) => (
+          <div class:list={[{ 'is-on': m.on }]}>
+            <dt>{m.label}</dt>
+            <dd>{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption>One row of the migration map. Size is how much work the page needed.</figcaption>
     </figure>
-  </section>
+  </CaseSection>
 
-  <section class="sec">
-    <div class="sec-label">CATEGORIZATION &amp; CARD SORTING</div>
-    <h2 class="sec-heading">A proposed taxonomy, pressure-tested by 39 employees across three archetypes.</h2>
-    <p class="sec-body">I mapped topics into an initial two-level hierarchy, drawing on existing site maps, SME input, content journeys, and AI-assisted grouping exploration. Then a hybrid card sort: participants sorted into provided groups and could create their own, surfacing gaps and validating whether the structure matched how employees naturally group content.</p>
-    <div class="case-grid-3">
-      <div class="case-card accent">
-        <div class="case-card-label">CORPORATE</div>
-        <div class="case-stat-num">38%</div>
-        <div class="case-card-body">back-office employees supporting business functions.</div>
-      </div>
-      <div class="case-card accent">
-        <div class="case-card-label">RETAIL</div>
-        <div class="case-stat-num">34%</div>
-        <div class="case-card-body">frontline workers serving customers in stores.</div>
-      </div>
-      <div class="case-card accent">
-        <div class="case-card-label">CARE</div>
-        <div class="case-stat-num">28%</div>
-        <div class="case-card-body">over-the-phone service support for customers.</div>
-      </div>
+  <CaseSection tone="tint" label="The navigation" heading="Then I turned that structure into a navigation. The first version took two weeks.">
+    <p class="case-body">
+      The earlier navigation was behind schedule and hadn’t met leadership’s expectations, so I was brought back to design a new one. I prototyped it and several other versions by hand in Figma, before AI could build prototypes.
+    </p>
+
+    <h3 class="case-subhead">The nav I replaced: what worked and what didn’t</h3>
+    <div class="ia-old">
+      <figure class="case-fig">
+        <div class="case-fig__frame ia-old__shot">
+          <img src={`${img}/ia-old-nav.webp`} alt="The old black side nav. Company is open, showing four level 1 topics, and Development & growth opens to five level 2 links" width="1400" height="1257" loading="lazy" decoding="async" />
+          {oldNav.map((_, i) => <span class={`ia-pin ia-pin--${i + 1}`} aria-hidden="true">{i + 1}</span>)}
+        </div>
+        <figcaption>The old nav: pick Company or Frontline, then level 1 (pink), then level 2 (blue)</figcaption>
+      </figure>
+      <ol class="ia-old__notes">
+        {oldNav.map((n, i) => (
+          <li>
+            <span class="ia-pin" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h4>{n.title}</h4>
+              <p>{n.text}</p>
+              <p class="ia-old__now">{n.now}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
-    <div class="case-grid-2" style="gap:14px">
-      {quotes.map((q) => (
-        <div class="case-card">
-          <div class="case-quote-text">"{q.text}"</div>
-          <div class="case-quote-who">{q.who}</div>
+
+    <h3 class="case-subhead">What I designed: three levels, organized by topic</h3>
+    <p class="case-body">
+      Categories expand in place instead of routing through landing pages. The structure runs four levels deep, and the nav shows the top three. It mirrors the site backend, so content teams manage it without developers.
+    </p>
+    <NavLevels />
+  </CaseSection>
+
+  <CaseSection tone="white" label="The last-minute rebrand" heading="Brand weighed in after the nav was built. I reworked it in three days.">
+    <p class="case-body">
+      The logo arrived once development was finished, and the VP of Brand had concerns about how visible it was. The VP asked to see how other products handle it, so a senior UX researcher and I put together a benchmark. Then I mocked up four options, weighed by design and development effort.
+    </p>
+
+    <h3 class="case-subhead">The benchmark: 9 of 12 keep their logo in view</h3>
+    <ul class="ia-tags ia-tags--benchmark">
+      {benchmark.always.map((b) => <li class="is-on">{b}</li>)}
+      {benchmark.sometimes.map((b) => <li class="is-off">{b}<span class="ia-sr"> (not always)</span></li>)}
+    </ul>
+    <p class="ia-key">Filled: logo always visible. Outlined: not always.</p>
+
+    <h3 class="case-subhead">The four options I mocked up</h3>
+    <div class="case-grid">
+      {options.map((o) => (
+        <figure class:list={['case-fig', 'ia-option', { 'is-pick': o.pick }]}>
+          <div class="case-fig__frame">
+            <img src={`${img}/ia-option-${o.id}.webp`} alt={o.alt} width="1150" height="715" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <div class="ia-option__head">
+              <strong>{o.title}</strong>
+              <span class="ia-effort">{o.effort}</span>
+            </div>
+            <p>{o.text}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <h3 class="case-subhead">The final, collapsed and open</h3>
+    <div class="case-grid">
+      <CaseFigure src={`${img}/ia-final-collapsed.webp`} width={1200} height={757} alt="The final nav collapsed to a strip of labeled icons, with the full Magenta Pulse logo in the top bar" caption="Collapsed: the full logo stays" />
+      <CaseFigure src={`${img}/ia-final-open.webp`} width={1200} height={757} alt="The final nav open below the top bar, with Customer support expanded and the Accounts flyout showing" caption="Open: the logo doesn’t move" />
+    </div>
+  </CaseSection>
+
+  <CaseSection label="Every device" heading="The same nav on a desktop, a store tablet, and a phone.">
+    <p class="case-body">
+      Frontline employees work primarily on tablets, so the tablet version mattered as much as the desktop one. Desktop pushes page content over, tablet overlays it, and on a phone each topic’s pages open in their own focused view.
+    </p>
+    <div class="ia-devices">
+      <figure class="ia-device ia-device--tablet">
+        <div>
+          <img src={`${img}/ia-tablet-collapsed.webp`} alt="Tablet with the nav collapsed to icons" width="1000" height="1000" loading="lazy" decoding="async" />
+          <img src={`${img}/ia-tablet-open.webp`} alt="Tablet with the nav open over the page" width="1000" height="1000" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>Tablet: icons when collapsed, an overlay when open</figcaption>
+      </figure>
+      <figure class="ia-device ia-device--phone">
+        <div>
+          <img src={`${img}/ia-phone-closed.webp`} alt="Phone with the nav closed" width="640" height="1137" loading="lazy" decoding="async" />
+          <img src={`${img}/ia-phone-open.webp`} alt="Phone with the nav open and the page behind it dimmed" width="640" height="1137" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>Phone: the nav slides out and the page behind it dims</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="case-subhead">Where the platform’s features live</h3>
+    <p class="case-body">Some needs didn’t belong in the content structure. I worked with development and platform governance teams to place them around it.</p>
+    <div class="ia-features">
+      {features.map((f) => (
+        <div class="case-note">
+          <h4 class="case-note__title">{f.title}</h4>
+          <ul class="case-note__text">{f.items.map((i) => <li>{i}</li>)}</ul>
         </div>
       ))}
     </div>
-    <figure class="case-fig bare">
-      <img src="/images/site-architecture/sa-cardsort.png" alt="The hybrid card sort and resulting user categorization" />
-      <figcaption>The hybrid card sort, and how users actually grouped content</figcaption>
-    </figure>
-  </section>
+  </CaseSection>
 
-  <section class="sec">
-    <div class="sec-label">BUSINESS VALIDATION</div>
-    <h2 class="sec-heading">The research went to the people who own the content.</h2>
-    <p class="sec-body">We presented the proposed structure and user-generated site map to content owners and the project team. The first two levels of hierarchy were largely approved, with taxonomy revisions and category re-prioritization. Content teams then mapped the remaining topics and pages into the full four-level hierarchy.</p>
-    <figure class="case-fig bare">
-      <img src="/images/site-architecture/sa-hierarchy.png" alt="Approved L1 categories and the four-level site mapping" />
-      <figcaption>Approved categories, mapped into the four-level hierarchy</figcaption>
-    </figure>
-  </section>
+  <CaseSection tone="accent" label="What changed" heading="A third of T-Nation’s pages, and one structure for three platforms.">
+    <table class="case-change">
+      <thead>
+        <tr><th scope="col">Before</th><th scope="col">Now</th></tr>
+      </thead>
+      <tbody>
+        {changes.map((c) => (
+          <tr>
+            <td data-label="Before">{c.before}</td>
+            <td data-label="Now">{c.now}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="case-body ia-close">
+      The structure set the path for the migration and for how the platform is managed. The navigation shipped on time for MVP launch, even with a rebrand at the end. The audit also surfaced the need for a stronger governance model.
+    </p>
 
-  <section class="sec">
-    <div class="sec-label">FINAL TOUCHES</div>
-    <h2 class="sec-heading">Placing platform features where the content structure couldn't reach.</h2>
-    <p class="sec-body">With the core IA approved and mapped, I worked with development and platform governance teams to place platform features across top navigation, side navigation, profile, and home page: features addressing gaps research surfaced outside the core content structure.</p>
-    <figure class="case-fig bare">
-      <img src="/images/site-architecture/sa-features.png" alt="Feature placement across top navigation, side navigation, profile dropdown, and home" />
-      <figcaption>Feature placement across the platform shell</figcaption>
-    </figure>
-    <div class="case-ridge">
-      <div class="case-ridge-strip">WHY IT WORKED</div>
-      <div class="case-ridge-body">
-        <div class="case-ridge-heading">Audit first, architecture second. Every category earned its place with usage data behind it.</div>
-        <p class="sec-body">The content audit forced a close examination of every page and section across platforms, raising the bar of understanding for all partner teams. It also surfaced the need for a stronger governance model, opening the discussion of how content gets managed going forward.</p>
-      </div>
-    </div>
-  </section>
+    <h3 class="case-subhead">Key takeaways</h3>
+    <ul class="case-takeaways ia-takeaways">
+      {takeaways.map((t) => <li><strong>{t.strong}</strong>{t.rest}</li>)}
+    </ul>
+  </CaseSection>
+</Case>
 
-  <section class="sec">
-    <div class="sec-label">FROM STRUCTURE TO NAVIGATION</div>
-    <h2 class="sec-heading">The IA became the platform's navigation. I designed that too, in two weeks.</h2>
-    <p class="sec-body">A year later, with delivery behind schedule, I was brought back to design the primary navigation end to end. The side nav surfaces the IA directly: L1 categories always present, L2 revealed on click, L3 in a flyout on hover. Categories expand in place instead of routing through landing pages, and the structure mirrors the site backend dynamically, so content teams manage it without developers.</p>
-    <figure class="case-fig bare">
-      <img src="/images/site-architecture/sa-nav-mvp.png" alt="The MVP navigation: L1 categories in the side nav, mirroring the IA" />
-      <figcaption>The MVP navigation: the approved L1 categories, live in the side nav</figcaption>
-    </figure>
-    <figure class="case-fig bare">
-      <img src="/images/site-architecture/sa-nav-spec.png" alt="Annotated interaction spec: L2 opens on click, L3 flyout on hover, splitting into two columns past 8 items" />
-      <figcaption>The interaction spec: L3 flyout on hover, two columns past 8 items, tablet falls back to click</figcaption>
-    </figure>
-    <div class="case-grid-2">
-      <div class="case-card accent">
-        <div class="case-card-label">ONE MODEL, EVERY DEVICE</div>
-        <div class="case-card-body">Desktop pushes page content, tablet overlays, mobile opens each level as a focused view. Frontline employees work primarily on tablets, so mobile-first wasn't optional.</div>
-      </div>
-      <div class="case-card accent">
-        <div class="case-card-label">THE LATE CURVEBALL</div>
-        <div class="case-card-body">The VP of Brand flagged logo visibility after nav development was complete. Working with a Sr. UXR, I benchmarked logo and nav behavior across widely used services, mapped four options by impact and effort, and turned the selected fix around in three days, through accessibility review and IT handoff.</div>
-      </div>
-    </div>
-    <figure class="case-fig bare">
-      <img src="/images/site-architecture/sa-benchmark.png" alt="Competitive benchmarking of hamburger menus, nav collapse, and logo placement across Gmail, Canva, Outlook, Workday, Spotify, and more" />
-      <figcaption>The benchmark: logo and nav behavior across 12 widely used services</figcaption>
-    </figure>
-    <figure class="case-fig bare">
-      <img src="/images/site-architecture/sa-nav-pick.png" alt="The selected recommendation, Navigation D: highest impact, closest alignment with benchmarks" />
-      <figcaption>The VP's pick: consistent logo visibility across all nav states, shipped in three days</figcaption>
-    </figure>
-    <div class="case-ridge">
-      <div class="case-ridge-strip">WHY IT WORKED</div>
-      <div class="case-ridge-body">
-        <div class="case-ridge-heading">The IA didn't just inform the navigation. It became the navigation, and one content teams can run.</div>
-        <p class="sec-body">Because the side nav mirrors the site backend dynamically, content teams manage the structure directly, without developers. Designing for a tablet-first frontline and turning the late logo curveball around in three days kept a behind-schedule launch on track.</p>
-      </div>
-    </div>
-  </section>
+<style>
+  h4 { color: var(--case-ink); font-size: var(--fs-md); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
 
-  <section class="sec" style="padding-bottom:28px">
-    <div class="sec-label">RESULTS</div>
-    <h2 class="sec-heading">A validated foundation for migrating and managing content at scale.</h2>
-    <div class="case-grid-2" style="gap:14px">
-      {results.map((r) => (
-        <div class="case-card case-check" style="padding:18px 22px">
-          <span class="tick">✓</span>
-          <span class="case-card-body">{r}</span>
-        </div>
-      ))}
-    </div>
-  </section>
+  .ia-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  <a href={`/work/${next.slug}/`} class="case-next" style={`--accent-dark:${next.accentDark}`}>
-    <div>
-      <div class="case-next-label">NEXT CASE STUDY · NO.{next.no}</div>
-      <div class="case-next-title">{next.title}: {next.description.toLowerCase()}</div>
-    </div>
-    <span class="case-next-arrow">OPEN →</span>
-  </a>
-</CaseStudy>
+  /* Number over its label, label first in the markup. */
+  .ia-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-6); }
+  .ia-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--sp-1); }
+  .ia-numbers dt { max-width: 20em; font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+  .ia-numbers dd { color: var(--case-ink); font-size: var(--fs-2xl); font-weight: var(--fw-display); letter-spacing: var(--tracking-display); line-height: 1.15; }
+
+  .ia-factors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-5); }
+  .ia-factors div { padding-top: var(--sp-4); border-top: 1px solid var(--case-line); }
+  .ia-factors dt { color: var(--case-ink); font-weight: var(--fw-semibold); }
+  .ia-factors dd { margin-top: var(--sp-1); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+
+  /* Who took part, drawn to scale */
+  .ia-share { display: flex; gap: var(--sp-1); overflow: hidden; margin-top: var(--sp-6); border-radius: var(--radius-md); }
+  .ia-share div { display: flex; flex: var(--share) 1 0; flex-direction: column-reverse; justify-content: flex-end; padding: var(--sp-4) var(--sp-5); background: var(--case-accent); color: var(--c-surface); }
+  .ia-share div:nth-child(2) { background: var(--c-dark); }
+  .ia-share div:nth-child(3) { background: var(--c-ink-3); }
+  .ia-share dt { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .ia-share dd { font-size: var(--fs-xl); font-weight: var(--fw-display); letter-spacing: var(--tracking-display); }
+
+  .ia-moves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-5); }
+  .ia-moves li { padding: var(--sp-5); border: 1px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); font-size: var(--fs-sm); text-wrap: pretty; }
+  .ia-move { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+
+  .ia-scroll-hint { display: none; }
+
+  .ia-card-fig { display: flex; flex-direction: column; }
+  .ia-card { flex: 1; padding: var(--sp-5); }
+  .ia-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+  .ia-groups li { padding-block: var(--sp-3); border-top: 1px solid var(--c-line); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .ia-groups h4 { min-height: 2.6em; margin-bottom: var(--sp-2); }
+
+  .ia-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .ia-tags + h4 { margin-top: var(--sp-5); }
+  .ia-tags li,
+  .ia-move span:not(.ia-sr, .ia-move__arrow),
+  .ia-effort { padding: var(--sp-1) var(--sp-3); border: 1px solid transparent; border-radius: var(--radius-sm); background: var(--case-tint); color: var(--c-ink); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .ia-tags .is-on,
+  .ia-move span.is-on:not(.ia-sr),
+  .is-pick .ia-effort { background: var(--case-accent); color: var(--c-surface); }
+  .ia-tags .is-off { border-color: var(--c-line-strong); background: transparent; }
+  .ia-key { margin-top: var(--sp-3); color: var(--case-meta); font-size: var(--fs-sm); }
+
+  .ia-path { margin-top: var(--sp-1); }
+  .ia-path div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding-block: var(--sp-3); border-bottom: 1px solid var(--c-line); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .ia-path div:last-child { padding-bottom: 0; border-bottom: 0; }
+  .ia-path dt { color: var(--case-meta); }
+  .ia-path dd { color: var(--case-ink); font-weight: var(--fw-semibold); }
+
+  /* One square is 100 pages */
+  .ia-pages { margin-top: var(--sp-7); }
+  .ia-pages__title { color: var(--case-ink); font-size: var(--fs-metric); font-weight: var(--fw-display); letter-spacing: var(--tracking-display); line-height: 1.1; }
+  .ia-pages__grid { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: clamp(2px, 0.6vw, var(--sp-2)); margin-top: var(--sp-4); }
+  .ia-pages__grid span { aspect-ratio: 1; border-radius: 15%; background: color-mix(in srgb, var(--c-surface) 18%, transparent); }
+  .ia-pages__grid .is-kept { background: var(--c-surface); }
+  .ia-pages figcaption { margin-top: var(--sp-4); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+  .ia-pages + .ia-numbers { margin-top: var(--sp-7); }
+
+  .ia-journey { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); }
+  .ia-journey strong { display: block; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: var(--case-tint); color: var(--case-ink); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+  .ia-journey .is-on strong { background: var(--case-accent); color: var(--c-surface); }
+  .ia-journey p { margin-top: var(--sp-3); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+
+  .ia-mapped { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .ia-mapped div { padding: var(--sp-4) var(--sp-3); }
+  .ia-mapped dt { color: var(--case-meta); font-size: var(--fs-xs); }
+  .ia-mapped dd { margin-top: var(--sp-1); color: var(--case-ink); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+  .ia-mapped .is-on { background: var(--case-tint); }
+  .ia-mapped .is-on dt { color: var(--case-text); }
+
+  .ia-old { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-6) var(--sp-7); align-items: start; margin-top: var(--sp-5); }
+  .ia-old .case-fig { margin-top: 0; }
+  .ia-old__shot { position: relative; }
+  .ia-old__notes { display: grid; gap: var(--sp-5); }
+  .ia-old__notes li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); }
+  .ia-old__notes p { margin-top: var(--sp-1); font-size: var(--fs-sm); text-wrap: pretty; }
+  .ia-old__notes .ia-old__now { color: var(--case-ink); font-weight: var(--fw-semibold); }
+
+  .ia-pin { display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); border: 2px solid var(--c-surface); border-radius: var(--radius-pill); background: var(--case-accent); color: var(--c-surface); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1; }
+
+  /* Placed over the screenshot, so these are shares of the image. */
+  .ia-old__shot .ia-pin { position: absolute; translate: -50% -50%; }
+  .ia-old__shot .ia-pin--1 { top: 23.6%; left: 35.7%; }
+  .ia-old__shot .ia-pin--2 { top: 73.8%; left: 81%; }
+  .ia-old__shot .ia-pin--3 { top: 6.2%; left: 40%; }
+
+  .ia-option__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .is-pick .case-fig__frame { border-color: var(--case-accent); outline: 2px solid var(--case-accent); }
+
+  .ia-devices { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--sp-6); margin-top: var(--sp-6); }
+  .ia-device > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .ia-device img { display: block; width: 100%; height: auto; border: 1px solid var(--c-line-strong); border-radius: var(--radius-md); }
+  .ia-device figcaption { margin-top: var(--sp-3); color: var(--case-meta); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+
+  .ia-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-5); }
+
+  .ia-close { margin-top: var(--sp-6); }
+  .ia-takeaways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  @media (max-width: 58rem) {
+    .ia-old,
+    .ia-moves,
+    .ia-groups,
+    .ia-devices { grid-template-columns: minmax(0, 1fr); }
+    .ia-groups h4 { min-height: 0; }
+    .ia-factors,
+    .ia-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ia-device--phone > div { max-width: 26rem; }
+    .ia-mapped { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    /* The stage names become the left column. */
+    .ia-journey { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+    .ia-journey li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--sp-4); align-items: center; }
+    .ia-journey p { margin-top: 0; }
+  }
+
+  @media (max-width: 44rem) {
+    /* Dense screenshots scroll sideways instead of shrinking past reading size. */
+    .ia-scroll { overflow-x: auto; }
+    .ia-scroll img { width: 44rem; max-width: none; }
+    .ia-scroll-hint { display: inline; }
+
+    .ia-numbers,
+    .ia-factors,
+    .ia-takeaways { grid-template-columns: minmax(0, 1fr); }
+    .ia-numbers { gap: var(--sp-4); }
+    .ia-share { flex-direction: column; }
+    .ia-share div { flex: none; }
+    .ia-mapped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ia-card { padding: var(--sp-4); }
+  }
+</style>

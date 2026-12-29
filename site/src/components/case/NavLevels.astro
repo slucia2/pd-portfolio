@@ -1,0 +1,132 @@
+---
+/**
+ * IA and Navigation: the three nav levels, on Sam's own mockups.
+ * Pick a level from the list, or use the mockup like the real nav: click Customer support, then hover Accounts.
+ * The spots on the mockup are a pointer shortcut. The list does the same job for keyboard and screen readers.
+ * Without JavaScript it shows level 3, which has all three in view.
+ */
+const img = '/images/site-architecture';
+const levels = [
+  { title: 'Level 1', text: 'Categories, always present in the side nav.', alt: 'Level 1: the side nav lists News & events, Customer support, Pay & benefits, Company & culture, People & teams, Development & growth, Toolbox and Bookmarks' },
+  { title: 'Level 2', text: 'Topics, opened in place when you click a category.', alt: 'Level 2: Customer support is open in the side nav, with topics like Accounts, Devices, Features and Network under it' },
+  { title: 'Level 3', text: 'Pages, in a flyout when you hover. On tablet it opens on click. Past 8 items, it splits into two columns.', alt: 'Level 3: a flyout beside Accounts lists its pages in two columns' },
+];
+---
+<div class="nav-levels" data-nav-levels data-level="3">
+  <figure class="nav-levels__figure">
+    <div class="nav-levels__stage">
+      {levels.map((l, i) => (
+        <img data-shot={i + 1} src={`${img}/ia-level-${i + 1}.webp`} alt={l.alt} width="1424" height="1800" loading="lazy" decoding="async" />
+      ))}
+      <button type="button" class="nav-levels__spot nav-levels__spot--category" data-spot="category" tabindex="-1" aria-hidden="true" hidden></button>
+      <button type="button" class="nav-levels__spot nav-levels__spot--topic" data-spot="topic" tabindex="-1" aria-hidden="true" hidden></button>
+    </div>
+    <figcaption>The black designs, from before the rebrand.<span data-hint hidden> Try it: open Customer support, then Accounts.</span></figcaption>
+  </figure>
+  <ol class="nav-levels__list">
+    {levels.map((l, i) => (
+      <li>
+        <button type="button" data-pick={i + 1} disabled>
+          <strong>{l.title}</strong>
+          <span>{l.text}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-nav-levels]').forEach((root) => {
+    const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const category = root.querySelector<HTMLButtonElement>('[data-spot="category"]')!;
+    const topic = root.querySelector<HTMLButtonElement>('[data-spot="topic"]')!;
+    const level = () => Number(root.dataset.level);
+    const show = (n: number) => {
+      root.dataset.level = String(n);
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pick) === n)));
+      topic.hidden = n === 1;
+    };
+
+    picks.forEach((b) => {
+      b.disabled = false;
+      b.addEventListener('click', () => show(Number(b.dataset.pick)));
+    });
+    category.addEventListener('click', () => show(level() === 1 ? 2 : 1));
+    topic.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && show(3));
+    topic.addEventListener('click', () => show(3));
+
+    category.hidden = false;
+    root.querySelector<HTMLElement>('[data-hint]')!.hidden = false;
+    show(1);
+  });
+</script>
+
+<style>
+  .nav-levels {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--sp-5) var(--sp-7);
+    align-items: center;
+    margin-top: var(--sp-6);
+  }
+
+  .nav-levels__stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .nav-levels__stage img { display: block; width: 100%; height: auto; visibility: hidden; }
+  .nav-levels__stage img + img { position: absolute; inset: 0; }
+
+  [data-level='1'] [data-shot='1'],
+  [data-level='2'] [data-shot='2'],
+  [data-level='3'] [data-shot='3'] { visibility: visible; }
+
+  /* Placed over the rows in the mockup, so these are shares of the image. */
+  .nav-levels__spot { position: absolute; left: 0; width: 36.5%; height: 5.3%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .nav-levels__spot:hover { background: var(--c-line-on-color); }
+  .nav-levels__spot--category { top: 17.9%; }
+  .nav-levels__spot--topic { top: 28.6%; }
+  [data-level='3'] .nav-levels__spot--topic { background: transparent; }
+
+  figcaption { margin-top: var(--sp-3); color: var(--case-meta); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+
+  .nav-levels__list { display: grid; gap: var(--sp-3); }
+
+  .nav-levels__list button {
+    display: block;
+    width: 100%;
+    padding: var(--sp-4) var(--sp-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--case-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .nav-levels__list button:disabled { cursor: default; }
+  .nav-levels__list button:not(:disabled) { border-color: var(--c-line-strong); }
+  .nav-levels__list button:not(:disabled):hover { background: var(--case-accent-soft); }
+  .nav-levels__list button[aria-pressed='true'],
+  .nav-levels__list button[aria-pressed='true']:hover { border-color: var(--case-accent); background: var(--case-accent); color: var(--c-surface); }
+  strong { display: block; font-weight: var(--fw-semibold); }
+  .nav-levels__list span { display: block; margin-top: var(--sp-1); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+
+  @media (max-width: 58rem) {
+    .nav-levels { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* The rows are too small to aim for on a phone. The list below does the job. */
+  @media (max-width: 44rem) {
+    [data-hint] { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-levels__list button { transition: none; }
+  }
+</style>
