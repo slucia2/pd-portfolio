@@ -24,11 +24,13 @@ import {
   PlaneGeometry,
   PMREMGenerator,
   Scene,
+  SphereGeometry,
   SRGBColorSpace,
   Vector3,
   WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { makePeeker, makeWalker, walkPath, type Coat } from './shelf-cats';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export type Book = { title: string; author: string; tone: string; h: number };
@@ -43,7 +45,8 @@ export interface ShelfOptions {
   album: number;
   playing: boolean;
   reduced: boolean;
-  /** Called whenever objects move on screen. Keys: "book-0", "album-1", "deck". */
+  /** Called whenever objects move on screen. Keys: "book-0", "album-1", "deck", "plant",
+   *  and "cat-0", "cat-1" while a cat is out. */
   onLayout: (boxes: Record<string, Box>) => void;
 }
 
@@ -504,6 +507,57 @@ export async function createShelf(opts: ShelfOptions) {
   add(arm, new Mesh(rounded(0.17, 0.11, 0.36, 0.03), legMat), 0, -0.05, 1.98);
   add(deck, new Mesh(new CylinderGeometry(0.15, 0.15, 0.09, 28), metal), 1.85, DECK.h + 0.04, 1.08);
 
+  /* Succulent */
+
+  const plant = new Group();
+  plant.position.set(-LEFT - 0.62, TOP, 0.55);
+  unit.add(plant);
+  add(plant, new Mesh(new CylinderGeometry(0.36, 0.27, 0.52, 40), mat(token('--c-pot'), 0.8)), 0, 0.26);
+  add(plant, new Mesh(new CylinderGeometry(0.32, 0.32, 0.04, 40), mat(DARK, 1)), 0, 0.51);
+  const leaves = new Group();
+  leaves.position.y = 0.5;
+  plant.add(leaves);
+  const leafGeo = new SphereGeometry(1, 20, 14);
+  const leafMats = [token('--c-leaf'), token('--c-leaf-2')].map((c) => mat(c, 0.55));
+  const LEAVES = 26;
+  for (let k = 0; k < LEAVES; k++) {
+    // Golden angle spiral: outer leaves lie flat, inner ones stand up.
+    const f = k / (LEAVES - 1);
+    const spoke = new Group();
+    spoke.rotation.y = k * 2.39996;
+    const leaf = add(spoke, new Mesh(leafGeo, leafMats[k % 2]), 0, lerp(0.1, 0.3, f), lerp(0.36, 0.05, f));
+    const size = lerp(1, 0.55, f);
+    leaf.scale.set(0.125 * size, 0.055 * size, 0.24 * size);
+    leaf.rotation.x = lerp(-0.35, -1.35, f);
+    leaves.add(spoke);
+  }
+
+  /* Cats: hidden until something brings them out */
+
+  const coat = (n: number): Coat => ({
+    fur: token(`--c-cat-${n}`),
+    light: token('--c-cat-light'),
+    eyes: token('--c-cat-eyes'),
+    dark: DARK,
+    nose: token('--c-cat-nose'),
+  });
+  const peeker = makePeeker(coat(1));
+  const PEEK_SPOTS = [LEFT + 0.55 + DECK.w / 2 + platterX + 0.5, 0.62]; // behind the turntable, or beside the record
+  const peek = { amount: 0, spot: 0, until: 0, musicFrom: 0, duckUntil: 0, watch: 0 };
+  peeker.g.visible = false;
+  scene.add(peeker.g);
+
+  const walker = makeWalker(coat(2));
+  const path = walkPath(-LEFT, FRONT);
+  const PATH_LEN = path.getLength();
+  const walk = { on: false, dist: 0, gait: 1, stopUntil: 0, look: 0 };
+  walker.g.visible = false;
+  const catShade = new Mesh(new PlaneGeometry(1.7, 3.1), new MeshBasicMaterial({ map: shadeTex, transparent: true, depthWrite: false }));
+  catShade.rotation.x = -Math.PI / 2;
+  catShade.position.y = 0.01;
+  walker.g.add(catShade);
+  scene.add(walker.g);
+
   /* State */
 
   let book = opts.book;
@@ -549,14 +603,16 @@ export async function createShelf(opts: ShelfOptions) {
   /* Where each object is on screen */
 
   const v = new Vector3();
+  const full = { w: 1, h: 1, left: 0, top: 0, stageW: 1, stageH: 1 };
   const boxOf = (o: Object3D, w: number, h: number, d: number, cy = 0): Box => {
-    let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+    let x0 = 9, y0 = 9, x1 = -9, y1 = -9;
     o.updateWorldMatrix(true, false);
     for (let k = 0; k < 8; k++) {
       v.set(((k & 1) - 0.5) * w, ((k >> 1) & 1) * h - h / 2 + cy, (((k >> 2) & 1) - 0.5) * d);
       v.applyMatrix4(o.matrixWorld).project(camera);
-      const x = (v.x + 1) / 2;
-      const y = (1 - v.y) / 2;
+      // From the canvas, which is bigger than the stage, to the stage.
+      const x = (((v.x + 1) / 2) * full.w - full.left) / full.stageW;
+      const y = (((1 - v.y) / 2) * full.h - full.top) / full.stageH;
       x0 = Math.min(x0, x);
       x1 = Math.max(x1, x);
       y0 = Math.min(y0, y);
@@ -581,6 +637,9 @@ export async function createShelf(opts: ShelfOptions) {
       } else boxes[`book-${i}`] = boxOf(o, b.w, b.h, BOOK_D);
     });
     sleeves.forEach((s, i) => (boxes[`album-${i}`] = boxOf(s, SLEEVE, SLEEVE, 0.07)));
+    boxes.plant = boxOf(plant, 0.95, 1.05, 0.95, 0.5);
+    if (peeker.g.visible && peek.amount > 0.5) boxes['cat-0'] = boxOf(peeker.g, 1.4, 1.3, 0.8, 0.65);
+    if (walker.g.visible) boxes['cat-1'] = boxOf(walker.g, 0.9, 2.1, 2.6, 1.05);
     onLayout(boxes);
   };
 
@@ -605,6 +664,53 @@ export async function createShelf(opts: ShelfOptions) {
     renderer.render(scene, camera);
     layout();
   };
+  /** Brings a cat out for a while. */
+  const showPeeker = (ms: number, spot = 0) => {
+    const now = performance.now();
+    if (peek.amount < 0.02) peek.spot = spot;
+    peek.until = Math.max(peek.until, now + ms);
+    if (reduced) window.setTimeout(wake, ms + 50);
+    wake();
+  };
+  const startWalk = () => {
+    if (walk.on || reduced) return;
+    Object.assign(walk, { on: true, dist: 0, gait: 1, stopUntil: 0, look: 0 });
+    wake();
+  };
+  const moveCats = (now: number, dt: number) => {
+    const t = now / 1000;
+    const music = playing && now >= peek.musicFrom;
+    const out = now >= peek.duckUntil && (music || now < peek.until);
+    const goal = out ? 1 : 0;
+    peek.amount = reduced ? goal : lerp(peek.amount, goal, 1 - Math.exp(-dt * (out ? 5.5 : 9)));
+    if (!out && peek.amount < 0.01) peek.amount = 0;
+    peek.watch = lerp(peek.watch, music && peek.spot === 0 && t % 9 < 6 ? 1 : 0, reduced ? 1 : 1 - Math.exp(-dt * 4));
+    peeker.g.visible = peek.amount > 0;
+    if (peeker.g.visible) {
+      peeker.g.position.set(PEEK_SPOTS[peek.spot], lerp(TOP - 1.75, TOP + (peek.spot ? 0.06 : 0.42), peek.amount), -FRONT - 0.52);
+      peeker.pose(reduced ? 1 : t, reduced ? 0 : peek.watch);
+    }
+    if (walk.on) {
+      const stopped = now < walk.stopUntil;
+      walk.gait = lerp(walk.gait, stopped ? 0 : 1, 1 - Math.exp(-dt * 7));
+      walk.dist += dt * 2.7 * walk.gait;
+      const u = Math.min(1, walk.dist / PATH_LEN);
+      const at = path.getPointAt(u);
+      const dir = path.getTangentAt(u);
+      const heading = Math.atan2(dir.x, dir.z);
+      walker.g.position.copy(at);
+      walker.g.rotation.y = heading;
+      // Glances at you on the way past, and holds the look when you click.
+      const toViewer = MathUtils.euclideanModulo(view.yaw - heading + Math.PI, Math.PI * 2) - Math.PI;
+      const glance = stopped || (u > 0.42 && u < 0.6) ? MathUtils.clamp(toViewer, -1.25, 1.25) : 0;
+      walk.look = lerp(walk.look, glance, 1 - Math.exp(-dt * 5));
+      walker.pose(t, walk.dist, walk.gait, walk.look);
+      if (u === 1) walk.on = false;
+    }
+    walker.g.visible = walk.on;
+    return !reduced && (walk.on || peek.amount > 0 || out || (playing && !music));
+  };
+
   const tick = (now: number) => {
     frame = 0;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
@@ -622,8 +728,9 @@ export async function createShelf(opts: ShelfOptions) {
     view.yaw = lerp(view.yaw, want.yaw, follow);
     view.pitch = lerp(view.pitch, want.pitch, follow);
     const settling = Math.abs(view.yaw - want.yaw) + Math.abs(view.pitch - want.pitch) > 0.0005;
+    const cats = moveCats(now, dt);
     draw();
-    if (tweens.size || spin || speed || settling) wake();
+    if (cats || tweens.size || spin || speed || settling) wake();
     else last = 0;
   };
   function wake() {
@@ -658,7 +765,7 @@ export async function createShelf(opts: ShelfOptions) {
   const nudge = (name: string, on: boolean) => {
     const [kind, n] = name.split('-');
     const i = Number(n);
-    if (kind === 'deck' || reduced) return;
+    if ((kind !== 'book' && kind !== 'album') || reduced) return;
     const o = kind === 'book' ? bookMeshes[i].g : sleeves[i];
     const id = name;
     if (tweens.has(id) && tweens.get(id)!.dur > 400) return; // busy travelling
@@ -688,20 +795,38 @@ export async function createShelf(opts: ShelfOptions) {
   };
 
   const resize = () => {
-    const { clientWidth: w, clientHeight: h } = canvas;
-    if (!w || !h) return;
+    // The canvas runs past the stage, so a cat rounding a corner isn't cut off. The view
+    // offset keeps the shelf itself framed to the stage.
+    const { clientWidth: w, clientHeight: h, offsetLeft, offsetTop } = canvas;
+    const { clientWidth: stageW, clientHeight: stageH } = canvas.parentElement!;
+    if (!w || !h || !stageW || !stageH) return;
+    Object.assign(full, { w, h, left: -offsetLeft, top: -offsetTop, stageW, stageH });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    camera.aspect = stageW / stageH;
+    camera.setViewOffset(stageW, stageH, offsetLeft, offsetTop, w, h);
     draw();
   };
   new ResizeObserver(resize).observe(canvas);
   resize();
 
+  let picks = 0;
+  /** The third pick, then every sixth after that, sends the walker around. */
+  const countPick = () => {
+    picks += 1;
+    if (picks % 6 === 3) window.setTimeout(startWalk, 1300);
+  };
+  const wiggle = () =>
+    tween('plant', 700, (t) => {
+      leaves.rotation.z = Math.sin(t * Math.PI * 5) * 0.16 * (1 - t);
+      leaves.rotation.x = Math.sin(t * Math.PI * 4) * 0.08 * (1 - t);
+    });
+  let idlePeek = 0;
+
   return {
     pickBook(i: number) {
       if (i === book) return;
+      countPick();
       const old = book;
       book = i;
       travel(`book-${old}`, bookMeshes[old].g, shelfPose(old), 2.4, 0, 1000);
@@ -709,6 +834,7 @@ export async function createShelf(opts: ShelfOptions) {
     },
     pickAlbum(i: number) {
       if (i === album) return;
+      countPick();
       const old = album;
       slotOf.set(old, slotOf.get(i)!);
       slotOf.delete(i);
@@ -740,6 +866,12 @@ export async function createShelf(opts: ShelfOptions) {
     setPlaying(on: boolean) {
       if (on === playing) return;
       playing = on;
+      if (on) {
+        // The music brings a cat out.
+        peek.musicFrom = performance.now() + 2200;
+        if (peek.amount < 0.02) peek.spot = 0;
+        if (reduced) window.setTimeout(wake, 2300);
+      }
       const a0 = arm.rotation.y;
       const flip = tweens.get('disc');
       // Mid record change: that move already ends in the right place, or wait for the disc to land.
@@ -749,8 +881,28 @@ export async function createShelf(opts: ShelfOptions) {
       }
       wake();
     },
+    /** Clicking the plant shakes a cat out from behind the shelf. */
+    pokePlant() {
+      wiggle();
+      if (walk.on || reduced || peek.amount > 0.02) showPeeker(3500, 1);
+      else startWalk();
+    },
+    pokeCat(n: number) {
+      const now = performance.now();
+      if (n === 1) walk.stopUntil = now + 1800;
+      else {
+        // Ducks, then comes back up in the other spot.
+        peek.duckUntil = now + 750;
+        window.setTimeout(() => {
+          if (peek.amount < 0.1) peek.spot = 1 - peek.spot;
+        }, 700);
+        showPeeker(4000);
+      }
+      wake();
+    },
     hover(name: string) {
       if (hovered === name) return;
+      if (name === 'plant') wiggle();
       if (hovered) nudge(hovered, false);
       hovered = name;
       if (name) nudge(name, true);
@@ -770,6 +922,13 @@ export async function createShelf(opts: ShelfOptions) {
     },
     setVisible(on: boolean) {
       visible = on;
+      // Look at the shelf a while without touching it and one cat has a quick look back.
+      window.clearTimeout(idlePeek);
+      if (on && !reduced)
+        idlePeek = window.setTimeout(() => {
+          if (!picks && !playing) showPeeker(3000);
+          idlePeek = -1;
+        }, 6000);
       if (on) wake();
       else {
         cancelAnimationFrame(frame);

@@ -15,6 +15,8 @@ const tracks = albums.map(({ title, artist, tone, audioSrc }) => ({ title, artis
 // these from the live buttons and retake the picture.
 const rest: Record<string, number[]> = {
   'deck': [9.4, 27.5, 42.8, 20.2, 350],
+  'cat-0': [NaN, NaN, NaN, NaN, 0],
+  'cat-1': [NaN, NaN, NaN, NaN, 0],
   'album-0': [61, 8.6, 22.9, 29.5, 345],
   'album-1': [60, 54, 22.2, 29, 342],
   'album-2': [67.6, 51.1, 21.5, 28.2, 334],
@@ -22,6 +24,7 @@ const rest: Record<string, number[]> = {
   'book-1': [15.7, 58.5, 8.5, 29.5, 353],
   'book-2': [23.2, 53.7, 7.8, 33.6, 353],
   'book-3': [30.5, 56, 8.2, 30.7, 352],
+  'plant': [83.6, 27, 11.3, 14.6, 342],
 };
 const at = (key: string) => {
   const b = rest[key];
@@ -33,6 +36,9 @@ const at = (key: string) => {
     <img class="shelf__still" src="/images/about/shelf.webp" width="1200" height="960" alt="" draggable="false" />
     <canvas class="shelf__canvas" data-shelf-canvas aria-hidden="true"></canvas>
     <button class="shelf__hit" type="button" data-hit="deck" tabindex="-1" aria-hidden="true" style={at('deck')}></button>
+    <!-- The cats are an easter egg: buttons only while one is out, and not in the tab order. The plant calls them. -->
+    <button class="shelf__hit" type="button" data-hit="cat-0" tabindex="-1" aria-hidden="true" hidden></button>
+    <button class="shelf__hit" type="button" data-hit="cat-1" tabindex="-1" aria-hidden="true" hidden></button>
     {
       albums.map((a, i) => (
         <button class="shelf__hit" type="button" data-hit={`album-${i}`} aria-pressed={i === 0 ? 'true' : 'false'} style={at(`album-${i}`)}>
@@ -47,6 +53,9 @@ const at = (key: string) => {
         </button>
       ))
     }
+    <button class="shelf__hit" type="button" data-hit="plant" style={at('plant')}>
+      <span class="visually-hidden">{t.plant}</span>
+    </button>
   </div>
   <figcaption class="shelf__meta">
     <p class="shelf__hint">{t.hint}<span class="shelf__drag"> {t.dragHint}</span></p>
@@ -184,6 +193,8 @@ const at = (key: string) => {
       b.addEventListener('click', (e) => {
         if (dragged && e.detail) return;
         if (kind === 'deck') toggle();
+        else if (kind === 'plant') scene?.pokePlant();
+        else if (kind === 'cat') scene?.pokeCat(Number(n));
         else if (kind === 'book') pickBook(Number(n));
         // The record that's already on: move to the next one.
         else pickAlbum(Number(n) === album && e.detail ? (album + 1) % tracks.length : Number(n));
@@ -195,6 +206,7 @@ const at = (key: string) => {
     });
 
     const onLayout = (boxes: Record<string, Box>) => {
+      for (const cat of ['cat-0', 'cat-1']) hits.get(cat)!.hidden = !boxes[cat];
       for (const [name, b] of Object.entries(boxes)) {
         const el = hits.get(name);
         if (!el) continue;
@@ -265,8 +277,14 @@ const at = (key: string) => {
     height: 100%;
   }
 
+  /* Runs past the stage, so nothing is cut off as it comes around a corner. */
   .shelf__canvas {
+    --bleed: min(var(--gutter), var(--sp-9));
+    inset: 0 calc(-1 * var(--bleed)) calc(-1 * var(--sp-7));
+    width: calc(100% + 2 * var(--bleed));
+    height: calc(100% + var(--sp-7));
     opacity: 0;
+    pointer-events: none;
   }
 
   .is-live .shelf__canvas {
@@ -308,6 +326,10 @@ const at = (key: string) => {
     color: var(--c-ink-3);
     font-size: var(--fs-xs);
     text-align: center;
+  }
+
+  .shelf:not(.is-live) [data-hit='plant'] {
+    display: none;
   }
 
   .shelf:not(.is-live) .shelf__drag {

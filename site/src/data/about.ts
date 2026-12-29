@@ -53,6 +53,7 @@ export const aboutPage = {
     label: 'Bookshelf and record player',
     hint: 'Pick a book or a record.',
     dragHint: 'Drag to look around.',
+    plant: 'Shake the succulent',
     record: { label: 'Now spinning', play: 'Play', pause: 'Pause' },
     shelf: { label: 'On the shelf' },
   },

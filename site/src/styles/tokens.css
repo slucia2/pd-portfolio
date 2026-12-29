@@ -52,6 +52,14 @@
   --c-wood: #d8c2a2;
   --c-wood-grain: #967a56;
   --c-paper: #f6f1e7;       /* pages, cover lettering, turntable body */
+  --c-pot: #b9775a;
+  --c-leaf: #6f9a7b;
+  --c-leaf-2: #86ab8a;
+  --c-cat-1: #b98350;       /* the cat behind the shelf */
+  --c-cat-2: #3b4147;       /* the cat that walks by */
+  --c-cat-light: #f4ede1;   /* muzzle, bib, paws */
+  --c-cat-eyes: #c9cf6a;
+  --c-cat-nose: #d79a90;
 
   /* Type roles (the style guide; see /styleguide in dev). Every page uses only these:
      Display   --fs-display-sm / --fw-display / --tracking-display / --lh-tight   home statement, page titles
