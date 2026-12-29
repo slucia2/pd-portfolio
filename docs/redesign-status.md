@@ -4,7 +4,7 @@ Read this with `CLAUDE.md` before changing anything. This file covers the work d
 
 ## Start here (Dec 10 handoff)
 
-**Dec 24, case studies:** Enterprise Permissions is rebuilt on the new shared layout (see CHANGELOG). Site Architecture and ScamRanger come next, once their Figma designs are settled. ScamRanger will need a phone frame option in `CaseFigure.astro`.
+**Dec 24, case studies:** Enterprise Permissions is rebuilt on the new shared layout (see CHANGELOG). IA and Navigation (the old Site Architecture page, same URL) followed on Dec 29. ScamRanger comes next, once its Figma design is settled. ScamRanger will need a phone frame option in `CaseFigure.astro`.
 
 **Dec 25, page load (shipped):** load sequence follows drewhansen.design, spinning star kept (Sam's ask). Home only; About and case studies are untouched. Details in CHANGELOG.
 

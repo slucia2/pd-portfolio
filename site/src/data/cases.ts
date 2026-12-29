@@ -55,7 +55,7 @@ export const cases: CaseStudy[] = [
   {
     slug: 'site-architecture',
     no: 2,
-    title: 'Site Architecture',
+    title: 'IA and Navigation',
     cartridgeLabel: 'NO.2 · 67% CUT',
     cardMeta: 'T-MOBILE · 2024',
     description: 'Three platforms into one structure. 9K pages to 3K.',
@@ -64,7 +64,7 @@ export const cases: CaseStudy[] = [
     accentTint: 'rgba(95,168,232,.12)',
     accentBorder: 'rgba(48,118,196,.55)',
     image: '/images/desktop-dark.png',
-    imageAlt: 'Site Architecture',
+    imageAlt: 'IA and Navigation',
     imageFit: 'contain',
     cardFit: 'cover',
     cardPosition: 'top',
