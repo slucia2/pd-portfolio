@@ -1,134 +1,105 @@
 ---
 /**
- * ScamRanger case study — styled to match Enterprise Permissions,
- * content from the portfolio-review Figma slides. Deck figures are
- * 2× Figma MCP exports (1920×1080 slides → 3840×2160 PNGs).
+ * ScamRanger case study. Design: Figma version C (389:2).
+ * Shared parts come from case.css. The pieces only this page uses are styled at the bottom.
  */
-import CaseStudy from '../../layouts/CaseStudy.astro';
-import { cases } from '../../data/cases';
+import Case from '../../layouts/Case.astro';
+import CaseSection from '../../components/case/CaseSection.astro';
+import CaseFigure from '../../components/case/CaseFigure.astro';
+import CasePhone from '../../components/case/CasePhone.astro';
 
-const c = cases.find((x) => x.slug === 'scamranger')!;
-const next = cases.find((x) => x.slug === 'myintake')!;
-const nextHref = `/work/${next.slug}/`;
+const img = '/images/scamranger';
 
-const gallerySlides = [
-  { src: '/images/scamranger/onb-gallery.png', alt: 'Gallery slide: scams are everywhere' },
-  { src: '/images/scamranger/onb-gallery-2.png', alt: 'Gallery slide: stay protected' },
-  { src: '/images/scamranger/onb-gallery-3.png', alt: 'Gallery slide: trusted by institutions' },
+const stats = [
+  { value: '1st', label: 'bank deal signed after handoff.' },
+  { value: '15 → 8', label: 'or fewer onboarding steps, depending on the path.' },
+  { value: '30', label: 'issues found and categorized in the live-app audit.' },
 ];
 
-const topMetrics = [
-  { label: 'AUDIT', stat: '30', body: 'issues categorized across a11y, flow, and visuals.' },
-  { label: 'PATHS', stat: '3', body: 'entry types sharing one setup core.' },
-  { label: 'OUTCOME', stat: '1st', body: 'bank deal signed after handoff.' },
+const facts = [
+  { title: 'The constraint', text: 'Timeline tied to a bank contract, no research budget, and an inherited live app with no documentation or style guide.' },
+  { title: 'The problem', text: 'Accessibility, setup flow, and visual consistency weren’t ready for a bank pilot. Paths mixed B2C and B2B into one linear flow.' },
+  { title: 'The outcome', text: 'Design approved for first-client testing. First bank deal signed after handoff, and a second engagement.', accent: true },
 ];
 
-const opener = {
-  constraint: 'Timeline tied to a bank contract, no research budget, and an inherited live app with no documentation or style guide.',
-  problem: 'Accessibility, setup flow, and visual consistency weren’t ready for a bank pilot. Paths mixed B2C and B2B into one linear flow.',
-  outcome: 'Design approved for first-client testing. First bank deal signed after handoff. Proposed a dark/light system for the next pass.',
+const scamSteps = [
+  { text: 'Incoming message', note: 'Best chance to help', tone: 'best' },
+  { text: 'Victim responds' },
+  { text: 'Emotional manipulation' },
+  { text: 'Money transferred', note: 'Much harder to stop', tone: 'late' },
+  { text: 'Reported to authorities', tone: 'late' },
+];
+
+const rounds = [
+  {
+    title: 'Round one: audit, onboarding, design system',
+    items: ['30 issues found in the live app', 'Larger text and tap targets for older users', '34 onboarding screens across three paths', 'A 60-component library, and a rebrand from blue to purple'],
+  },
+  {
+    title: 'Round two: home, Learning Lab, navigation',
+    items: ['More than 40 home screen variations', 'Nine numbered versions of the Learning Lab', 'One navigation bar for iPhone and Android', 'Two weeks of bank reviews and delivery'],
+  },
+];
+
+const findings = [
+  { value: '9', title: 'Accessibility', text: 'Low contrast, missing labels, hard-to-use forms, tap targets under 44pt, and body text under 18px.' },
+  { value: '12', title: 'Flow logic', text: 'Repeated steps, weak feedback and error states, and a key setup step that sends you out of the app.' },
+  { value: '9', title: 'Visual consistency', text: 'One-off gradients, and headers, structure, and tone that changed from screen to screen.' },
+];
+
+// Same groups as the numbers drawn on the screenshot. Red and blue are a bit darker here for contrast.
+const kinds = {
+  a11y: { label: 'Accessibility', bg: '#dc2626', ink: '#ffffff' },
+  flow: { label: 'Flow logic', bg: '#f59e0b', ink: '#1a1f22' },
+  visual: { label: 'Visual consistency', bg: '#2563eb', ink: '#ffffff' },
 };
 
-const auditFindings = [
-  { label: '9 ACCESSIBILITY', text: 'Contrast failures, missing labels, form UX gaps, tap targets under 44pt, body under 18px.' },
-  { label: '12 FLOW LOGIC', text: 'Redundancy, weak feedback, error states, leave-the-app friction on core message-filtering setup.' },
-  { label: '9 VISUAL CONSISTENCY', text: 'Off-system gradients, mixed structure, tone, and headers across screens.' },
+const issues: { kind: keyof typeof kinds; title: string; text: string }[] = [
+  { kind: 'flow', title: 'Sends you out of the app', text: '“Go to Settings” takes people out of ScamRanger, and they may not come back.' },
+  { kind: 'flow', title: 'Directions written for developers', text: '“Main settings > Messages > Unknown&Spam” isn’t how most people talk about their phone.' },
+  { kind: 'flow', title: 'Steps only in a video', text: 'It plays too fast, and you can’t pause it or make it bigger.' },
+  { kind: 'flow', title: 'Help is a generic form', text: '“I’m having a problem” is in a confusing spot and opens a general web form.' },
+  { kind: 'visual', title: 'No sense of progress', text: 'Nothing shows what’s done or what’s left to turn on.' },
+  { kind: 'a11y', title: 'Back button too small', text: 'It’s under the 44pt minimum, so it’s hard to hit for people with a tremor.' },
+  { kind: 'a11y', title: 'Blue link on dark blue', text: '“I’m having a problem” fails WCAG AA contrast.' },
+  { kind: 'visual', title: 'One-off button color', text: 'The gradient doesn’t match any other color in the app.' },
+];
+
+const moreIssues = [
+  { title: 'The terms were hard to read', text: 'Tiny text with almost no space between lines.' },
+  { title: 'The back button was too small', text: 'It was under the 44pt minimum.' },
+  { title: 'There was no way back', text: 'People could get stuck on the code screen.' },
+  { title: 'Wrong codes got no message', text: 'Nothing on the screen said the code hadn’t worked.' },
 ];
 
 const paths = [
-  { label: 'B2C PURCHASE', text: 'Gallery → account → trial-first paywall → shared setup.' },
-  { label: 'B2B CODE / QR', text: 'Code or scan → provider confirm → shared setup.' },
-  { label: 'B2B SEEDED', text: 'Auto-confirmed provider → shared setup. No code step.' },
+  { title: 'You buy it yourself', steps: ['Value screens', 'Account creation', 'Paywall', 'In-app purchase'], width: 2964, height: 450, alt: '12 onboarding screens for people who buy the app: intro, account, paywall and Apple Pay, setup intro, three permissions, success' },
+  { title: 'Your bank gives you a code or QR', steps: ['Code or QR scan', 'Provider confirmed', 'App overview'], width: 2964, height: 450, alt: '12 onboarding screens for people with a bank code: intro, code entry, QR scan, bank confirmation, app overview, setup intro, three permissions, success' },
+  { title: 'Your bank already signed you up', steps: ['Provider auto-confirmed', 'App overview'], width: 2964, height: 448, alt: '10 onboarding screens for people signed up by their bank: intro, bank confirmation, app overview, setup intro, three permissions, success' },
 ];
 
-const homeSteps = [
-  { n: '01', title: 'Live app', text: 'Tip and bank notice, no hierarchy' },
-  { n: '02', title: 'Quest concept', text: 'Gamified: quests, streaks, alerts' },
-  { n: '03', title: 'Structure set', text: 'Tip, scan, bank notice, extras' },
-  { n: '04', title: 'CEO approved', text: 'Bank found it too busy' },
-  { n: '05', title: 'Brand back in', text: 'A big logo with no job' },
-  { n: '06', title: 'Final', text: 'The logo becomes the status' },
+const wireframes = [
+  { src: 'lofi-02.png', title: 'Bank QR users arrive activated', alt: 'Wireframe: You’re activated, with the bank name and a Get started button' },
+  { src: 'lofi-03.png', title: 'Terms as their own step, after the intro screens', alt: 'Wireframe: Terms and Conditions with an Agree button' },
+  { src: 'lofi-05.png', title: 'Settings steps in plain words', alt: 'Wireframe: Enable message filtering, with three written steps and an Open settings button' },
+  { src: 'lofi-06.png', title: 'One permission per screen', alt: 'Wireframe: Enable SMS reporting, with three written steps and an Open settings button' },
 ];
 
-const systemPoints = [
-  { label: '01 SATURATION', text: 'Everything was purple: canvas, cards, even body text. Nowhere to rest.' },
-  { label: '02 TONE', text: 'That much purple is loud—the opposite of what an anxious user needs.' },
-  { label: '03 PATTERN', text: '8 of 8 finance apps sampled use white cards on a grey canvas.' },
-  { label: '04 LIGHT MODE', text: 'Light mode from token layers, not redrawn screens.' },
+const buyScreens = [
+  { src: 'onb-account.png', title: 'Create an account', alt: 'Account creation form with name, email and age group' },
+  { src: 'onb-paywall.png', title: 'Trial-first paywall', alt: 'Paywall listing what the app does, with a 7 day free trial' },
+  { src: 'onb-setup.png', title: 'Same setup as everyone', alt: 'Let’s get you protected: three setup steps and a Begin button' },
 ];
 
-const rationale = [
-  {
-    area: 'Home',
-    delivered: 'Opens on content: tip, scan, bank block, links',
-    now: 'Opens on “am I safe?”, then recent checks',
-    why: 'Answers the question people open the app with. Untested with users.',
-    seen: 'Rocket Money: summary first, then recent activity',
-  },
-  {
-    area: 'Type',
-    delivered: 'Body 16–18, nav labels 11',
-    now: 'Body 18 throughout, titles 22, nav 13',
-    why: 'People in their 40s already need larger type (NN/g).',
-    seen: 'Apple HIG: 17pt body by default',
-  },
-  {
-    area: 'Touch targets',
-    delivered: 'Rows ~72pt, nav ~56pt, links inline',
-    now: 'Rows 76–80pt, buttons 60–64pt, tabs 75pt',
-    why: 'About 1 in 5 over-65s has some tremor (W3C).',
-    seen: 'Apple HIG: 44pt minimum',
-  },
-  {
-    area: 'Color',
-    delivered: 'Brand carried by gradients and purple surfaces',
-    now: 'Flat purple, only on actions and status',
-    why: 'Keeps the brand without gradients. Less purple on every surface.',
-    seen: 'Quizlet, Duolingo: flat brand on key actions',
-  },
-  {
-    area: 'Contrast',
-    delivered: 'Button 4.44:1 on gradient, nav outline 2.20:1',
-    now: 'Light: button passes. Dark: 4.44:1. Nav 3.09:1, body 7:1',
-    why: 'Higher contrast overall. Dark fix is lightness, not hue.',
-    seen: 'WCAG AA, AAA for body text',
-  },
-  {
-    area: 'Surfaces',
-    delivered: 'Four one-off card styles',
-    now: 'One content surface, one brand card',
-    why: 'Fewer styles to build, test, and keep consistent.',
-    seen: '8 of 8 finance apps sampled: white cards on grey',
-  },
-  {
-    area: 'Navigation',
-    delivered: 'Flat bar with three active cues',
-    now: 'Glass pill vs flat bar, still open',
-    why: 'Glass carries one active cue; the flat bar carried three (WCAG 1.4.1).',
-    seen: 'iOS 26 Liquid Glass tab bars',
-  },
-  {
-    area: 'Theme',
-    delivered: 'Dark only',
-    now: 'Dark and light from one mode',
-    why: 'Token layers make both modes one change. Dark blue and black blur with age.',
-    seen: 'Quizlet, Rocket Money: light by default',
-  },
+const layers = [
+  { title: 'Brand', text: '83 colors, 19 sizes. Raw values, hidden from publishing.' },
+  { title: 'Alias', text: '30 color tokens. Light and dark modes are set here.', accent: true },
+  { title: 'Mapped', text: '54 component tokens, like button, card, and chip. They point to Alias.' },
+  { title: 'Components', text: 'Buttons, cards, and the rest only use Mapped tokens.' },
 ];
 
-const modePair = [
-  { src: '/images/scamranger/system/home-dark.png', alt: 'Case study home in dark mode from the design system', label: 'Home · dark' },
-  { src: '/images/scamranger/system/home-light.png', alt: 'Case study home in light mode from the same components', label: 'Home · light' },
-];
-
-const coreScreens = [
-  { src: '/images/scamranger/system/protected.png', alt: 'You’re protected success screen after setup', label: 'You’re protected' },
-  { src: '/images/scamranger/system/learn-landing.png', alt: 'Learning Lab hub with Safety insights, Common scam types, and Skill builder', label: 'Learning Lab' },
-  { src: '/images/scamranger/system/learn-insights.png', alt: 'Safety insights article with sections and next control', label: 'Safety insights' },
-  { src: '/images/scamranger/system/learn-types.png', alt: 'Common scam types glossary list with letter indexes', label: 'Scam types' },
-];
-
-const surfaceElements = [
+// ScamRanger's own token values, shown as swatches.
+const colorTokens = [
   { name: 'surface/base', dark: '#22222A', light: '#F5F5F9', use: 'Page canvas' },
   { name: 'surface/raised', dark: '#2F2C50', light: '#FFFFFF', use: 'Cards and sheets' },
   { name: 'surface/tint', dark: '#37217E', light: '#E4E3FF', use: 'Chips, secondary, active' },
@@ -137,1422 +108,608 @@ const surfaceElements = [
   { name: 'text/primary', dark: '#EBECF6', light: '#22222A', use: 'Headlines and body' },
 ];
 
-const mappedExamples = [
-  { mapped: 'button/bg', alias: 'action/primary', note: 'Primary fill' },
-  { mapped: 'card/fill', alias: 'surface/raised', note: 'Card surface' },
-  { mapped: 'chip/bg', alias: 'surface/tint', note: 'Badge / tip chip' },
-  { mapped: 'tab/active-bg', alias: 'surface/tint', note: 'Active tab pill' },
-  { mapped: 'text/title', alias: 'text/primary', note: 'Headlines' },
-  { mapped: 'input/fill', alias: 'surface/raised', note: 'Field background' },
+const componentTokens = [
+  { name: 'button/bg', to: 'action/primary', use: 'Primary fill' },
+  { name: 'card/fill', to: 'surface/raised', use: 'Card surface' },
+  { name: 'chip/bg', to: 'surface/tint', use: 'Badge and tip chip' },
+  { name: 'tab/active-bg', to: 'surface/tint', use: 'Active tab pill' },
+  { name: 'text/title', to: 'text/primary', use: 'Headlines' },
+  { name: 'input/fill', to: 'surface/raised', use: 'Field background' },
 ];
 
-const tokenLayers = [
-  { name: 'Brand', body: '83 colours, 19 sizes. Raw OKLCH ramps—hidden from publishing.' },
-  { name: 'Alias', body: '30 colour tokens × Dark/Light. The only place modes exist.' },
-  { name: 'Mapped', body: '54 component tokens: button/, card/, chip/, tab-bar/… resolve through Alias.' },
-  { name: 'Components', body: 'Bind to Mapped only. Light mode is a mode change on the frame.' },
+const differences = [
+  { title: 'Two fonts', text: 'Android’s button and body text weren’t in Sofia Pro, the app’s font.' },
+  { title: 'Two tabs selected', text: 'On Android, the Scan icon was highlighted but the Settings label was bold.' },
+  { title: 'Two navigation bars', text: 'The iPhone bar floated, which didn’t really work with five tabs.' },
+  { title: 'Button position', text: 'Scan Message sat just above the tabs on iPhone and higher up on Android.' },
 ];
 
-const learnings = [
-  'Meeting often kept decisions moving when reviews competed with live client meetings.',
-  'Building components early meant blue → purple after delivery was a token change, not a redesign.',
-  'Without a research budget, market review and two scam experts helped—but usability testing still has to come next.',
+const navSpec = [
+  { title: 'Five tabs in the same order', text: 'Home, Scan, Results, Learn, Settings' },
+  { title: '24px icons in solid colors', text: 'No transparent fills' },
+  { title: 'A thin border along the top', text: '1px, the same as the card borders' },
+];
+
+const homes = [
+  { title: '1. Live app', note: 'Tip and scan button, no hierarchy', alt: 'Live app home: large logo, a daily tip and a Scan Message button', width: 390, height: 844 },
+  { title: '2. Quest concept', note: 'Gamified: quests and alerts', alt: 'Home concept with a scan card, a bank contact card and a quest' },
+  { title: '3. Structure set', note: 'Tip, scan, bank notice, extras', alt: 'Home with a daily tip, a Deep Scan button, a bank notice and scam topics' },
+  { title: '4. CEO approved', note: 'Bank found it too busy', alt: 'Home with a daily tip, scan button, notice, badge and more links' },
+  { title: '5. Brand back in', note: 'The logo was big but didn’t do anything', alt: 'Home with a large logo above the tip, notice and scan button' },
+  { title: '6. Final handoff', note: 'The logo shows whether you’re protected', alt: 'Home that opens with You’re protected beside the logo, then the tip, bank notice and scan button', width: 750, height: 1624 },
+];
+
+const pitched = [
+  { src: 'learn-vision.png', title: 'Landing', alt: 'Pitched Learning landing: Outsmart every Scam, with categories and favorites' },
+  { src: 'learn-hub-2.png', title: 'Browse', alt: 'Pitched Scam Library with filters for articles, quizzes and stories' },
+  { src: 'learn-hub-3.png', title: 'Article', alt: 'Pitched illustrated article: Why awareness helps' },
+];
+
+const shipped = [
+  { src: 'learn-hub.png', title: 'Landing', alt: 'Learning lab with Safety insights, Common scam types and Skill builder' },
+  { src: 'learn-insight.png', title: 'Article', alt: 'Safety insights article: What are scams and how do they operate?' },
+  { src: 'learn-vision-3.png', title: 'Scam types A to Z', alt: 'Scam types listed alphabetically' },
+];
+
+const direction = [
+  { title: 'What I noticed', text: 'The canvas, the cards, and even the body text were purple.' },
+  { title: 'Why change it', text: 'It felt too loud for someone who’s already worried about a scam.' },
+  { title: 'What other apps do', text: 'All 8 finance apps I looked at use white cards on a grey background.' },
+  { title: 'Light mode', text: 'It uses the same components, so no screens had to be redrawn.' },
+];
+
+const nextScreens = [
+  { id: 'setup', title: 'Setup intro' },
+  { id: 'filtering', title: 'Message filtering' },
+  { id: 'scan', title: 'Scan a message' },
+  { id: 'result', title: 'Scam result' },
+];
+
+const rationale = [
+  { area: 'Type', delivered: 'Body 16 to 18, nav labels 11', proposed: 'Body 18 throughout, titles 22, nav 13', why: 'People in their 40s already need larger type (NN/g).' },
+  { area: 'Touch targets', delivered: 'Rows ~72pt, nav ~56pt, links inline', proposed: 'Rows 76 to 80pt, buttons 60 to 64pt, tabs 75pt', why: 'About 1 in 5 over-65s has some tremor (W3C).' },
+];
+
+const changes = [
+  { before: 'One linear path for everyone', now: '3 ways in, one setup' },
+  { before: '15 onboarding steps', now: '8 or fewer onboarding steps' },
+  { before: 'No style guide or documentation', now: '60-component design system' },
+];
+
+const learned = [
+  'Reviews had to fit around live client meetings, so we met often to keep decisions moving.',
+  'Because I built components early, going from blue to purple only meant updating tokens.',
+  'There was no research budget, so I used market research and two scam experts. I’d still want usability testing.',
 ];
 ---
-<CaseStudy
-  case={c}
-  intro="A bank-distributed scam-protection app. Audited mid-build; rebuilt onboarding, home, learning, and the design system."
-  meta={[
-    { key: 'ROLE', value: 'Product Design Lead' },
-    { key: 'CLIENT', value: 'RangersAI' },
-    { key: 'TIMELINE', value: '2026' },
-    { key: 'SCOPE', value: 'A11y · system · onboarding · home · learning' },
-  ]}
-  heroAlt="ScamRanger mobile product"
-  problem={opener.problem}
-  outcome={opener.outcome}
-  hideOpener
+<Case
+  title="ScamRanger"
+  summary="A bank-distributed app that catches scam messages before people act on them."
+  accent="indigo"
+  logo={{ src: '/images/logos/scamranger-mark-white.svg', alt: '', width: 39, height: 36 }}
+  hero={{
+    image: `${img}/hero.webp`,
+    alt: 'Four ScamRanger screens: setup, home, Learning Lab, and scam types A to Z',
+    width: 1978,
+    height: 1144,
+    caption: 'Setup, home, and Learning Lab screens from the redesign.',
+  }}
+  next={{ href: '/work/myintake/', title: 'MyIntake: a health profile any clinic can scan. Built solo in 14 days.' }}
 >
-  <section class="sr-top">
-    <div class="sr-metric-row">
-      {topMetrics.map((m) => (
-        <div class="sr-metric">
-          <div class="sr-metric-label">{m.label}</div>
-          <div class="sr-metric-stat">{m.stat}</div>
-          <div class="sr-metric-body">{m.body}</div>
+  <div class="case-wrap case-stats-wrap">
+    <dl class="case-stats">
+      {stats.map((s) => (
+        <div class="case-stat">
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
+  </div>
 
-    <div class="sr-context-split">
-      <div class="sr-context-main">
-        <div class="sec-label">THE CONTEXT</div>
-        <h2 class="sec-heading">A bank-distributed app that catches scam messages before people act on them.</h2>
-        <p class="sec-body">
-          RangersAI’s product is sold white-labeled to banks and fintechs. Cybercriminals exploit messaging;
-          victims turn to banks; banks absorb losses and reimbursement pressure. Stop it at the incoming
-          message—before someone replies or sends money.
+  <section class="case-band">
+    <div class="case-wrap case-context">
+      <div>
+        <p class="case-label">The context</p>
+        <h2 class="case-heading">Stop scams at the message, before someone replies or sends money.</h2>
+        <p class="case-body">
+          RangersAI’s product is sold white-labeled to banks and fintechs. Cybercriminals exploit messaging, victims turn to banks, and banks absorb losses and reimbursement pressure.
         </p>
-        <p class="sr-context-partner">Partnered with CEO, scam research advisor (PhD), Android and iOS developers.</p>
+        <p class="case-body">I was the product design lead across accessibility, onboarding, home, learning, and the design system.</p>
+        <p class="case-body case-body--strong">Partnered with CEO, scam research advisor (PhD), Android and iOS developers.</p>
       </div>
-      <div class="sr-context-side">
-        <div class="sr-po-card">
-          <div class="sr-po-label">THE CONSTRAINT</div>
-          <p>{opener.constraint}</p>
-        </div>
-        <div class="sr-po-card">
-          <div class="sr-po-label">THE PROBLEM</div>
-          <p>{opener.problem}</p>
-        </div>
-        <div class="sr-po-card">
-          <div class="sr-po-label">THE OUTCOME</div>
-          <p>{opener.outcome}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sr-band">
-    <div class="sec-label">THE COMPANY</div>
-    <h2 class="sec-heading">Best chance to protect users is at the incoming message.</h2>
-    <p class="sec-body">
-      1 in 4 Americans scammed in adult life. Global cost surpassed $442B/year. Best potential to protect users
-      is at the incoming message—much harder once money has moved.
-    </p>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/04-company.png" alt="Scam lifecycle diagram: stop early before money transfer" loading="lazy" />
-      <figcaption>Problem space from the portfolio review: catch the message before the victim responds</figcaption>
-    </figure>
-  </section>
-
-  <section class="sec">
-    <div class="sec-label">THE HANDOFF</div>
-    <h2 class="sec-heading">Brought in via referral to advise CEO and product.</h2>
-    <p class="sec-body">
-      The app was live. The design files had no documentation, no style guide, and groups instead of frames.
-      I pitched for the role with an audit of the live onboarding and setup flow.
-    </p>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/05-handoff.png" alt="State of handoff: production screens with no documentation, style guide, or frames" loading="lazy" />
-      <figcaption>Inherited state: live product, loose groups, no system</figcaption>
-    </figure>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/03-snapshot.png" alt="Project snapshot: role, team, scope, and constraints next to ScamRanger home screen" loading="lazy" />
-      <figcaption>Snapshot: Product Design Lead · a11y, system, onboarding, home, learning</figcaption>
-    </figure>
-  </section>
-
-  <section class="sec sr-band">
-    <div class="sec-label">THE AUDIT</div>
-    <h2 class="sec-heading">Pitched for the role with a live-app audit.</h2>
-    <p class="sec-body">
-      First job was documenting the live onboarding and setup flow in one place, with annotations on every
-      screen. Issues categorized by type and priority so the team could act.
-    </p>
-
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/06-audit.png" alt="Annotated ScamRanger onboarding audit with accessibility, flow, and visual findings" loading="lazy" />
-      <figcaption>Full onboarding audit board used to pitch for the role</figcaption>
-    </figure>
-
-    <div class="case-grid-3 sr-findings">
-      {auditFindings.map((f) => (
-        <div class="case-card">
-          <div class="case-card-label">{f.label}</div>
-          <div class="case-card-body">{f.text}</div>
-        </div>
-      ))}
-    </div>
-
-    <h3 class="sec-subhead">One screen up close: message filtering setup</h3>
-    <p class="sec-body">
-      Marked P1 because filtering is the product. If it isn’t turned on, nobody is protected. iOS forces users
-      out of the app; the live screen buried steps in a fast video, used jargon breadcrumbs, and failed contrast
-      and tap-target checks.
-    </p>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/07-audit-example.png" alt="Filtering setup screen annotated with eight accessibility and flow issues" loading="lazy" />
-      <figcaption>Example critique: leave-the-app friction, video-only steps, contrast, and tap targets</figcaption>
-    </figure>
-
-    <h3 class="sec-subhead">Production UI from the review</h3>
-    <div class="sr-phones sr-phones--audit" aria-label="Production screens from the audit">
-      <figure class="sr-phone">
-        <img src="/images/scamranger/audit-screen-1.png" alt="Production home before redesign" width="402" height="874" loading="lazy" />
-      </figure>
-      <figure class="sr-phone">
-        <img src="/images/scamranger/audit-screen-2.png" alt="Suspicious email used in a scan" width="402" height="874" loading="lazy" />
-      </figure>
-      <figure class="sr-phone">
-        <img src="/images/scamranger/audit-screen-3.png" alt="Production verify-message screen" width="402" height="874" loading="lazy" />
-      </figure>
-      <figure class="sr-phone">
-        <img src="/images/scamranger/audit-screen-4.png" alt="Production high-risk analysis result" width="402" height="874" loading="lazy" />
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-label">PATHS &amp; STRUCTURE</div>
-    <h2 class="sec-heading">Three paths, one shared setup core.</h2>
-    <p class="sec-body">
-      Production forced everyone through one linear path. The redesign splits B2C, B2B code/QR, and seeded entry,
-      then shares setup downstream—mapped to NN/g’s onboarding model (Promotion → Customize → Instructions).
-    </p>
-
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/08-flow-restructure.png" alt="Flow restructuring: existing broken state versus code path, QR path, and unified IA diagram" loading="lazy" />
-      <figcaption>From broken linear flow to B2C / B2B / shared setup</figcaption>
-    </figure>
-
-    <div class="case-grid-3 sr-findings">
-      {paths.map((p) => (
-        <div class="case-card">
-          <div class="case-card-label">{p.label}</div>
-          <div class="case-card-body">{p.text}</div>
-        </div>
-      ))}
-    </div>
-
-    <h3 class="sec-subhead">Wireframes before polish</h3>
-    <p class="sec-body">
-      Market references and quick mockups to move fast, then wireframes locked step order before color.
-      Feedback rounds separated flow, annotated screens, and hi-fi so structure got agreed first.
-    </p>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/09-early-drafting.png" alt="Early drafting board with screenshots, AI mockups, and reference wireframes" loading="lazy" />
-      <figcaption>Screenshots, AI mockups, and reference patterns from Calm, Headspace, and similar apps</figcaption>
-    </figure>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/10-wireframes.png" alt="Grey wireframes for B2C and B2B onboarding paths with numbered change callouts" loading="lazy" />
-      <figcaption>Lo-fi: value before asks, plain-language settings, three ways in, one permission per screen</figcaption>
-    </figure>
-
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/11-after-lofi.png" alt="After first lo-fi: review feedback and cohesive solution notes" loading="lazy" />
-      <figcaption>Review notes: value earlier, dedicated T&amp;C, permission context, blue → purple rebrand</figcaption>
-    </figure>
-
-    <div class="sr-phones sr-phones--lofi" aria-label="Lo-fi wireframe sample">
-      <figure class="sr-phone sr-phone--lofi">
-        <img src="/images/scamranger/lofi-02.png" alt="Lo-fi setup confirmation" width="402" height="874" loading="lazy" />
-      </figure>
-      <figure class="sr-phone sr-phone--lofi">
-        <img src="/images/scamranger/lofi-04.png" alt="Lo-fi setup overview" width="402" height="874" loading="lazy" />
-      </figure>
-      <figure class="sr-phone sr-phone--lofi">
-        <img src="/images/scamranger/lofi-05.png" alt="Lo-fi message filtering setup" width="402" height="874" loading="lazy" />
-      </figure>
-      <figure class="sr-phone sr-phone--lofi">
-        <img src="/images/scamranger/lofi-09.png" alt="Lo-fi first-run home intro" width="402" height="874" loading="lazy" />
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec sr-band">
-    <div class="sec-label">ONBOARDING</div>
-    <h2 class="sec-heading">Hi-fi for all three paths, sharing the same setup.</h2>
-    <p class="sec-body">
-      Consumer pays, so value screens and a trial-first paywall come first. Bank code and seeded paths differ only
-      at entry—then the same permission sequence and success screen.
-    </p>
-
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/12-hifi-paths.png" alt="Hi-fidelity onboarding rows for B2C, B2B code, and B2B seeded paths" loading="lazy" />
-      <figcaption>Hi-fi flows: three entries, one shared setup</figcaption>
-    </figure>
-
-    <h3 class="sec-subhead">B2C purchase route</h3>
-    <div class="sr-phones" aria-label="B2C onboarding screens">
-      <figure class="sr-phone sr-phone--gallery" data-sr-gallery aria-label="Onboarding gallery, auto-advancing through three slides">
-        <div class="sr-gallery-track">
-          {gallerySlides.map((s, i) => (
-            <img
-              src={s.src}
-              alt={s.alt}
-              width="402"
-              height="874"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              class:list={[{ 'is-active': i === 0 }]}
-              data-gallery-slide
-            />
-          ))}
-        </div>
-      </figure>
-      <figure class="sr-phone">
-        <img src="/images/scamranger/onb-account.png" alt="Create your account" width="402" height="874" loading="lazy" />
-      </figure>
-      <figure class="sr-phone sr-phone--paywall" data-sr-paywall aria-label="Paywall purchase flow">
-        <video
-          class="sr-paywall-video"
-          src="/images/scamranger/onb-paywall.mp4"
-          poster="/images/scamranger/onb-paywall.png"
-          width="402"
-          height="874"
-          muted
-          playsinline
-          loop
-          preload="metadata"
-          aria-label="Subscription paywall"
-        ></video>
-      </figure>
-      <figure class="sr-phone">
-        <img src="/images/scamranger/onb-setup.png" alt="Setup intro checklist" width="402" height="874" loading="lazy" />
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-label">HOME</div>
-    <h2 class="sec-heading">Home went through six iterations with CEO and bank feedback.</h2>
-    <p class="sec-body">
-      From a flat live stack, through a quest concept and a CEO-approved pass the bank rejected as too busy,
-      to a final where the logo becomes the status signal.
-    </p>
-
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/14-home-iterations.png" alt="Six home screen iterations from live app through quest concept to final dark and light" loading="lazy" />
-      <figcaption>Iteration arc: live → quest → structure → CEO → brand → final (dark + light)</figcaption>
-    </figure>
-
-    <div class="sr-home-steps" aria-label="Home iteration stages">
-      {homeSteps.map((s) => (
-        <div class="sr-home-step">
-          <div class="case-card-label">{s.n} · {s.title}</div>
-          <div class="case-card-body">{s.text}</div>
-        </div>
-      ))}
-    </div>
-
-    <div class="sr-compare sr-compare--dirs" aria-label="Home before, mid, and final">
-      <div class="sr-compare-item">
-        <figure class="sr-phone">
-          <img src="/images/scamranger/home-before.png" alt="Live app home before redesign" width="402" height="874" loading="lazy" />
-        </figure>
-        <p class="sr-compare-cap">Live app: tip + bank, no hierarchy</p>
-      </div>
-      <div class="sr-compare-item">
-        <figure class="sr-phone">
-          <img src="/images/scamranger/home-iter1.png" alt="Structure-set home iteration" width="402" height="874" loading="lazy" />
-        </figure>
-        <p class="sr-compare-cap">Structure set → CEO pass (bank: too busy)</p>
-      </div>
-      <div class="sr-compare-item">
-        <figure class="sr-phone">
-          <img src="/images/scamranger/home.png" alt="Final home with logo as status" width="402" height="874" loading="lazy" />
-        </figure>
-        <p class="sr-compare-cap">Final: logo becomes the status</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sr-band">
-    <div class="sec-label">LEARNING LAB</div>
-    <h2 class="sec-heading">Learning Lab shipped as three sections the team could maintain.</h2>
-    <p class="sec-body">
-      Learning was a new bank ask. I proposed favorites, a Scam Library, and illustrated articles.
-      Time and budget pushed the ship version to three sections the team could build and maintain.
-    </p>
-
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/15-learning.png" alt="Learning Lab proposed rich hub versus shipped three-section version" loading="lazy" />
-      <figcaption>Proposed depth vs. shipped: Safety insights, Common scam types, Skill builder</figcaption>
-    </figure>
-
-    <div class="sr-compare sr-compare--learn" aria-label="Learning proposed versus delivered">
-      <div class="sr-compare-item">
-        <figure class="sr-phone">
-          <img src="/images/scamranger/learn-vision.png" alt="Proposed learning hub" width="402" height="874" loading="lazy" />
-        </figure>
-        <p class="sr-compare-cap">Proposed: Outsmart every Scam</p>
-      </div>
-      <div class="sr-compare-item">
-        <figure class="sr-phone">
-          <img src="/images/scamranger/learn-hub-2.png" alt="Proposed Scam Library" width="402" height="874" loading="lazy" />
-        </figure>
-        <p class="sr-compare-cap">Proposed: Scam Library</p>
-      </div>
-      <div class="sr-compare-item">
-        <figure class="sr-phone">
-          <img src="/images/scamranger/learn-hub.png" alt="Delivered Learning Lab hub" width="402" height="874" loading="lazy" />
-        </figure>
-        <p class="sr-compare-cap">Shipped: three simple sections</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-label">PROPOSED SYSTEM</div>
-    <h2 class="sec-heading">Proposed direction: purple on actions and status only.</h2>
-    <p class="sec-body">
-      Pulling every component into one library showed the problem: everything was purple. The proposed direction—
-      mocked in the system, not shipped—puts brand on actions and status only, and gets dark and light from
-      the same tokens.
-    </p>
-
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/16-new-system.png" alt="Delivered saturated purple home versus proposed light-mode home" loading="lazy" />
-      <figcaption>Saturated purple → light canvas, purple on actions only</figcaption>
-    </figure>
-
-    <div class="case-grid-2 sr-findings">
-      {systemPoints.map((p) => (
-        <div class="case-card">
-          <div class="case-card-label">{p.label}</div>
-          <div class="case-card-body">{p.text}</div>
-        </div>
-      ))}
-    </div>
-
-    <h3 class="sec-subhead">Dark and light</h3>
-    <p class="sec-body">
-      Setup through scan, results, and Learning Lab—light on top, dark underneath. Same screens, mode on the frame.
-    </p>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/17-proposed-system.png" alt="Proposed system screens in light and dark modes" loading="lazy" />
-      <figcaption>Proposed direction mocked in the system—not shipped</figcaption>
-    </figure>
-
-    <h3 class="sec-subhead">What changed, and why</h3>
-    <p class="sec-body">
-      Each row cites a standard, a study, or a pattern in comparable apps—and notes what isn’t tested.
-    </p>
-
-    <div class="sr-rationale-table" role="table" aria-label="Design rationale: delivered versus proposed">
-      <div class="sr-rationale-head" role="row">
-        <span role="columnheader">Area</span>
-        <span role="columnheader">Delivered</span>
-        <span role="columnheader">Now</span>
-        <span role="columnheader">Why</span>
-        <span role="columnheader">Seen in</span>
-      </div>
-      {rationale.map((r) => (
-        <div class="sr-rationale-row" role="row">
-          <span class="sr-rationale-area" role="cell" data-label="Area">{r.area}</span>
-          <span role="cell" data-label="Delivered">{r.delivered}</span>
-          <span role="cell" data-label="Now">{r.now}</span>
-          <span role="cell" data-label="Why">{r.why}</span>
-          <span class="sr-rationale-seen" role="cell" data-label="Seen in">{r.seen}</span>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="sec sr-band">
-    <div class="sec-label">DESIGN SYSTEM</div>
-    <h2 class="sec-heading">Four-layer tokens so the blue → purple rebrand stayed a swap.</h2>
-    <p class="sec-body">
-      Sofia Pro with an 18px content floor. Brand → Alias → Mapped → Components meant the rebrand after delivery
-      was a token change.
-    </p>
-
-    <h3 class="sec-subhead">Foundations</h3>
-    <figure class="case-fig sr-deck">
-      <img src="/images/scamranger/deck/19-foundations.png" alt="Typography scale and brand color palette foundations" loading="lazy" />
-      <figcaption>Type + color foundations from the portfolio review</figcaption>
-    </figure>
-
-    <h3 class="sec-subhead">Token layers</h3>
-    <p class="sec-body">
-      Brand holds raw values. Alias gives them meaning and is where Dark and Light live. Mapped names them per
-      component. Components bind to Mapped only.
-    </p>
-    <div class="sr-token-layers" aria-label="Four-layer token stack">
-      {tokenLayers.map((layer, i) => (
-        <div class="sr-token-layer">
-          <div class="sr-token-layer-num">{String(i + 1).padStart(2, '0')}</div>
-          <div class="sr-token-layer-name">{layer.name}</div>
-          <p class="sr-token-layer-body">{layer.body}</p>
-        </div>
-      ))}
-    </div>
-
-    <h4 class="sr-token-sub">Alias · modes</h4>
-    <div class="sr-surface-elements" aria-label="Alias surface and action tokens across dark and light">
-      <div class="sr-surface-head" aria-hidden="true">
-        <span>Token</span>
-        <span>Dark</span>
-        <span>Light</span>
-        <span>Use</span>
-      </div>
-      {surfaceElements.map((el) => (
-        <div class="sr-surface-el">
-          <div class="sr-surface-name">{el.name}</div>
-          <span class="sr-surface-swatch" style={`background:${el.dark}`} title={`Dark ${el.dark}`}></span>
-          <span
-            class:list={['sr-surface-swatch', { 'has-border': el.light === '#FFFFFF' || el.light === '#F5F5F9' }]}
-            style={`background:${el.light}`}
-            title={`Light ${el.light}`}
-          ></span>
-          <div class="sr-surface-use">{el.use}</div>
-        </div>
-      ))}
-    </div>
-
-    <h4 class="sr-token-sub">Mapped · component roles</h4>
-    <p class="sr-token-note">Mapped names resolve through Alias—one mode, no Brand references in the library.</p>
-    <div class="sr-mapped-grid" aria-label="Mapped tokens resolving to Alias">
-      {mappedExamples.map((m) => (
-        <div class="sr-mapped">
-          <div class="sr-mapped-name">{m.mapped}</div>
-          <div class="sr-mapped-arrow" aria-hidden="true">→</div>
-          <div class="sr-mapped-alias">{m.alias}</div>
-          <div class="sr-mapped-note">{m.note}</div>
-        </div>
-      ))}
-    </div>
-
-    <h4 class="sr-token-sub">Components · bind to Mapped</h4>
-    <p class="sr-token-note">Live CSS from Mapped roles. Rebrand stays a token swap.</p>
-    <div class="sr-comp-examples" aria-label="Component examples bound to Mapped tokens">
-      <div class="sr-comp-ex">
-        <div class="sr-comp-ex-label">Button · button/bg</div>
-        <div class="sr-comp-ex-live">
-          <button type="button" class="sr-ex-btn" tabindex="-1">Scan a message</button>
-          <button type="button" class="sr-ex-btn is-secondary" tabindex="-1">I’ve done this</button>
-        </div>
-      </div>
-      <div class="sr-comp-ex">
-        <div class="sr-comp-ex-label">Card · card/fill + chip/bg</div>
-        <div class="sr-comp-ex-live">
-          <div class="sr-ex-card">
-            <span class="sr-ex-chip">Today’s tip</span>
-            <div class="sr-ex-card-title">Fake friends online</div>
-            <p class="sr-ex-card-body">Impersonators copy people you know, then ask for money.</p>
+      <dl class="case-facts">
+        {facts.map((f) => (
+          <div class:list={['case-fact', { 'case-fact--accent': f.accent }]}>
+            <dt>{f.title}</dt>
+            <dd>{f.text}</dd>
           </div>
-        </div>
-      </div>
-      <div class="sr-comp-ex">
-        <div class="sr-comp-ex-label">Tab · tab/active-bg</div>
-        <div class="sr-comp-ex-live">
-          <div class="sr-ex-tabs" aria-hidden="true">
-            <span class="is-active">Home</span>
-            <span>Scan</span>
-            <span>Results</span>
-            <span>Learn</span>
-            <span>Settings</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="sec-subhead">Dark and light in the system</h3>
-    <p class="sec-body">
-      Case study home from the design-system file—same components, dark and light.
-    </p>
-    <div class="sr-phones sr-phones--modes" aria-label="Case study home in dark and light">
-      {modePair.map((s) => (
-        <figure class="sr-phone sr-phone--system">
-          <img src={s.src} alt={s.alt} loading="lazy" />
-          <figcaption>{s.label}</figcaption>
-        </figure>
-      ))}
-    </div>
-
-    <h3 class="sec-subhead">Core screens</h3>
-    <p class="sec-body">
-      From the design-system case study set: setup success, Learning Lab, insights, and scam types—buttons, cards,
-      lists, and nav on the proposed tokens.
-    </p>
-    <div class="sr-phones sr-phones--core" aria-label="Core screens from the design system case study set">
-      {coreScreens.map((s) => (
-        <figure class="sr-phone sr-phone--system">
-          <img src={s.src} alt={s.alt} loading="lazy" />
-          <figcaption>{s.label}</figcaption>
-        </figure>
-      ))}
+        ))}
+      </dl>
     </div>
   </section>
 
-  <section class="sec sr-band sr-impact">
-    <div class="sec-label">IMPACT</div>
-    <h2 class="sec-heading">First bank deal signed after handoff; returned for a second engagement.</h2>
-    <p class="sec-body">
-      What’s next: full app IA review, usability testing starting with setup, and opening trial and paid direct users.
-    </p>
+  <section class="case-band case-band--white">
+    <div class="case-wrap">
+      <h2 class="case-heading sr-first">1 in 4 Americans get scammed at some point in their adult life.</h2>
+      <p class="case-body">Scams cost more than $442B a year worldwide, and it’s much harder to help once the money has moved.</p>
+      <ol class="sr-timeline">
+        {scamSteps.map((s) => (
+          <li class:list={[s.tone && `sr-timeline__${s.tone}`]}>
+            {s.note && <span class="sr-timeline__note">{s.note}</span>}
+            <span class="sr-timeline__step">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="sr-source">Source: Global Anti Scam Alliance, Global State of Scams Research 2025</p>
+    </div>
+  </section>
 
-    <div class="sr-impact-stats" role="list">
-      <div class="sr-impact-stat" role="listitem">
-        <div class="sr-impact-stat-num">30</div>
-        <div class="sr-impact-stat-label">audit issues categorized and prioritized</div>
+  <CaseSection label="How the work went" heading="I redesigned onboarding first, then the home screen and Learning Lab.">
+    <p class="case-body">I worked with Rangers AI from April to July 2026, in two rounds.</p>
+    <div class="case-grid">
+      {rounds.map((r) => (
+        <div class="case-fact">
+          <h3 class="case-note__title">{r.title}</h3>
+          <ul class="sr-list">{r.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </CaseSection>
+
+  <CaseSection tone="white" label="The audit" heading="I pitched for the job by marking up their live app.">
+    <p class="case-body">
+      The app was live, but the design files had no documentation, no style guide, and groups instead of frames. I put the whole onboarding and setup flow in one place, left notes on every screen, and sorted the problems by type and priority.
+    </p>
+    <dl class="case-stats sr-findings">
+      {findings.map((f) => (
+        <div class="case-stat">
+          <dt><strong>{f.title}</strong>{f.text}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <CaseFigure
+      src={`${img}/audit-board.webp`}
+      width={1798}
+      height={922}
+      alt="Part of the audit board: four live onboarding screens with notes about text, spacing, images and button labels"
+      caption="Part of my audit board, with notes on the live onboarding screens"
+    />
+
+    <h3 class="case-subhead">An example: eight issues on one screen</h3>
+    <p class="case-body">This is the message filtering setup. I marked it P1 because nobody is protected until it’s turned on.</p>
+    <div class="sr-annotated">
+      <img class="sr-annotated__screen" src={`${img}/audit-example.webp`} width="677" height="1440" loading="lazy" decoding="async" alt="Live message filtering setup screen with eight numbered markers" />
+      <ol class="sr-annotated__notes">
+        {issues.map((x, i) => (
+          <li>
+            <span class="sr-marker" style={`background:${kinds[x.kind].bg};color:${kinds[x.kind].ink}`} aria-hidden="true">{i + 1}</span>
+            <div>
+              <h4 class="case-note__title">{x.title}</h4>
+              <p class="case-note__text">{x.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <ul class="sr-legend">
+        {Object.values(kinds).map((k) => <li><span style={`background:${k.bg}`} aria-hidden="true"></span>{k.label}</li>)}
+      </ul>
+    </div>
+
+    <h3 class="case-subhead">More issues from the same audit</h3>
+    <p class="case-body">These are the steps after you open the app: entering a code and accepting the terms.</p>
+    <div class="case-grid">
+      <CaseFigure src={`${img}/audit-code.webp`} width={916} height={980} alt="Code screen from the audit board with notes: no back button, no message for a wrong code, and odd keyboard behavior" />
+      <CaseFigure src={`${img}/audit-terms.webp`} width={916} height={980} alt="Terms screen from the audit board with notes: very small text, tight spacing, and a back button under 44 by 44" />
+    </div>
+    <p class="sr-source">Close-ups of the code and terms screens on the same board</p>
+    <div class="sr-notes sr-notes--4">
+      {moreIssues.map((x) => (
+        <div class="case-note">
+          <h4 class="case-note__title">{x.title}</h4>
+          <p class="case-note__text">{x.text}</p>
+        </div>
+      ))}
+    </div>
+  </CaseSection>
+
+  <CaseSection label="Onboarding" heading="Separate onboarding for bank customers and paying customers">
+    <p class="case-body">The live app sent everyone down one path. I split the start three ways, then brought everyone back to the same setup steps.</p>
+    <div class="sr-paths">
+      <div class="sr-paths__starts">
+        {paths.map((p) => (
+          <div>
+            <h3 class="case-note__title">{p.title}</h3>
+            <ol>{p.steps.map((s) => <li>{s}</li>)}</ol>
+          </div>
+        ))}
       </div>
-      <div class="sr-impact-stat" role="listitem">
-        <div class="sr-impact-stat-num">3</div>
-        <div class="sr-impact-stat-label">entry paths sharing one setup core</div>
-      </div>
-      <div class="sr-impact-stat" role="listitem">
-        <div class="sr-impact-stat-num">1</div>
-        <div class="sr-impact-stat-label">bank deal signed after handoff</div>
+      <div class="sr-paths__shared">
+        <h3>Shared setup</h3>
+        <ol>{['Setup intro', 'Message filtering', 'SMS reporting', 'Notifications', 'Success screen'].map((s) => <li>{s}</li>)}</ol>
       </div>
     </div>
 
-    <h3 class="sr-takeaways-label">What I learned</h3>
-    <ol class="case-factors sr-learnings">
-      {learnings.map((item, i) => (
-        <li class="case-factor">
-          <span class="case-factor-num">{String(i + 1).padStart(2, '0')}</span>
-          <div class="case-factor-body">
-            <div class="case-card-body">{item}</div>
-          </div>
+    <h3 class="case-subhead">Wireframes</h3>
+    <p class="case-body">We settled the order of the steps before adding color. The flow, annotated screens, and final screens each got their own round of feedback.</p>
+    <div class="sr-panel sr-panel--grey sr-phones sr-phones--4">
+      {wireframes.map((s) => <CasePhone src={`${img}/${s.src}`} alt={s.alt} title={s.title} />)}
+    </div>
+
+    <h3 class="case-subhead">Turning on message filtering</h3>
+    <p class="case-body">
+      On iPhone, people have to leave the app and go to Settings to turn it on. The old screen explained this in a fast video. I wrote out the steps, gave each permission its own screen, and added a way to get help.
+    </p>
+
+    <h3 class="case-subhead">Two notes from review</h3>
+    <div class="case-grid">
+      <div class="case-note">
+        <h4 class="case-note__title">Show the app earlier</h4>
+        <p class="case-note__text">People need to see what they’re getting before they commit to setup.</p>
+      </div>
+      <div class="case-note">
+        <h4 class="case-note__title">Explain the permissions</h4>
+        <p class="case-note__text">Say why a setting is needed before sending someone out of the app to change it.</p>
+      </div>
+    </div>
+
+    <div class="case-split">
+      <div>
+        <h3 class="case-subhead">If you buy it yourself</h3>
+        <p class="case-body">People who buy the app themselves see what it does first, and the paywall opens with a free trial. People coming from a bank start differently, then go through the same setup.</p>
+      </div>
+      <div class="sr-phones sr-phones--3">
+        {buyScreens.map((s) => <CasePhone src={`${img}/${s.src}`} alt={s.alt} title={s.title} />)}
+      </div>
+    </div>
+
+    <h3 class="case-subhead">All the onboarding screens</h3>
+    <p class="case-body">34 screens across the three paths. The images in the first three are placeholders.</p>
+    {paths.map((p, i) => (
+      <figure class="sr-wall">
+        <figcaption>{p.title}</figcaption>
+        <div class="sr-wall__scroll" role="group" aria-label={`${p.title}, scrolls sideways on small screens`} tabindex="0">
+          <img src={`${img}/path-${i + 1}.webp`} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
+        </div>
+      </figure>
+    ))}
+  </CaseSection>
+
+  <CaseSection tone="white" label="Design system" heading="I built the app’s first design system.">
+    <p class="case-body">
+      The 60 components use named color tokens, so going from blue to purple meant updating the tokens. Main body text is 18px and tap targets are at least 44px, since many of the app’s users are older. Light mode is set up but hasn’t shipped.
+    </p>
+    <ol class="sr-layers">
+      {layers.map((l) => (
+        <li class:list={['case-fact', { 'case-fact--accent': l.accent }]}>
+          <h3>{l.title}</h3>
+          <p>{l.text}</p>
         </li>
       ))}
     </ol>
-  </section>
-
-  <a href={nextHref} class="case-next" style={`--accent-dark:${next.accentDark}`}>
-    <div>
-      <div class="case-next-label">NEXT CASE STUDY · NO.{next.no}</div>
-      <div class="case-next-title">{next.title}: {next.description.charAt(0).toLowerCase() + next.description.slice(1)}</div>
+    <div class="case-grid sr-tokens">
+      <div>
+        <h3 class="case-subhead" id="sr-color-tokens">Color tokens in dark and light</h3>
+        <table class="sr-table" aria-labelledby="sr-color-tokens">
+          <thead><tr><th scope="col">Token</th><th scope="col">Dark</th><th scope="col">Light</th><th scope="col">Use</th></tr></thead>
+          <tbody>
+            {colorTokens.map((t) => (
+              <tr>
+                <th scope="row">{t.name}</th>
+                <td><span class="sr-swatch" style={`background:${t.dark}`} role="img" aria-label={t.dark}></span></td>
+                <td><span class="sr-swatch" style={`background:${t.light}`} role="img" aria-label={t.light}></span></td>
+                <td>{t.use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="case-subhead" id="sr-component-tokens">Component tokens</h3>
+        <table class="sr-table" aria-labelledby="sr-component-tokens">
+          <thead><tr><th scope="col">Token</th><th scope="col">Points to</th><th scope="col">Use</th></tr></thead>
+          <tbody>
+            {componentTokens.map((t) => <tr><th scope="row">{t.name}</th><td class="sr-table__to">{t.to}</td><td>{t.use}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
     </div>
-    <span class="case-next-arrow">OPEN →</span>
-  </a>
-</CaseStudy>
+  </CaseSection>
+
+  <CaseSection label="iPhone and Android" heading="The iPhone and Android apps didn’t match.">
+    <p class="case-body">Two developers were building them separately, so I put both builds side by side to compare.</p>
+    <div class="sr-beside">
+      <div class="sr-panel sr-phones sr-phones--2">
+        <CasePhone src={`${img}/build-iphone.webp`} width={639} height={1388} title="iPhone" alt="iPhone build: large logo tile, daily tip, Scan Message near the bottom, and a floating three-tab bar" />
+        <CasePhone src={`${img}/build-android.webp`} width={647} height={1399} title="Android" alt="Android build: logo with the app name, daily tip in another font, Scan Message higher up, and a flat three-tab bar" />
+      </div>
+      <div class="sr-notes">
+        {differences.map((d) => (
+          <div class="case-note">
+            <h3 class="case-note__title">{d.title}</h3>
+            <p class="case-note__text">{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <h3 class="case-subhead">Navigation bar</h3>
+    <p class="case-body">
+      I gave the team a few navigation options. This is the one I designed to get both apps lined up, with new icons I made. The selected tab’s icon and label turn white, with a line above them.
+    </p>
+    <div class="sr-navbar">
+      <CaseFigure src={`${img}/nav-bar.webp`} width={684} height={206} alt="Navigation bar with Home selected, then Scan, Results, Learn and Settings" caption="The navigation bar from my handoff" />
+      <div class="sr-notes">
+        {navSpec.map((d) => (
+          <div>
+            <h4 class="case-note__title">{d.title}</h4>
+            <p class="case-note__text">{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </CaseSection>
+
+  <CaseSection tone="dark" label="Home" heading="The home screen went through more than 40 versions.">
+    <p class="case-body">
+      The bank asked for a new home, a place to learn, and a style update. The CEO approved the fourth home below, but the bank found it too busy. In my last handoff, the logo shows whether you’re protected.
+    </p>
+    <div class="sr-phones sr-phones--home">
+      {homes.map((h, i) => <CasePhone src={`${img}/home-${i + 1}.webp`} alt={h.alt} title={h.title} note={h.note} width={h.width} height={h.height} />)}
+    </div>
+    <h3 class="case-subhead">More home screen versions</h3>
+    <p class="case-body">Ten of the 40+ versions I designed.</p>
+    <div class="sr-wall">
+      <div class="sr-wall__scroll" role="group" aria-label="Home screen versions, scrolls sideways on small screens" tabindex="0">
+        <img src={`${img}/home-versions.webp`} width="2190" height="437" alt="Ten home screen versions, from a tip and a scan button to a full stack of cards" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </CaseSection>
+
+  <CaseSection label="Learning Lab" heading="The Learning Lab started as a bigger library.">
+    <p class="case-body">
+      The bank also asked for a learning section. I first proposed favorites, a Scam Library, and illustrated articles. We didn’t have the time or budget for all of it, so we went with three sections the team could build and maintain.
+    </p>
+    <div class="case-grid sr-compare">
+      <div class="sr-panel">
+        <h3 class="case-attempt__title">What I pitched</h3>
+        <div class="sr-phones sr-phones--3">{pitched.map((s) => <CasePhone src={`${img}/${s.src}`} alt={s.alt} title={s.title} />)}</div>
+      </div>
+      <div class="sr-panel sr-panel--white">
+        <h3 class="case-attempt__title">What shipped</h3>
+        <div class="sr-phones sr-phones--3">{shipped.map((s) => <CasePhone src={`${img}/${s.src}`} alt={s.alt} title={s.title} />)}</div>
+      </div>
+    </div>
+    <h3 class="case-subhead">Learning Lab versions</h3>
+    <p class="case-body">From my first pitch, on the left, to the scam list and article screens.</p>
+    <div class="sr-wall">
+      <div class="sr-wall__scroll" role="group" aria-label="Learning Lab versions, scrolls sideways on small screens" tabindex="0">
+        <img src={`${img}/lab-versions.webp`} width="2190" height="437" alt="Ten Learning Lab screens, from the first pitch to the scam list and an article" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </CaseSection>
+
+  <CaseSection tone="white" label="What I’d change next" heading="I’d use purple only for buttons and status.">
+    <p class="case-body">Looking at all the components together, I noticed how much purple there was. This is a proposal I mocked up in the design system. It hasn’t shipped.</p>
+    <div class="sr-beside">
+      <div class="sr-panel sr-phones sr-phones--2">
+        <CasePhone src={`${img}/home-6.webp`} width={750} height={1624} title="Dark" alt="Home in dark mode, with purple on the button and status" />
+        <CasePhone src={`${img}/home-6-light.webp`} width={750} height={1624} title="Light" alt="The same home in light mode, with white cards" />
+      </div>
+      <div class="sr-notes">
+        {direction.map((d) => (
+          <div class="case-note">
+            <h3 class="case-note__title">{d.title}</h3>
+            <p class="case-note__text">{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <h3 class="case-subhead">Setup and scanning, light and dark</h3>
+    <div class="sr-panel sr-phones sr-phones--4 sr-modes">
+      {nextScreens.map((s) => (
+        <figure>
+          <div>
+            <CasePhone src={`${img}/next-${s.id}-light.webp`} width={338} height={731} alt={`${s.title} in light mode`} />
+            <CasePhone src={`${img}/next-${s.id}-dark.webp`} width={338} height={731} alt={`${s.title} in dark mode`} />
+          </div>
+          <figcaption>{s.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <h3 class="case-subhead" id="sr-rationale">What I delivered and what I’d change</h3>
+    <p class="case-body">The new home hasn’t been tested with users yet.</p>
+    <table class="sr-table sr-rationale" role="table" aria-labelledby="sr-rationale">
+      <thead role="rowgroup">
+        <tr role="row">{['Area', 'Delivered', 'Proposed', 'Why'].map((h) => <th scope="col" role="columnheader">{h}</th>)}</tr>
+      </thead>
+      <tbody role="rowgroup">
+        {rationale.map((r) => (
+          <tr role="row">
+            <th scope="row" role="rowheader">{r.area}</th>
+            <td role="cell" data-label="Delivered">{r.delivered}</td>
+            <td role="cell" data-label="Proposed">{r.proposed}</td>
+            <td role="cell" data-label="Why">{r.why}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </CaseSection>
+
+  <CaseSection tone="accent" label="What changed" heading="The first bank deal was signed after handoff.">
+    <table class="case-change" role="table">
+      <thead role="rowgroup">
+        <tr role="row"><th scope="col" role="columnheader">Before</th><th scope="col" role="columnheader">Now</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        {changes.map((c) => (
+          <tr role="row"><td role="cell" data-label="Before">{c.before}</td><td role="cell" data-label="Now">{c.now}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="case-body">What I’d do next: a full review of the app’s IA, usability testing that starts with setup, and opening the app to trial and paid users.</p>
+    <h3 class="case-subhead">What I learned</h3>
+    <ul class="case-takeaways">{learned.map((t) => <li>{t}</li>)}</ul>
+  </CaseSection>
+</Case>
 
 <script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const gallery = document.querySelector('[data-sr-gallery]');
-  if (gallery && !reduceMotion) {
-    const slides = [...gallery.querySelectorAll('[data-gallery-slide]')];
-    let index = 0;
-    let timer = 0;
-    const show = (next) => {
-      index = next % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
-    };
-    const start = () => {
-      if (timer) return;
-      timer = window.setInterval(() => show(index + 1), 2600);
-    };
-    const stop = () => {
-      window.clearInterval(timer);
-      timer = 0;
-    };
-    const io = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? start() : stop()),
-      { threshold: 0.35 },
-    );
-    io.observe(gallery);
-  }
-
-  const paywall = document.querySelector('[data-sr-paywall]');
-  const paywallVideo = paywall?.querySelector('video');
-  if (paywall && paywallVideo && !reduceMotion) {
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) paywallVideo.play().catch(() => {});
-        else paywallVideo.pause();
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(paywall);
-  }
+  // The rows only need a tab stop when there is something to scroll.
+  const rows = document.querySelectorAll<HTMLElement>('.sr-wall__scroll');
+  const watch = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+    (target as HTMLElement).tabIndex = target.scrollWidth > target.clientWidth + 1 ? 0 : -1;
+  }));
+  rows.forEach((r) => watch.observe(r));
 </script>
 
 <style>
-  /* Match Enterprise Permissions case-study chrome */
-  :global(.case-main) {
-    max-width: var(--frame-max);
-  }
-  :global(.case-title) {
-    font-size: 48px;
-    letter-spacing: -1.2px;
-    line-height: 1.08;
-  }
-  :global(.case-intro) {
-    font-size: 18px;
-    line-height: 1.6;
-    color: #5c6066;
-    max-width: none;
-  }
-  :global(.case-meta) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin-top: 22px;
-    padding: 16px 20px;
-    background: #f8f8f9;
-    border: 1px solid rgba(29, 42, 51, 0.1);
-    border-radius: 8px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    color: var(--ink);
-  }
-  :global(.case-meta-item) {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 7.5rem;
-    flex: 1 1 0;
-  }
-  :global(.case-meta .k) {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--accent-dark);
-  }
-  :global(.case-meta .v) {
-    font-family: var(--font-heading);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  :global(.case-meta .v)::before {
-    content: none;
-  }
-  :global(.case-rule) {
-    display: none;
-  }
-  :global(.sec-label) {
-    display: inline-flex;
-    width: fit-content;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    margin-bottom: 14px;
-    background: var(--accent);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    color: var(--ink);
-    font-family: var(--font-pixel);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: uppercase;
-  }
-  :global(.sec-label)::before {
-    display: none;
-  }
-  :global(.sec-heading) {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  :global(.sec-subhead) {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--ink);
-    margin-top: 28px;
-  }
-  :global(.sec-body),
-  :global(.sr-learnings .case-card-body) {
-    max-width: none;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #5c6066;
-  }
-  :global(.case-card-body) {
-    font-size: 15px;
-    line-height: 1.55;
-    color: #5c6066;
-  }
-  :global(.case-fig figcaption) {
-    font-family: var(--font-body) !important;
-    font-size: 14px !important;
-    letter-spacing: normal !important;
-    text-transform: none !important;
-    color: #5c6066 !important;
-    line-height: 1.5 !important;
-    max-width: none;
-  }
-  :global(.case-card) {
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.12);
-  }
-  :global(.case-card-label) {
-    font-family: var(--font-pixel);
-    color: var(--accent-dark);
-    font-size: 11px;
-    letter-spacing: 0;
-  }
-  :global(.case-card-label)::before {
-    background: var(--accent);
-    border-color: var(--accent-dark);
-  }
-  :global(html) {
-    overflow-x: clip;
-  }
-  :global(.sec) {
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-  :global(.sec.sr-band) {
-    background: #f8f8f9;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
-    padding-left: calc(50vw - 50%);
-    padding-right: calc(50vw - 50%);
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-  :global(.sec.sr-band.sr-impact) {
-    padding-bottom: 28px;
-  }
-  :global(.case-main > .case-next) {
-    margin-top: 40px;
+  .sr-first { margin-top: 0; }
+  .sr-source { margin-top: var(--sp-4); color: var(--case-meta); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+
+  /* Where a scam can be stopped */
+  .sr-timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-7); }
+  .sr-timeline li { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--sp-2); }
+  .sr-timeline__note { color: var(--case-meta); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .sr-timeline__best .sr-timeline__note { color: var(--case-accent); font-weight: var(--fw-semibold); }
+  .sr-timeline__step { display: grid; min-height: 4.5rem; align-items: center; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--c-line-strong); border-radius: var(--radius-md); color: var(--c-ink); font-weight: var(--fw-medium); line-height: var(--lh-snug); }
+  .sr-timeline__best .sr-timeline__step { border-color: var(--case-accent); background: var(--case-accent); color: var(--c-surface); }
+  .sr-timeline__late .sr-timeline__step { background: var(--c-card-grey); }
+
+  .sr-list { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); font-size: var(--fs-sm); }
+
+  .sr-findings dt { font-size: var(--fs-sm); text-wrap: pretty; }
+  .sr-findings dt strong { display: block; margin-bottom: var(--sp-1); color: var(--c-ink); font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+
+  /* The live screen between its notes. One column of notes on smaller screens. */
+  .sr-annotated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem) minmax(0, 1fr); gap: var(--sp-5) var(--sp-6); margin-top: var(--sp-6); }
+  .sr-annotated__screen { grid-column: 2; grid-row: 1; width: 100%; height: auto; border-radius: var(--radius-lg); }
+  .sr-annotated__notes { display: contents; }
+  .sr-annotated__notes { grid-row: 1; }
+  .sr-annotated__notes li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3); }
+  .sr-marker { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1; }
+  .sr-legend { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: var(--sp-2) var(--sp-5); font-size: var(--fs-sm); }
+  .sr-legend li { display: flex; align-items: center; gap: var(--sp-2); }
+  .sr-legend span { width: 0.625rem; height: 0.625rem; border-radius: var(--radius-pill); }
+
+  .sr-notes { display: grid; gap: var(--sp-5); align-content: center; }
+  .sr-notes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--sp-6); }
+
+  /* Three starts, one shared setup */
+  .sr-paths { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); gap: var(--sp-6); margin-top: var(--sp-6); padding: var(--sp-6); border: 1px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); }
+  .sr-paths__starts { display: grid; gap: var(--sp-5); }
+  .sr-paths__starts ol { display: flex; gap: var(--sp-5); margin-top: var(--sp-3); }
+  .sr-paths__starts li { position: relative; display: grid; flex: 1; place-items: center; padding: var(--sp-3); border: 1px solid var(--c-line-strong); border-radius: var(--radius-sm); color: var(--c-ink); font-size: var(--fs-sm); line-height: var(--lh-snug); text-align: center; }
+  .sr-paths__starts li::after { content: '→' / ''; position: absolute; left: 100%; width: var(--sp-5); color: var(--case-accent); text-align: center; }
+  .sr-paths__shared { padding: var(--sp-5); border-radius: var(--radius-md); background: var(--case-accent); color: var(--c-surface); }
+  .sr-paths__shared h3 { color: inherit; font-size: var(--fs-lead); font-weight: var(--fw-semibold); }
+  .sr-paths__shared ol { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); padding-left: 1.25em; list-style: decimal; }
+
+  /* Phones, on a tinted panel or straight on the page */
+  .sr-panel { padding: clamp(var(--sp-4), 3.5vw, var(--sp-7)); border-radius: var(--radius-md); background: var(--case-accent-soft); }
+  .sr-panel--grey { background: var(--c-card-grey); }
+  .sr-panel--white { border: 1px solid var(--c-line); background: var(--c-surface); }
+  .sr-phones { display: grid; gap: var(--sp-6); margin-top: var(--sp-6); }
+  .sr-phones--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sr-phones--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
+  .sr-phones--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sr-phones--home { grid-template-columns: repeat(3, minmax(0, 18.75rem)); justify-content: space-between; gap: var(--sp-7) var(--sp-6); }
+  .case-split .sr-phones { margin-top: 0; }
+  .sr-compare .sr-panel { padding: var(--sp-5); }
+  .sr-compare .sr-phones { gap: var(--sp-4); margin-top: var(--sp-4); }
+
+  .sr-modes figure > div { display: grid; gap: var(--sp-5); }
+  .sr-modes figcaption { margin-top: var(--sp-3); color: var(--case-ink); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+
+  .sr-beside { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: var(--sp-7); align-items: center; margin-top: var(--sp-6); }
+  .sr-beside .sr-phones { margin-top: 0; }
+  .sr-navbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7); margin-top: var(--sp-6); }
+  .sr-navbar :global(.case-fig) { margin-top: 0; }
+  .sr-navbar .sr-notes { gap: var(--sp-4); align-content: start; }
+
+  /* Rows of small screens. They scroll sideways on phones instead of shrinking. */
+  .sr-wall { margin-top: var(--sp-6); }
+  .sr-wall figcaption { margin-bottom: var(--sp-3); color: var(--case-meta); font-size: var(--fs-sm); }
+  .sr-wall__scroll { overflow-x: auto; }
+  .sr-wall img { width: 100%; min-width: 56rem; height: auto; }
+
+  .sr-layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-6); }
+  .sr-layers li { position: relative; }
+  .sr-layers li:not(:last-child)::after { content: '→' / ''; position: absolute; top: 50%; left: 100%; width: var(--sp-6); color: var(--case-accent); text-align: center; transform: translateY(-50%); }
+  .sr-layers h3 { color: var(--c-ink); font-size: var(--fs-lead); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+  .sr-layers .case-fact--accent h3 { color: inherit; }
+  .sr-layers p { margin-top: var(--sp-2); font-size: var(--fs-sm); text-wrap: pretty; }
+
+  .sr-tokens { gap: var(--sp-5) var(--sp-7); margin-top: var(--sp-5); }
+  .sr-table { width: 100%; margin-top: var(--sp-4); border-collapse: collapse; font-size: var(--fs-sm); line-height: var(--lh-snug); text-align: left; }
+  .sr-table th,
+  .sr-table td { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+  .sr-table thead th { color: var(--case-meta); font-weight: var(--fw-medium); }
+  .sr-table tbody th { color: var(--c-ink); font-weight: var(--fw-medium); }
+  .sr-table__to { color: var(--case-accent); }
+  .sr-swatch { display: block; width: 2.25rem; height: 1.25rem; border: 1px solid var(--c-line-strong); border-radius: var(--sp-1); }
+  .sr-rationale { table-layout: fixed; }
+  .sr-rationale th,
+  .sr-rationale td { padding-right: var(--sp-5); }
+
+  @media (min-width: 64.01rem) {
+    .sr-annotated { grid-template-rows: repeat(4, auto); align-content: center; }
+    .sr-annotated__screen { grid-row: 1 / span 4; }
+    .sr-annotated__notes li { grid-column: 1; align-self: center; }
+    .sr-annotated__notes li:nth-child(n + 5) { grid-column: 3; }
+    .sr-annotated__notes li:nth-child(4n + 1) { grid-row: 1; }
+    .sr-annotated__notes li:nth-child(4n + 2) { grid-row: 2; }
+    .sr-annotated__notes li:nth-child(4n + 3) { grid-row: 3; }
+    .sr-annotated__notes li:nth-child(4n) { grid-row: 4; }
   }
 
-  /* Top: metrics + context split */
-  .sr-top {
-    margin-top: 36px;
-    padding-bottom: 64px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-  .sr-metric-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  @media (min-width: 720px) {
-    .sr-metric-row {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-  }
-  .sr-metric {
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.1);
-    border-radius: 12px;
-    padding: 22px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
-  }
-  .sr-metric-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-dark);
-  }
-  .sr-metric-stat {
-    font-family: var(--font-heading);
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .sr-metric-body {
-    font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.4;
-    color: #5c6066;
-  }
-  .sr-context-split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 28px;
-    align-items: start;
-  }
-  @media (min-width: 900px) {
-    .sr-context-split {
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: stretch;
-    }
-  }
-  .sr-context-main .sec-heading {
-    margin-top: 14px;
-  }
-  .sr-context-main .sec-body {
-    margin-top: 16px;
-    max-width: none;
-  }
-  .sr-context-partner {
-    margin: 18px 0 0;
-    font-family: var(--font-heading);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--ink);
-  }
-  .sr-context-side {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .sr-po-card {
-    background: #f8f8f9;
-    border-radius: 12px;
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-  }
-  .sr-po-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-dark);
-  }
-  .sr-po-card p {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.55;
-    color: #5c6066;
+  @media (max-width: 64rem) {
+    .sr-annotated { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: center; }
+    .sr-annotated__screen { grid-column: 1; }
+    .sr-annotated__notes { display: grid; grid-column: 2; gap: var(--sp-4); }
+    .sr-paths,
+    .sr-beside,
+    .sr-compare { grid-template-columns: minmax(0, 1fr); }
+    .sr-paths__starts li:last-child::after { content: none; }
+    .sr-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sr-layers li::after { display: none; }
+    .sr-notes--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sr-tokens { grid-template-columns: minmax(0, 1fr); }
   }
 
-  /* Figma-export matte — matches Enterprise Permissions figure treatment */
-  .sr-deck {
-    margin-top: 22px;
-    background: #f5f5f5;
-    padding: 22px;
-  }
-  .sr-deck img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-  }
-  :global(.case-fig.sr-deck) {
-    background: #f5f5f5;
-    padding: 22px;
-  }
-  :global(.case-fig.sr-deck img) {
-    border: none;
-    border-radius: 0;
-    background: transparent;
-  }
-  :global(.case-fig.sr-deck figcaption) {
-    margin-top: 14px;
-    padding: 0 2px;
-  }
-  .sr-findings {
-    margin-top: 22px;
-  }
+  @media (max-width: 44rem) {
+    .sr-annotated { grid-template-columns: minmax(0, 1fr); }
+    .sr-annotated__screen { max-width: 18rem; margin-inline: auto; }
+    .sr-annotated__notes { grid-column: 1; grid-row: 2; }
+    .sr-timeline { grid-template-columns: minmax(0, 1fr); }
+    .sr-timeline__step { min-height: 0; }
+    .sr-paths { padding: var(--sp-4); }
+    .sr-paths__starts ol { flex-direction: column; }
+    .sr-paths__starts li::after { top: 100%; left: 0; width: 100%; height: var(--sp-5); line-height: var(--sp-5); content: '↓' / ''; }
+    .sr-paths__starts li:last-child::after { content: none; }
+    .sr-phones--4,
+    .sr-phones--home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); }
+    .sr-phones--3,
+    .sr-phones--2 { gap: var(--sp-3); }
+    .sr-modes { grid-template-columns: minmax(0, 1fr); }
+    .sr-modes figure > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+    .sr-layers { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+    .sr-navbar,
+    .sr-notes--4 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
 
-  .sr-home-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 22px;
-  }
-  .sr-home-step {
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.12);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-
-  .sr-phones {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-top: 22px;
-  }
-  .sr-phones--audit,
-  .sr-phones--lofi {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .sr-phone {
-    margin: 0;
-    position: relative;
-    background: #0B0718;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(123, 92, 248, 0.28);
-    box-shadow: 0 12px 28px rgba(8, 5, 42, 0.18);
-  }
-  .sr-phone img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .sr-phone--lofi {
-    background: #F5F6F7;
-    border-color: rgba(29, 42, 51, 0.12);
-    border-radius: 10px;
-    box-shadow: none;
-  }
-  .sr-phone--gallery,
-  .sr-phone--paywall {
-    aspect-ratio: 402 / 874;
-  }
-  .sr-gallery-track {
-    position: absolute;
-    inset: 0;
-  }
-  .sr-gallery-track img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transform: translateX(12%);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-  }
-  .sr-gallery-track img.is-active {
-    opacity: 1;
-    transform: translateX(0);
-    z-index: 1;
-  }
-  .sr-paywall-video {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 0;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sr-gallery-track img {
-      transition: none;
-      transform: none;
-    }
-    .sr-gallery-track img:not(.is-active) {
-      display: none;
-    }
-  }
-
-  .sr-compare {
-    display: grid;
-    gap: 18px;
-    margin-top: 22px;
-    justify-content: start;
-  }
-  .sr-compare--dirs {
-    grid-template-columns: repeat(3, minmax(0, 220px));
-  }
-  .sr-compare--learn {
-    grid-template-columns: repeat(3, minmax(0, 220px));
-  }
-  .sr-compare-cap {
-    margin: 10px 0 0;
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.45;
-    color: #5c6066;
-  }
-
-  .sr-rationale-table {
-    display: grid;
-    gap: 0;
-    margin-top: 22px;
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.1);
-    border-radius: 12px;
-    padding: 8px 16px;
-  }
-  .sr-rationale-head,
-  .sr-rationale-row {
-    display: grid;
-    grid-template-columns: 0.7fr 1.15fr 1.15fr 1.35fr 1.1fr;
-    gap: 12px;
-    padding: 12px 4px;
-    border-top: 1px solid rgba(29, 42, 51, 0.08);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.45;
-  }
-  .sr-rationale-head {
-    border-top: 0;
-    color: var(--muted-3);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-size: 10px;
-  }
-  .sr-rationale-area {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .sr-rationale-seen {
-    color: var(--muted-3);
-  }
-
-  /* Design system — foundations, tokens (Alias→Mapped→Components), screens */
-  .sr-token-layers {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 18px;
-  }
-  .sr-token-layer {
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.12);
-    border-radius: 12px;
-    padding: 16px 18px;
-  }
-  .sr-token-layer-num {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--accent-dark);
-  }
-  .sr-token-layer-name {
-    margin-top: 8px;
-    font-family: var(--font-heading);
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .sr-token-layer-body {
-    margin: 8px 0 0;
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.5;
-    color: #5c6066;
-  }
-  .sr-token-sub {
-    margin: 28px 0 0;
-    font-family: var(--font-heading);
-    font-size: 15px;
-    font-weight: 650;
-    color: var(--ink);
-  }
-  .sr-token-note {
-    margin: 6px 0 0;
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.5;
-    color: #5c6066;
-  }
-  .sr-surface-elements {
-    margin-top: 14px;
-    display: grid;
-    gap: 8px;
-  }
-  .sr-surface-head,
-  .sr-surface-el {
-    display: grid;
-    grid-template-columns: 1.4fr 48px 48px 1.4fr;
-    gap: 12px;
-    align-items: center;
-    padding: 10px 14px;
-  }
-  .sr-surface-head {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted-3);
-    padding-bottom: 2px;
-  }
-  .sr-surface-el {
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.1);
-    border-radius: 10px;
-  }
-  .sr-surface-name {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .sr-surface-swatch {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    border: 1px solid rgba(29, 42, 51, 0.1);
-    justify-self: center;
-  }
-  .sr-surface-swatch.has-border {
-    border-color: rgba(29, 42, 51, 0.18);
-  }
-  .sr-surface-use {
-    font-family: var(--font-body);
-    font-size: 13px;
-    color: #5c6066;
-  }
-  .sr-mapped-grid {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .sr-mapped {
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.1);
-    border-radius: 10px;
-    padding: 14px 16px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 6px 8px;
-    align-items: center;
-  }
-  .sr-mapped-name,
-  .sr-mapped-alias {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .sr-mapped-arrow {
-    color: var(--muted-3);
-    font-size: 12px;
-  }
-  .sr-mapped-note {
-    grid-column: 1 / -1;
-    font-family: var(--font-body);
-    font-size: 13px;
-    color: #5c6066;
-  }
-  .sr-comp-examples {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-  .sr-comp-ex {
-    background: #fff;
-    border: 1px solid rgba(29, 42, 51, 0.1);
-    border-radius: 12px;
-    padding: 14px 16px 16px;
-  }
-  .sr-comp-ex-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--muted-3);
-    margin-bottom: 12px;
-  }
-  .sr-comp-ex-live {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px;
-    border-radius: 10px;
-    background: #F5F5F9;
-  }
-  .sr-ex-btn {
-    appearance: none;
-    border: 0;
-    border-radius: 14px;
-    min-height: 48px;
-    padding: 0 18px;
-    font-family: var(--font-body);
-    font-size: 17px;
-    font-weight: 600;
-    background: #6444D5;
-    color: #fff;
-    cursor: default;
-  }
-  .sr-ex-btn.is-secondary {
-    background: #E4E3FF;
-    color: #37217E;
-  }
-  .sr-ex-card {
-    background: #fff;
-    border-radius: 14px;
-    padding: 14px 16px;
-    border: 1px solid rgba(29, 42, 51, 0.08);
-  }
-  .sr-ex-chip {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #E4E3FF;
-    color: #5032B1;
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .sr-ex-card-title {
-    margin-top: 10px;
-    font-family: var(--font-heading);
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .sr-ex-card-body {
-    margin: 6px 0 0;
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.45;
-    color: #5c6066;
-  }
-  .sr-ex-tabs {
-    display: flex;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 8px 6px;
-    background: #fff;
-    border-radius: 14px;
-  }
-  .sr-ex-tabs span {
-    flex: 1;
-    text-align: center;
-    font-family: var(--font-body);
-    font-size: 11px;
-    color: #5c6066;
-    padding: 10px 4px;
-    border-radius: 999px;
-  }
-  .sr-ex-tabs span.is-active {
-    background: #E4E3FF;
-    color: #37217E;
-    font-weight: 600;
-  }
-  .sr-phones--modes {
-    grid-template-columns: repeat(2, minmax(0, 280px));
-    justify-content: start;
-  }
-  .sr-phones--core {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .sr-phone--system {
-    background: #F5F5F9;
-    border-color: rgba(29, 42, 51, 0.12);
-    box-shadow: 0 10px 24px rgba(29, 42, 51, 0.08);
-  }
-  .sr-phone--system figcaption {
-    margin: 0;
-    padding: 10px 12px 12px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.03em;
-    color: #5c6066;
-    background: #fff;
-    border-top: 1px solid rgba(29, 42, 51, 0.08);
-  }
-  /* Impact / takeaways */
-  .sr-impact .sec-heading {
-    margin-top: 14px;
-  }
-  .sr-impact .sec-body {
-    margin-top: 14px;
-  }
-  .sr-impact-stats {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    margin-top: 32px;
-    padding: 22px 0;
-    border-top: 1px solid rgba(29, 42, 51, 0.12);
-    border-bottom: 1px solid rgba(29, 42, 51, 0.12);
-  }
-  @media (min-width: 720px) {
-    .sr-impact-stats {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      padding: 26px 0;
-    }
-    .sr-impact-stat:not(:last-child) {
-      border-right: 1px solid rgba(29, 42, 51, 0.1);
-      padding-right: 28px;
-    }
-  }
-  .sr-impact-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .sr-impact-stat-num {
-    font-family: var(--font-heading);
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .sr-impact-stat-label {
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.45;
-    color: #5c6066;
-  }
-  .sr-takeaways-label {
-    margin: 36px 0 0;
-    font-family: var(--font-heading);
-    font-size: 15px;
-    font-weight: 650;
-    color: var(--ink);
-  }
-  :global(.sr-learnings .case-factor-num) {
-    color: var(--accent-dark);
-  }
-  .sr-learnings {
-    margin-top: 8px;
-  }
-
-  @media (max-width: 900px) {
-    .sr-phones,
-    .sr-phones--audit {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .sr-phones--lofi {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .sr-home-steps {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .sr-token-layers,
-    .sr-mapped-grid,
-    .sr-comp-examples {
-      grid-template-columns: 1fr;
-    }
-    .sr-phones--modes,
-    .sr-phones--core {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .sr-surface-head {
-      display: none;
-    }
-    .sr-surface-el {
-      grid-template-columns: auto auto 1fr;
-      gap: 10px 12px;
-    }
-    .sr-surface-name {
-      grid-column: 1 / -1;
-    }
-    .sr-surface-swatch {
-      justify-self: start;
-    }
-    .sr-rationale-head {
-      display: none;
-    }
-    .sr-rationale-row {
-      grid-template-columns: 1fr;
-      gap: 6px;
-      padding: 14px 0;
-    }
-    .sr-rationale-row span::before {
-      content: attr(data-label);
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted-3);
-      margin-bottom: 2px;
-    }
-  }
-  @media (max-width: 760px) {
-    :global(.case-title) {
-      font-size: 34px;
-      letter-spacing: -0.8px;
-    }
-    :global(.sec-heading) {
-      font-size: 26px;
-    }
-    :global(.case-intro),
-    :global(.sec-body) {
-      font-size: 16px;
-    }
-  }
-  @media (max-width: 560px) {
-    .sr-compare--dirs,
-    .sr-compare--learn {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    /* Each row becomes a small block, with the column names inside it. */
+    .sr-rationale,
+    .sr-rationale tbody,
+    .sr-rationale tr,
+    .sr-rationale th,
+    .sr-rationale td { display: block; }
+    .sr-rationale thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sr-rationale tr { padding-block: var(--sp-4); border-top: 1px solid var(--c-line); }
+    .sr-rationale th,
+    .sr-rationale td { padding: 0; border: 0; }
+    .sr-rationale td { margin-top: var(--sp-2); }
+    .sr-rationale td::before { content: attr(data-label) ': '; color: var(--c-ink); font-weight: var(--fw-semibold); }
   }
 </style>
