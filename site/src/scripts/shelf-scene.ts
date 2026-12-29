@@ -813,17 +813,33 @@ export async function createShelf(opts: ShelfOptions) {
   resize();
 
   let picks = 0;
-  /** The third pick, then every sixth after that, sends the walker around. */
+  /** The first pick, then every fifth after that, sends Elli around once the books have settled. */
   const countPick = () => {
     picks += 1;
-    if (picks % 6 === 3) window.setTimeout(startWalk, 1300);
+    if (picks % 5 === 1) window.setTimeout(startWalk, 1300);
   };
   const wiggle = () =>
     tween('plant', 700, (t) => {
       leaves.rotation.z = Math.sin(t * Math.PI * 5) * 0.16 * (1 - t);
       leaves.rotation.x = Math.sin(t * Math.PI * 4) * 0.08 * (1 - t);
     });
-  let idlePeek = 0;
+  // Leave the page still for 5 seconds with the shelf in view and Elli walks by. The next
+  // quiet spell gets a peek from Lilly. Then they leave you alone to read.
+  const IDLE = 5000;
+  let idleTimer = 0;
+  let idleTurns = 0;
+  const waitForIdle = () => {
+    window.clearTimeout(idleTimer);
+    if (!visible || reduced || idleTurns > 1) return;
+    idleTimer = window.setTimeout(() => {
+      if (walk.on || peek.amount > 0.02) return waitForIdle();
+      if (idleTurns++ === 0) startWalk();
+      else showPeeker(3000);
+      waitForIdle();
+    }, IDLE);
+  };
+  for (const type of ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchmove'])
+    window.addEventListener(type, waitForIdle, { passive: true });
 
   return {
     pickBook(i: number) {
@@ -924,13 +940,7 @@ export async function createShelf(opts: ShelfOptions) {
     },
     setVisible(on: boolean) {
       visible = on;
-      // Look at the shelf a while without touching it and one cat has a quick look back.
-      window.clearTimeout(idlePeek);
-      if (on && !reduced)
-        idlePeek = window.setTimeout(() => {
-          if (!picks && !playing) showPeeker(3000);
-          idlePeek = -1;
-        }, 6000);
+      waitForIdle();
       if (on) wake();
       else {
         cancelAnimationFrame(frame);

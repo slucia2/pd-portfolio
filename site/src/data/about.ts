@@ -52,7 +52,7 @@ export const aboutPage = {
   offClock: {
     label: 'Bookshelf and record player',
     /** Shown on hover or tap. Left blank, no name shows. */
-    cats: { orange: '', black: '' },
+    cats: { orange: 'Lilly', black: 'Elli' },
     plant: 'Shake the succulent',
     record: { label: 'Now spinning', play: 'Play', pause: 'Pause' },
     shelf: { label: 'On the shelf' },
