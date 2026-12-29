@@ -2,6 +2,12 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## MyIntake on the new case study layout (Dec 29, 2026)
+
+- Rebuilt on `Case.astro` in the app's own green (`--c-card-green`) and cut to the main pieces: interview findings, requirements, what got cut, the four key screens, the AI build and the result.
+- Removed: market research cards, the study list, jobs to be done, the feature map, the journey steps, both videos and the embedded live pages. The old page is on the `v1-live` branch.
+- The $3.5B and 1.5M stats are gone. They were credited to a 2005 paper that doesn't look like their source.
+
 ## Fix: page load in Safari and on iPhone (Dec 25, 2026)
 
 - In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.

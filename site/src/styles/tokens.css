@@ -24,6 +24,7 @@
   --c-card-magenta: #c41870;  /* T-Mobile, Enterprise Permissions */
   --c-card-charcoal: #46546a; /* T-Mobile, Site Architecture (slate) */
   --c-card-indigo: #5241b8;   /* ScamRanger */
+  --c-card-green: #0f6e56;    /* MyIntake, the app's own green */
 
   /* Color: quiet surfaces */
   --c-card-grey: #eceeec;   /* build cards */
