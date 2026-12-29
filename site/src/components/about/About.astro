@@ -1,18 +1,21 @@
 ---
-/** About page composition: bio left, record player and bookshelf right (stacked on small screens). Content in src/data/about.ts. */
+/** About page composition: title across the top, bio left, 3D shelf right (stacked on small screens). Content in src/data/about.ts. */
 import '../../styles/home.css'; // Contact styles, shared with the home page
 import AboutHeader from './AboutHeader.astro';
-import RecordPlayer from './RecordPlayer.astro';
-import Bookshelf from './Bookshelf.astro';
+import Shelf from './Shelf.astro';
 import Contact from '../home/Contact.astro';
+import { aboutPage } from '../../data/about';
 ---
 <main id="main" class="about-page">
-  <div class="about-page__split">
+  <div class="about-page__top">
     <AboutHeader />
-    <aside class="about-page__things" aria-label="Off the clock">
-      <RecordPlayer />
-      <Bookshelf />
-    </aside>
+    <div class="about-page__split">
+      <div class="about-page__bio">
+        <p class="about-page__lead">{aboutPage.lead}</p>
+        {aboutPage.bio.map((p) => <p>{p}</p>)}
+      </div>
+      <Shelf />
+    </div>
   </div>
   <div class="about-page__contact">
     <Contact />
@@ -28,22 +31,47 @@ import Contact from '../home/Contact.astro';
     padding: var(--sp-8) var(--gutter) var(--section-gap);
   }
 
-  .about-page__split {
+  .about-page__top {
     display: grid;
-    gap: var(--sp-8);
+    gap: clamp(var(--sp-6), 4vw, var(--sp-8));
   }
 
-  .about-page__things {
+  .about-page__split {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-7);
+  }
+
+  .about-page__bio {
+    display: grid;
     align-content: start;
+    gap: var(--sp-5);
+    max-width: var(--measure-bio);
+    color: var(--c-ink-3);
+    font-size: var(--fs-read);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+
+  .about-page__lead {
+    color: var(--c-ink-2);
+    font-weight: var(--fw-semibold);
+  }
+
+  .about-page__split :global(.shelf) {
+    width: 100%;
+    max-width: var(--measure-bio);
   }
 
   @media (min-width: 60rem) {
     .about-page__split {
-      grid-template-columns: minmax(0, var(--measure-bio)) minmax(0, 1fr);
-      justify-content: space-between;
-      column-gap: var(--sp-9);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      column-gap: clamp(var(--sp-7), 5vw, var(--sp-8));
+      align-items: start;
+    }
+
+    .about-page__split :global(.shelf) {
+      max-width: none;
     }
   }
 </style>

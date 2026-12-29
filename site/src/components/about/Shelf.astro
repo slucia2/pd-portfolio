@@ -1,0 +1,391 @@
+---
+/**
+ * The 3D shelf: pick a book to see its cover, pick a record to put it on, drag to look around.
+ * The buttons are real buttons laid over the drawing, so keyboard and screen readers get
+ * everything. The 3D scene (src/scripts/shelf-scene.ts) loads when the shelf comes near the
+ * screen. Until then, or without WebGL, a still picture of the same scene stands in and the
+ * buttons and music still work.
+ */
+import { shelf, albums, defaultBook, aboutPage } from '../../data/about';
+const t = aboutPage.offClock;
+const books = shelf.map(({ title, author, tone, h }) => ({ title, author, tone, h }));
+const tracks = albums.map(({ title, artist, tone, audioSrc }) => ({ title, artist, tone, audioSrc }));
+// Where things sit in the still picture, in % of the stage: left, top, width, height.
+// The scene takes over as soon as it draws. After changing the scene, copy
+// these from the live buttons and retake the picture.
+const rest: Record<string, number[]> = {
+  'deck': [9.4, 27.5, 42.8, 20.2],
+  'album-0': [61, 8.6, 22.9, 29.5],
+  'album-1': [60, 54, 22.2, 29],
+  'album-2': [67.6, 51.1, 21.5, 28.2],
+  'book-0': [37.2, 48.5, 20.2, 36.7],
+  'book-1': [15.7, 58.5, 8.5, 29.5],
+  'book-2': [23.2, 53.7, 7.8, 33.6],
+  'book-3': [30.5, 56, 8.2, 30.7],
+};
+const at = (key: string) => {
+  const b = rest[key];
+  return b ? `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%` : undefined;
+};
+---
+<figure class="shelf" data-shelf data-books={JSON.stringify(books)} data-tracks={JSON.stringify(tracks)} data-book={defaultBook}>
+  <div class="shelf__stage" data-shelf-stage role="group" aria-label={t.label}>
+    <img class="shelf__still" src="/images/about/shelf.webp" width="1200" height="960" alt="" draggable="false" />
+    <canvas class="shelf__canvas" data-shelf-canvas aria-hidden="true"></canvas>
+    <button class="shelf__hit" type="button" data-hit="deck" tabindex="-1" aria-hidden="true" style={at('deck')}></button>
+    {
+      albums.map((a, i) => (
+        <button class="shelf__hit" type="button" data-hit={`album-${i}`} aria-pressed={i === 0 ? 'true' : 'false'} style={at(`album-${i}`)}>
+          <span class="visually-hidden">Record: {a.title} by {a.artist}</span>
+        </button>
+      ))
+    }
+    {
+      shelf.map((b, i) => (
+        <button class="shelf__hit" type="button" data-hit={`book-${i}`} aria-pressed={i === defaultBook ? 'true' : 'false'} style={at(`book-${i}`)}>
+          <span class="visually-hidden">Book: {b.title} by {b.author}. {b.note}</span>
+        </button>
+      ))
+    }
+  </div>
+  <figcaption class="shelf__meta">
+    <p class="shelf__hint">{t.hint}</p>
+    <div class="shelf__col">
+      <p class="shelf__label label">{t.shelf.label}</p>
+      <div class="shelf__stack">
+        {
+          shelf.map((b, i) => (
+            <div class="shelf__item" data-caption={`book-${i}`} data-on={i === defaultBook ? '' : undefined}>
+              <p class="shelf__title">{b.title}</p>
+              <p class="shelf__by">{b.author}</p>
+              <p class="shelf__note">{b.note}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="shelf__col">
+      <p class="shelf__label label">{t.record.label}</p>
+      <div class="shelf__stack">
+        {
+          albums.map((a, i) => (
+            <div class="shelf__item" data-caption={`album-${i}`} data-on={i === 0 ? '' : undefined}>
+              <p class="shelf__title">{a.title}</p>
+              <p class="shelf__by">{a.artist} · {a.kind}</p>
+            </div>
+          ))
+        }
+      </div>
+      <button class="shelf__play" type="button" data-shelf-play data-play={t.record.play} data-pause={t.record.pause}>
+        <svg class="shelf__icon shelf__icon--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7.5-4.5Z" /></svg>
+        <svg class="shelf__icon shelf__icon--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" /></svg>
+        <span data-shelf-play-text>{t.record.play}</span>
+      </button>
+    </div>
+  </figcaption>
+  <audio data-shelf-audio preload="none" src={albums[0].audioSrc}></audio>
+</figure>
+
+<script>
+  import type { Album, Book, Box } from '../../scripts/shelf-scene';
+  type Track = Album & { audioSrc: string };
+  type SceneApi = Awaited<ReturnType<(typeof import('../../scripts/shelf-scene'))['createShelf']>>;
+
+  document.querySelectorAll<HTMLElement>('[data-shelf]').forEach((root) => {
+    const books: Book[] = JSON.parse(root.dataset.books || '[]');
+    const tracks: Track[] = JSON.parse(root.dataset.tracks || '[]');
+    const stage = root.querySelector<HTMLElement>('[data-shelf-stage]');
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-shelf-canvas]');
+    const play = root.querySelector<HTMLButtonElement>('[data-shelf-play]');
+    const playText = root.querySelector<HTMLElement>('[data-shelf-play-text]');
+    const audio = root.querySelector<HTMLAudioElement>('[data-shelf-audio]');
+    if (!stage || !canvas || !play || !playText || !audio) return;
+    const hits = new Map([...root.querySelectorAll<HTMLButtonElement>('[data-hit]')].map((b) => [b.dataset.hit!, b]));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scene: SceneApi | null = null;
+    let book = Number(root.dataset.book) || 0;
+    let album = 0;
+    audio.volume = 0.4;
+
+    const mark = (kind: string, picked: number) => {
+      hits.forEach((b, name) => {
+        if (name.startsWith(kind)) b.setAttribute('aria-pressed', String(name === `${kind}-${picked}`));
+      });
+      root.querySelectorAll<HTMLElement>(`[data-caption^="${kind}-"]`).forEach((el) => {
+        el.toggleAttribute('data-on', el.dataset.caption === `${kind}-${picked}`);
+      });
+    };
+    const pickBook = (i: number) => {
+      book = i;
+      mark('book', i);
+      scene?.pickBook(i);
+    };
+    const pickAlbum = (i: number) => {
+      if (i === album) return;
+      const wasPlaying = !audio.paused;
+      album = i;
+      mark('album', i);
+      scene?.pickAlbum(i);
+      audio.src = tracks[i].audioSrc;
+      // Keep the music going if it was already playing.
+      if (wasPlaying) audio.play().catch(() => setPlaying(false));
+      else setPlaying(false);
+    };
+    const setPlaying = (on: boolean) => {
+      root.classList.toggle('is-playing', on);
+      playText.textContent = on ? play.dataset.pause! : play.dataset.play!;
+      scene?.setPlaying(on);
+    };
+    const toggle = () => {
+      if (audio.paused) audio.play().catch(() => setPlaying(false));
+      else audio.pause();
+    };
+    play.addEventListener('click', toggle);
+    audio.addEventListener('play', () => setPlaying(true));
+    audio.addEventListener('ended', () => setPlaying(false));
+    // Changing records also fires pause; only believe it if the audio really stopped.
+    audio.addEventListener('pause', () => audio.paused && setPlaying(false));
+
+    // Drag anywhere on the shelf to look around. A drag never counts as a click.
+    let from: { x: number; y: number } | null = null;
+    let dragged = false;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      from = { x: e.clientX, y: e.clientY };
+      dragged = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!from) return;
+      const dx = e.clientX - from.x;
+      const dy = e.clientY - from.y;
+      if (!dragged && Math.hypot(dx, dy) < 6) return;
+      if (!dragged) root.classList.add('is-dragging');
+      dragged = true;
+      const w = stage.clientWidth;
+      // On touch, up and down still scrolls the page.
+      scene?.dragBy(dx / w, e.pointerType === 'touch' ? 0 : dy / w);
+      from = { x: e.clientX, y: e.clientY };
+    });
+    const drop = () => {
+      from = null;
+      root.classList.remove('is-dragging');
+    };
+    window.addEventListener('pointerup', drop);
+    window.addEventListener('pointercancel', drop);
+    stage.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || from) return;
+      const r = stage.getBoundingClientRect();
+      scene?.lean(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+    });
+    stage.addEventListener('pointerleave', () => scene?.lean(0, 0));
+
+    hits.forEach((b, name) => {
+      const [kind, n] = name.split('-');
+      b.addEventListener('click', (e) => {
+        if (dragged && e.detail) return;
+        if (kind === 'deck') toggle();
+        else if (kind === 'book') pickBook(Number(n));
+        // The record that's already on: move to the next one.
+        else pickAlbum(Number(n) === album && e.detail ? (album + 1) % tracks.length : Number(n));
+      });
+      b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && scene?.hover(name));
+      b.addEventListener('pointerleave', () => scene?.hover(''));
+      b.addEventListener('focus', () => b.matches(':focus-visible') && scene?.hover(name));
+      b.addEventListener('blur', () => scene?.hover(''));
+    });
+
+    const onLayout = (boxes: Record<string, Box>) => {
+      for (const [name, b] of Object.entries(boxes)) {
+        const el = hits.get(name);
+        if (!el) continue;
+        el.style.left = `${(b.x * 100).toFixed(2)}%`;
+        el.style.top = `${(b.y * 100).toFixed(2)}%`;
+        el.style.width = `${(b.w * 100).toFixed(2)}%`;
+        el.style.height = `${(b.h * 100).toFixed(2)}%`;
+      }
+    };
+
+    const start = async () => {
+      // Safari can run scripts before the CSS is in, and the scene reads its colors from it.
+      if (document.readyState !== 'complete') await new Promise((done) => window.addEventListener('load', done, { once: true }));
+      const { createShelf } = await import('../../scripts/shelf-scene');
+      const made = await createShelf({ canvas, books, albums: tracks, book, album, playing: !audio.paused, reduced, onLayout });
+      scene = made;
+      // Catch up with anything picked while it was loading.
+      made.pickBook(book);
+      made.pickAlbum(album);
+      made.setPlaying(!audio.paused);
+      root.classList.add('is-live');
+      canvas.addEventListener('webglcontextlost', () => root.classList.remove('is-live'));
+      canvas.addEventListener('webglcontextrestored', () => root.classList.add('is-live'));
+      new IntersectionObserver(([e]) => made.setVisible(e.isIntersecting)).observe(stage);
+    };
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        start().catch(() => {}); // no WebGL: the still picture stays
+      },
+      { rootMargin: '400px' },
+    );
+    near.observe(stage);
+  });
+</script>
+
+<style>
+  .shelf {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .shelf__stage {
+    position: relative;
+    aspect-ratio: 10 / 8;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+
+  .is-dragging .shelf__stage,
+  .is-dragging .shelf__hit {
+    cursor: grabbing;
+  }
+
+  .shelf__still,
+  .shelf__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .shelf__canvas {
+    opacity: 0;
+  }
+
+  .is-live .shelf__canvas {
+    opacity: 1;
+  }
+
+  .is-live .shelf__still {
+    visibility: hidden;
+  }
+
+  .shelf__hit {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius-sm) / 2);
+    background: none;
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Keep the ring on top of the neighbors. */
+  .shelf__hit:focus-visible {
+    z-index: 2;
+    outline-offset: calc(var(--sp-1) / 2);
+    border-radius: calc(var(--radius-sm) / 2);
+  }
+
+  .shelf__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+  }
+
+  .shelf__hint {
+    grid-column: 1 / -1;
+    color: var(--c-ink-3);
+    font-size: var(--fs-xs);
+    text-align: center;
+  }
+
+  .shelf__col {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--sp-2);
+    min-width: 0;
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .shelf__label {
+    color: var(--c-ink-3);
+  }
+
+  /* Every caption shares one cell, so picking something never moves the page. */
+  .shelf__stack {
+    display: grid;
+  }
+
+  .shelf__item {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .shelf__item[data-on] {
+    visibility: visible;
+  }
+
+  .shelf__title {
+    color: var(--c-ink);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    text-wrap: balance;
+  }
+
+  .shelf__by {
+    margin-top: var(--sp-1);
+    color: var(--c-ink-3);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+  }
+
+  .shelf__note {
+    margin-top: var(--sp-2);
+    color: var(--c-ink-2);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-intro);
+    text-wrap: pretty;
+  }
+
+  .shelf__play {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-1);
+    padding: var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-3);
+    border: 1px solid var(--c-ink-3);
+    border-radius: var(--radius-pill);
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .shelf__play:hover {
+    border-color: var(--c-ink);
+  }
+
+  .shelf__icon {
+    width: var(--sp-4);
+    height: var(--sp-4);
+    fill: currentColor;
+  }
+
+  .shelf__icon--pause,
+  .is-playing .shelf__icon--play {
+    display: none;
+  }
+
+  .is-playing .shelf__icon--pause {
+    display: block;
+  }
+</style>
