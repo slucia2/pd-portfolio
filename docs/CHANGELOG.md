@@ -2,16 +2,6 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
-## Fix: page load in Safari and on iPhone (Dec 25, 2026)
-
-- In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.
-- The star scales with the screen: about 55px on an iPhone, 72px from tablet up. Same timing and motion as desktop.
-
-## Copy email (Dec 29, 2026)
-
-- The email row in the "Let's work together" menu and the contact button now copy the address and say so, instead of opening a mail app. If the browser blocks copying, they open an email like before.
-- One component does both: `site/src/components/ui/CopyEmail.astro`.
-
 ## MyIntake on the new case study layout (Dec 29, 2026)
 
 - Rebuilt on `Case.astro` in the app's own green (`--c-card-green`) and cut down: interview findings and what each led to, requirements, what got cut, the visit journey, key screens, the AI build and the result.
@@ -30,6 +20,16 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 - Home card: new title, blue, and 7.85M pageviews (was 7M).
 - New `tint` tone in `CaseSection.astro`, a light wash of the page color.
 - The old page and its images are on the `v1-live` branch.
+
+## Copy email (Dec 29, 2026)
+
+- The email row in the "Let's work together" menu and the contact button now copy the address and say so, instead of opening a mail app. If the browser blocks copying, they open an email like before.
+- One component does both: `site/src/components/ui/CopyEmail.astro`.
+
+## Fix: page load in Safari and on iPhone (Dec 25, 2026)
+
+- In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.
+- The star scales with the screen: about 55px on an iPhone, 72px from tablet up. Same timing and motion as desktop.
 
 ## Favicon fallbacks (Dec 25, 2026)
 
