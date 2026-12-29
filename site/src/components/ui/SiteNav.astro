@@ -1,0 +1,196 @@
+---
+/**
+ * The site nav: logo and the "Let's work together" menu. Every page uses it.
+ * It sets its own type and focus styles, so it looks the same on the older case
+ * studies (Base.astro), which don't load base.css.
+ * Pages need `id="main"` on their main element for the skip link.
+ */
+import '@fontsource-variable/inter';
+import '../../styles/tokens.css';
+import '../../styles/a11y.css';
+import Logo from './Logo.astro';
+import { navCta, contact } from '../../data/home';
+import { resumeHref } from '../../data/resume';
+
+const resume = resumeHref();
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="site-nav__home" href="/" aria-label="Sam Lucia, home">
+    <Logo label="" />
+  </a>
+
+  <div class="menu">
+    <button class="menu__button" type="button" aria-expanded="false" aria-controls="work-menu">
+      {navCta.label}
+      <svg class="menu__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <ul class="menu__list" id="work-menu" hidden>
+      <li>
+        <a href={`mailto:${contact.email}`}>
+          <span class="menu__label">Email</span>
+          <span class="menu__detail">{contact.email}</span>
+        </a>
+      </li>
+      {
+        resume && (
+          <li>
+            <a href={resume} target="_blank" rel="noopener noreferrer">
+              <span class="menu__label">Resume</span>
+              <span class="menu__detail">PDF</span>
+            </a>
+          </li>
+        )
+      }
+      {
+        contact.links.map((l) => (
+          <li>
+            <a href={l.href} target="_blank" rel="noopener noreferrer">
+              <span class="menu__label">{l.label}</span>
+              <span class="menu__detail" aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  // "Let's work together" menu: disclosure button with Escape and outside-click to close.
+  const button = document.querySelector<HTMLButtonElement>('.menu__button');
+  const list = document.getElementById('work-menu');
+  if (button && list) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      list.hidden = !open;
+    };
+    button.addEventListener('click', () => setOpen(list.hidden));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !list.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!list.hidden && !(e.target as Element).closest('.menu')) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-nav {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--sp-5) var(--gutter);
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    line-height: var(--lh-body);
+  }
+
+  .site-nav :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 3px;
+  }
+
+  .site-nav__home {
+    display: inline-flex;
+    padding: var(--sp-1) 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .site-nav__home :global(.logo) {
+    height: 2rem;
+  }
+
+  /* Menu */
+  .menu {
+    position: relative;
+  }
+
+  .menu__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+    border: 1px solid var(--c-line-strong);
+    border-radius: 999px;
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .menu__button:hover,
+  .menu__button[aria-expanded='true'] {
+    border-color: var(--c-brand);
+  }
+
+  .menu__chev {
+    width: 0.75rem;
+    height: 0.75rem;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .menu__button[aria-expanded='true'] .menu__chev {
+    transform: rotate(180deg);
+  }
+
+  .menu__list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + var(--sp-2));
+    min-width: 17rem;
+    margin: 0;
+    list-style: none;
+    padding: var(--sp-2);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-md);
+    background: var(--c-surface);
+    box-shadow: 0 16px 40px -16px rgb(26 31 34 / 0.3);
+  }
+
+  .menu__list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-sm);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+
+  .menu__list a:hover {
+    background: var(--c-brand-soft);
+  }
+
+  .menu__label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+
+  .menu__detail {
+    color: var(--c-ink-3);
+    font-size: var(--fs-xs);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu__button,
+    .menu__chev {
+      transition: none;
+    }
+  }
+</style>

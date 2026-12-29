@@ -1,17 +1,16 @@
 ---
 /**
  * New base layout. Shared by the redesigned home and, later, case studies.
- * Includes the logo nav, the "Let's work together" menu, and the once-per-visit intro.
+ * Includes the shared nav (SiteNav), the footer, and the once-per-visit intro.
  */
-import fs from 'node:fs';
-import path from 'node:path';
 import '@fontsource-variable/inter';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import ShareMeta from '../components/ui/ShareMeta.astro';
 import '../styles/reveal.css';
-import Logo from '../components/ui/Logo.astro';
-import { site, navCta, contact } from '../data/home';
+import SiteNav from '../components/ui/SiteNav.astro';
+import { site, contact } from '../data/home';
+import { resumeHref } from '../data/resume';
 import devOptionsCss from '../styles/dev-options.css?raw';
 
 interface Props {
@@ -24,8 +23,7 @@ interface Props {
 const { title = site.title, description = site.description, intro = false } = Astro.props;
 const year = new Date().getFullYear();
 const dev = import.meta.env.DEV;
-// Resume appears in the menu once the PDF is in site/public/.
-const resume = navCta.resume && fs.existsSync(path.join(process.cwd(), 'public', navCta.resume)) ? navCta.resume : null;
+const resume = resumeHref();
 const STAR =
   'M54.8377 0.0148326C71.7269 -0.611167 70.9271 18.7248 80.9579 30.1515C89.3159 39.6635 109.924 42.1055 113.237 51.9922C119.202 69.8202 91.8619 71.9255 82.1177 81.9595C71.8535 92.5262 73.8863 108.388 59.0166 113.272C40.6344 113.572 42.4806 90.9608 30.1037 80.1868C21.7657 72.9248 3.05695 70.3728 0.377609 60.1415C-3.36814 41.8122 21.739 42.2528 32.1032 31.0282C41.8941 20.4262 41.1677 4.0815 54.8377 0.0148326Z';
 ---
@@ -79,48 +77,7 @@ const STAR =
       )
     }
 
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-nav">
-      <a class="site-nav__home" href="/" aria-label="Sam Lucia, home">
-        <Logo label="" />
-      </a>
-
-      <div class="menu">
-        <button class="menu__button" type="button" aria-expanded="false" aria-controls="work-menu">
-          {navCta.label}
-          <svg class="menu__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </button>
-        <ul class="menu__list" id="work-menu" hidden>
-          <li>
-            <a href={`mailto:${contact.email}`}>
-              <span class="menu__label">Email</span>
-              <span class="menu__detail">{contact.email}</span>
-            </a>
-          </li>
-          {
-            resume && (
-              <li>
-                <a href={resume} target="_blank" rel="noopener noreferrer">
-                  <span class="menu__label">Resume</span>
-                  <span class="menu__detail">PDF</span>
-                </a>
-              </li>
-            )
-          }
-          {
-            contact.links.map((l) => (
-              <li>
-                <a href={l.href} target="_blank" rel="noopener noreferrer">
-                  <span class="menu__label">{l.label}</span>
-                  <span class="menu__detail" aria-hidden="true">↗</span>
-                  <span class="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </header>
+    <SiteNav />
 
     <slot />
 
@@ -200,26 +157,6 @@ const STAR =
     }
 
     <script>
-      // "Let's work together" menu: disclosure button with Escape and outside-click to close.
-      const button = document.querySelector<HTMLButtonElement>('.menu__button');
-      const list = document.getElementById('work-menu');
-      if (button && list) {
-        const setOpen = (open: boolean) => {
-          button.setAttribute('aria-expanded', String(open));
-          list.hidden = !open;
-        };
-        button.addEventListener('click', () => setOpen(list.hidden));
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !list.hidden) {
-            setOpen(false);
-            button.focus();
-          }
-        });
-        document.addEventListener('click', (e) => {
-          if (!list.hidden && !(e.target as Element).closest('.menu')) setOpen(false);
-        });
-      }
-
       // Intro. Modeled on drewhansen.design, but quicker, and the star lands before anything
       // on the page shows (Sam's call):
       //   0.00s  star spins in
@@ -415,102 +352,6 @@ const STAR =
 </html>
 
 <style>
-  .site-nav {
-    position: relative;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-4);
-    max-width: calc(var(--page-max) + 2 * var(--gutter));
-    margin: 0 auto;
-    padding: var(--sp-5) var(--gutter);
-  }
-
-  .site-nav__home {
-    display: inline-flex;
-    padding: var(--sp-1) 0;
-    border-radius: var(--radius-sm);
-  }
-
-  .site-nav__home :global(.logo) {
-    height: 2rem;
-  }
-
-  /* Menu */
-  .menu {
-    position: relative;
-  }
-
-  .menu__button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
-    border: 1px solid var(--c-line-strong);
-    border-radius: 999px;
-    background: var(--c-surface);
-    color: var(--c-ink);
-    font: inherit;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-medium);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: border-color var(--dur) var(--ease);
-  }
-
-  .menu__button:hover,
-  .menu__button[aria-expanded='true'] {
-    border-color: var(--c-brand);
-  }
-
-  .menu__chev {
-    width: 0.75rem;
-    height: 0.75rem;
-    transition: transform var(--dur) var(--ease);
-  }
-
-  .menu__button[aria-expanded='true'] .menu__chev {
-    transform: rotate(180deg);
-  }
-
-  .menu__list {
-    position: absolute;
-    right: 0;
-    top: calc(100% + var(--sp-2));
-    min-width: 17rem;
-    padding: var(--sp-2);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius-md);
-    background: var(--c-surface);
-    box-shadow: 0 16px 40px -16px rgb(26 31 34 / 0.3);
-  }
-
-  .menu__list a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--sp-4);
-    padding: var(--sp-2) var(--sp-3);
-    border-radius: var(--radius-sm);
-    color: var(--c-ink);
-    text-decoration: none;
-  }
-
-  .menu__list a:hover {
-    background: var(--c-brand-soft);
-  }
-
-  .menu__label {
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-medium);
-  }
-
-  .menu__detail {
-    color: var(--c-ink-3);
-    font-size: var(--fs-xs);
-  }
-
   /* Footer */
   .site-footer {
     max-width: calc(var(--page-max) + 2 * var(--gutter));
@@ -612,26 +453,26 @@ const STAR =
 
   :global(.is-intro) :global(main),
   :global(.is-intro) .site-footer,
-  :global(.is-intro) .menu,
-  :global(.is-intro) .site-nav :global(.logo__word),
-  :global(.is-intro) .site-nav :global(.logo__star) {
+  :global(.is-intro) :global(.menu),
+  :global(.is-intro) :global(.site-nav) :global(.logo__word),
+  :global(.is-intro) :global(.site-nav) :global(.logo__star) {
     opacity: 0;
   }
 
-  :global(.intro-landed) .menu {
+  :global(.intro-landed) :global(.menu) {
     animation: menu-in var(--dur-reveal) var(--ease-reveal) backwards;
   }
 
-  :global(.intro-landed) .site-nav :global(.logo__word) {
+  :global(.intro-landed) :global(.site-nav) :global(.logo__word) {
     animation: intro-fade-in var(--dur-reveal) var(--ease-reveal) backwards;
   }
 
   /* Skipped: everything fades in together, no rise. */
   :global(.intro-skip) :global(main),
   :global(.intro-skip) .site-footer,
-  :global(.intro-skip) .menu,
-  :global(.intro-skip) .site-nav :global(.logo__word),
-  :global(.intro-skip) .site-nav :global(.logo__star) {
+  :global(.intro-skip) :global(.menu),
+  :global(.intro-skip) :global(.site-nav) :global(.logo__word),
+  :global(.intro-skip) :global(.site-nav) :global(.logo__star) {
     animation: intro-fade-in 250ms var(--ease) backwards;
   }
 

@@ -2,6 +2,12 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## Same nav on every page (Dec 28, 2026)
+
+- ScamRanger, Site Architecture and MyIntake now use the site nav: the logo and the "Let's work together" menu. They had the old one (green dot, Work and About links).
+- The nav is one component, `site/src/components/ui/SiteNav.astro`, used by every layout. Change it there and it changes everywhere.
+- Only the nav changed. The case study content and footers on those pages are the same as before. The archived old home page keeps its old nav.
+
 ## Fix: page load in Safari and on iPhone (Dec 25, 2026)
 
 - In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.

@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import '../styles/motion.css';
+// Keep after global.css: imported first, it puts global.css after the page styles and they lose.
+import SiteNav from '../components/ui/SiteNav.astro';
 import ShareMeta from '../components/ui/ShareMeta.astro';
 
 interface Props {
@@ -11,6 +13,8 @@ interface Props {
   /** Footer right-side text; use footerCopyright for RPG-style single copyright line */
   footerRight?: string;
   footerCopyright?: boolean;
+  /** Archived pages keep the nav they shipped with */
+  archived?: boolean;
 }
 
 const {
@@ -19,6 +23,7 @@ const {
   description = 'Sam Lucia, product designer for the messy middle. Complex systems, enterprise tools · T-Mobile, Seattle.',
   footerRight = 'PRESS START',
   footerCopyright = false,
+  archived = false,
 } = Astro.props;
 
 const { pathname } = Astro.url;
@@ -113,16 +118,20 @@ const isCase = path.startsWith('/work');
       )
     }
 
-    <nav class="nav">
-      <a href="/" class="nav-brand">
-        <span class="nav-dot"></span>
-        <span class="nav-name">Sam Lucia</span>
-      </a>
-      <div class="nav-links">
-        <a href="/#work" data-nav="work" class={isCase ? 'active' : undefined}>Work</a>
-        <a href="/about" data-nav="about" class={isAbout ? 'active' : undefined}>About</a>
-      </div>
-    </nav>
+    {archived ? (
+      <nav class="nav">
+        <a href="/" class="nav-brand">
+          <span class="nav-dot"></span>
+          <span class="nav-name">Sam Lucia</span>
+        </a>
+        <div class="nav-links">
+          <a href="/#work" data-nav="work" class={isCase ? 'active' : undefined}>Work</a>
+          <a href="/about" data-nav="about" class={isAbout ? 'active' : undefined}>About</a>
+        </div>
+      </nav>
+    ) : (
+      <SiteNav />
+    )}
 
     <slot />
 

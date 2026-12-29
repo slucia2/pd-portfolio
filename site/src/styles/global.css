@@ -38,12 +38,12 @@ html {
   --frame-max: 1100px;
   --page-pad-x: 56px;
 }
-body.w-home { --page-max: var(--frame-max); }
-body.w-case { --page-max: 960px; }
+body.w-home > main { --page-max: var(--frame-max); }
+body.w-case > main { --page-max: 960px; }
 
 @media (min-width: 1440px) {
   :root { --frame-max: 1200px; }
-  body.w-case { --page-max: 1100px; }
+  body.w-case > main { --page-max: 1100px; }
 }
 
 body {
