@@ -41,6 +41,11 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 - New `tint` tone in `CaseSection.astro`, a light wash of the page color.
 - The old page and its images are on the `v1-live` branch.
 
+## Copy email (Dec 29, 2026)
+
+- The email row in the "Let's work together" menu and the contact button now copy the address and say so, instead of opening a mail app. If the browser blocks copying, they open an email like before.
+- One component does both: `site/src/components/ui/CopyEmail.astro`.
+
 ## Fix: page load in Safari and on iPhone (Dec 25, 2026)
 
 - In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.
