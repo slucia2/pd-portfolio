@@ -44,13 +44,28 @@
   --c-hat-green-bg: #d6ecdf;
   --c-hat-green-ink: #1e5639;
 
-  /* About: muted object colors for book spines and record labels (non-text, 3:1 or better on bg) */
+  /* About: colors for the 3D shelf (src/scripts/shelf-scene.ts reads these) */
   --c-tone-red: #a9554b;
   --c-tone-green: #4b7a5f;
   --c-tone-gold: #a7802c;
   --c-tone-blue: #4a6d93;
   --c-vinyl: #1e2327;
   --c-vinyl-groove: #343b41;
+  --c-wood: #d8c2a2;
+  --c-wood-grain: #967a56;
+  --c-paper: #f6f1e7;       /* pages, cover lettering, turntable body */
+  --c-pot: #b9775a;
+  --c-leaf: #6f9a7b;
+  --c-leaf-2: #86ab8a;
+  --c-cat-1: #b98350;       /* the orange cat, behind the shelf */
+  --c-cat-1-light: #f4ede1; /* muzzle, bib, paws */
+  --c-cat-1-ear: #d79a90;
+  --c-cat-1-nose: #d79a90;
+  --c-cat-2: #22262a;       /* the black cat that walks by, black all over */
+  --c-cat-2-light: #2a2f33; /* a touch lighter, so the muzzle and paws still read */
+  --c-cat-2-ear: #4a4443;
+  --c-cat-2-nose: #0f1113;
+  --c-cat-eyes: #c9cf6a;
 
   /* Type roles (the style guide; see /styleguide in dev). Every page uses only these:
      Display   --fs-display-sm / --fw-display / --tracking-display / --lh-tight   home statement, page titles
@@ -117,9 +132,6 @@
 
   /* Layout */
   --measure: 46rem;          /* reading column, ~735px like v7 */
-  --about-object: 11rem;     /* About: record deck and bookshelf width */
-  --about-object-sm: 8.5rem; /* the same, on phones */
-  --about-shelf-h: 9.5rem;   /* About: bookshelf height, room for the tallest spine */
   --measure-bio: 36rem;      /* intro and About prose, about 60 to 68 characters a line at 18 to 20px */
   --page-max: 75rem;         /* 1200, v7 content width */
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
@@ -143,5 +155,4 @@
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1); /* page load: fast start, long settle */
   --dur-reveal: 700ms;
   --reveal-step: 90ms;       /* gap between one word or block and the next */
-  --dur-slow: 600ms;         /* tonearm swing on the About record player */
 }

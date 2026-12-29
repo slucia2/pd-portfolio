@@ -18,7 +18,7 @@ interface Props {
 const { case: c, intro, meta, credentials = [], heroAlt, problem, outcome, hideOpener = false } =
   Astro.props;
 ---
-<Base title={`${c.title} · Sam Lucia`} description={intro} width="case">
+<Base title={`${c.title} | Sam Lucia`} description={intro} width="case">
   <main
     class="case-main"
     style={`--accent:${c.accent};--accent-dark:${c.accentDark};--accent-tint:${c.accentTint};--accent-border:${c.accentBorder}`}

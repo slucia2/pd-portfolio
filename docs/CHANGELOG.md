@@ -2,6 +2,17 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## About page: 3D shelf (Dec 29, 2026)
+
+- The headline runs across the top on two lines. The bio starts with one bold sentence and lighter paragraphs after it, the same roles as the home header. Sam's wording is unchanged.
+- The flat record player and bookshelf drawings are now one 3D shelf. Pick a book and it slides out, turns and stands face out. Pick a record and the sleeves swap and the disc flips on the turntable. Play drops the arm and spins it at 33 rpm. Drag (or swipe sideways on a phone) to look around.
+- Easter egg: Sam's two cats. Lilly (orange) pops up behind the turntable when the music plays. Elli (black) walks out from behind and across the front after your first pick, or when the page sits still for 5 seconds. Clicking the succulent calls them, clicking a cat gets a reaction. Hover or tap shows a cat's name (`offClock.cats` in about.ts). No walking with reduced motion.
+- Browser tab titles use | instead of a dot, on every page.
+- Sleeves and covers are plain typographic designs in the site's muted colors, not the real cover art.
+- The 3D code (three.js, about 140KB zipped) only loads on About, and only when the shelf comes near the screen. A still picture (`public/images/about/shelf.webp`) shows until then, and stays if WebGL is off. The buttons and music work either way.
+- Every object is a real button, so keyboard and screen readers get all of it. Reduced motion swaps things in place, with no spinning.
+- Scene: `site/src/scripts/shelf-scene.ts`, cats in `shelf-cats.ts` (fur colors are the `--c-cat-*` tokens). State, captions and buttons: `site/src/components/about/Shelf.astro`. Copy: `site/src/data/about.ts`.
+
 ## v2.4: ScamRanger case study (Dec 29, 2026)
 
 - Rebuilt on the shared case study layout from Figma version C (389:2). Same URL. Purple (`indigo`), matching the home card.
