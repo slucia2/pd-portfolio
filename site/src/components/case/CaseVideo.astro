@@ -1,0 +1,55 @@
+---
+/**
+ * A muted, looping screen recording. Loads and plays only while it's on screen,
+ * and never plays by itself with reduced motion. The button always works.
+ */
+interface Props { src: string; poster: string; alt: string; width: number; height: number }
+const { src, poster, alt, width, height } = Astro.props;
+---
+<figure class="case-fig case-video" data-case-clip>
+  <div class="case-fig__frame">
+    <video src={src} poster={poster} width={width} height={height} muted loop playsinline preload="none" aria-label={alt}></video>
+  </div>
+  <figcaption>
+    <slot />
+    <button type="button" hidden>Play video</button>
+  </figcaption>
+</figure>
+
+<script>
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-case-clip]').forEach((fig) => {
+    const video = fig.querySelector('video')!;
+    const button = fig.querySelector('button')!;
+    let held = still; // paused by the visitor, or by their motion setting
+    const sync = () => (button.textContent = video.paused ? 'Play video' : 'Pause video');
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      held = !video.paused;
+      if (held) video.pause();
+      else video.play().catch(() => {});
+    });
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) video.pause();
+      else if (!held) video.play().catch(() => {});
+    }, { threshold: 0.4 }).observe(fig);
+  });
+</script>
+
+<style>
+  video { display: block; width: 100%; height: auto; }
+  button {
+    margin-top: var(--sp-2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--c-ink-2);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+  button:hover { color: var(--c-ink); }
+</style>
