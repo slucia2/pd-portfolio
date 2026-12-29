@@ -108,6 +108,8 @@ const options = [
   { id: 'd', title: 'D. Nav opens below the logo', effort: 'High effort', text: 'Always in view, with a white nav to match the top bar. The VP’s pick.', alt: 'Option D: a white side nav that sits below a full-width top bar with the logo', pick: true },
 ];
 
+const shipped = ['Categories', 'Topics', 'Pages'];
+
 const features = [
   { title: 'Top navigation', items: ['Search', 'Notifications', 'AI tools'] },
   { title: 'Side navigation', items: ['News page', 'Content wayfinding', 'Team toolbox', 'Bookmarks'] },
@@ -402,10 +404,29 @@ const takeaways = [
       ))}
     </div>
 
-    <h3 class="case-subhead">The final, collapsed and open</h3>
-    <div class="case-grid">
-      <CaseFigure src={`${img}/ia-final-collapsed.webp`} width={1200} height={757} alt="The final nav collapsed to a strip of labeled icons, with the full Magenta Pulse logo in the top bar" caption="Collapsed: the full logo stays" />
-      <CaseFigure src={`${img}/ia-final-open.webp`} width={1200} height={757} alt="The final nav open below the top bar, with Customer support expanded and the Accounts flyout showing" caption="Open: the logo doesn’t move" />
+    <h3 class="case-subhead">What shipped: three levels, and the logo never moves</h3>
+    <div class="case-stack">
+      <figure class="case-fig">
+        <div class="ia-shipped ia-shipped--labeled">
+          <div class="ia-shipped__shot">
+            <img src={`${img}/ia-final-open.webp`} alt="The final nav open below the top bar. Customer support is expanded to show its topics, and a flyout lists the pages under Accounts" width="2000" height="1261" loading="lazy" decoding="async" />
+            {shipped.map((l, i) => (
+              <span class={`ia-level ia-level--${i + 1}`} aria-hidden="true">
+                <span class="ia-level__tag"><b><span class="ia-level__word">Level </span>{i + 1}</b><span class="ia-level__name">{l}</span></span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <figcaption>Open: level 1 is categories, level 2 is topics, and level 3 is pages.</figcaption>
+      </figure>
+      <figure class="case-fig">
+        <div class="ia-shipped">
+          <div class="ia-shipped__shot">
+            <img src={`${img}/ia-final-collapsed.webp`} alt="The final nav collapsed to a strip of labeled icons, with the full Magenta Pulse logo in the top bar" width="2000" height="1261" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <figcaption>Collapsed: level 1 stays as labeled icons.</figcaption>
+      </figure>
     </div>
   </CaseSection>
 
@@ -560,6 +581,24 @@ const takeaways = [
   .ia-option__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
   .is-pick .case-fig__frame { border-color: var(--case-accent); outline: 2px solid var(--case-accent); }
 
+  /* The shipped screens on a tinted panel. The labeled one leaves room for the arrows on the left. */
+  .ia-shipped { padding: var(--sp-6) 5.25rem; border-radius: var(--radius-md); background: var(--case-tint); }
+  .ia-shipped--labeled { padding-inline: 9rem 1.5rem; }
+  .ia-shipped__shot { position: relative; }
+  .ia-shipped__shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); box-shadow: var(--shadow-card); }
+
+  /* A tag, a line and an arrowhead. Placed over the screenshot, so top and left are shares of the image. */
+  .ia-level { position: absolute; display: flex; align-items: center; translate: 0 -50%; }
+  .ia-level__tag { white-space: nowrap; padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-sm); background: var(--case-accent); color: var(--c-surface); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+  .ia-level__tag b { display: block; font-weight: var(--fw-semibold); }
+  .ia-level__name { display: block; font-size: var(--fs-xs); }
+  .ia-level::after { content: ''; width: var(--sp-6); height: 2px; background: var(--case-accent); }
+  .ia-level::before { content: ''; order: 1; width: 0; height: 0; border: var(--sp-2) solid transparent; border-right-width: 0; border-left-color: var(--case-accent); }
+  .ia-level--1 { top: 42.3%; right: 97.4%; }
+  .ia-level--2 { top: 60.2%; right: 95.9%; }
+  .ia-level--3 { top: 63.5%; left: 82.2%; flex-direction: row-reverse; }
+  .ia-level--3::before { border-right-width: var(--sp-2); border-left-width: 0; border-color: transparent; border-right-color: var(--case-accent); }
+
   .ia-devices { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--sp-6); margin-top: var(--sp-6); }
   .ia-device > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
   .ia-device img { display: block; width: 100%; height: auto; border: 1px solid var(--c-line-strong); border-radius: var(--radius-md); }
@@ -579,6 +618,7 @@ const takeaways = [
     .ia-factors,
     .ia-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ia-device--phone > div { max-width: 26rem; }
+    .ia-shipped--labeled { padding-inline: 9rem 3.5rem; }
     .ia-mapped { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     /* The stage names become the left column. */
@@ -592,6 +632,17 @@ const takeaways = [
     .ia-scroll { overflow-x: auto; }
     .ia-scroll img { width: 44rem; max-width: none; }
     .ia-scroll-hint { display: inline; }
+
+    /* No room for words, so the tags shrink to numbers. The caption names them. */
+    .ia-shipped { padding: var(--sp-4); }
+    .ia-level::before,
+    .ia-level::after,
+    .ia-level__word,
+    .ia-level__name { display: none; }
+    .ia-level__tag { display: grid; place-items: center; width: var(--sp-5); height: var(--sp-5); padding: 0; border-radius: var(--radius-pill); font-size: var(--fs-xs); }
+    .ia-level--1,
+    .ia-level--2 { right: auto; left: calc(-1 * var(--sp-3)); }
+    .ia-level--3 { translate: -50% -50%; }
 
     .ia-numbers,
     .ia-factors,
