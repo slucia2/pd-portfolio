@@ -29,13 +29,13 @@ export const shelf = [
 export const defaultBook = 0;
 
 export const albums = [
-  { title: 'Lady', artist: 'Six Foot Blonde', kind: 'Song', side: 'SIX FOOT BLONDE · SONG', color: '#F5C84B', tone: 'gold', audioSrc: '/audio/lady-six-foot-blonde.mp3' },
-  { title: 'Pelican Town', artist: 'ConcernedApe', kind: 'Game OST', side: 'CONCERNEDAPE · GAME OST', color: '#5FA8E8', tone: 'blue', audioSrc: '/audio/pelican-town.mp3' },
-  { title: 'Come and Get Your Love', artist: 'Redbone', kind: 'Song', side: 'REDBONE · SONG', color: '#42B46E', tone: 'green', audioSrc: '/audio/come-and-get-your-love.mp3' },
+  { title: 'Lady', artist: 'Six Foot Blonde', side: 'SIX FOOT BLONDE · SONG', color: '#F5C84B', tone: 'gold', audioSrc: '/audio/lady-six-foot-blonde.mp3' },
+  { title: 'Pelican Town', artist: 'ConcernedApe', album: 'Stardew Valley OST', side: 'CONCERNEDAPE · GAME OST', color: '#5FA8E8', tone: 'blue', audioSrc: '/audio/pelican-town.mp3' },
+  { title: 'Come and Get Your Love', artist: 'Redbone', side: 'REDBONE · SONG', color: '#42B46E', tone: 'green', audioSrc: '/audio/come-and-get-your-love.mp3' },
 ] as const;
 
 export const aboutPage = {
-  title: 'About · Sam Lucia',
+  title: 'About | Sam Lucia',
   description:
     'Sam Lucia is a product designer in Seattle. Information architecture, enterprise products and business analysis, now studying AI and UX at the University of Washington.',
   eyebrow: 'About',

@@ -79,7 +79,7 @@ const at = (key: string) => {
           albums.map((a, i) => (
             <div class="shelf__item" data-caption={`album-${i}`} data-on={i === 0 ? '' : undefined}>
               <p class="shelf__title">{a.title}</p>
-              <p class="shelf__by">{a.artist} · {a.kind}</p>
+              <p class="shelf__by">{'album' in a ? `${a.artist}, ${a.album}` : a.artist}</p>
             </div>
           ))
         }
