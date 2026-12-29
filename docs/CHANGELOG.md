@@ -12,6 +12,25 @@ Major versions of samlucia.com and the design calls behind them. Newest first.
 - Every object is a real button, so keyboard and screen readers get all of it. Reduced motion swaps things in place, with no spinning.
 - Scene: `site/src/scripts/shelf-scene.ts`, cats in `shelf-cats.ts` (fur colors are the `--c-cat-*` tokens). State, captions and buttons: `site/src/components/about/Shelf.astro`. Copy: `site/src/data/about.ts`.
 
+## MyIntake on the new case study layout (Dec 29, 2026)
+
+- Rebuilt on `Case.astro` in the app's own green (`--c-card-green`) and cut down: interview findings and what each led to, requirements, what got cut, the visit journey, key screens, the AI build and the result.
+- Motion: a hero video of the patient-to-clinic flow, two screens that scroll inside their frame (`CaseScroll.astro`) and two short recordings (`CaseVideo.astro`, plays only on screen). All of it stays still with reduced motion.
+- Removed: market research cards, the study list, jobs to be done and the embedded live pages. The old page is on the `v1-live` branch.
+- The $3.5B and 1.5M stats are gone. They were credited to a 2005 paper that doesn't look like their source.
+
+## v2.3: IA and Navigation case study (Dec 29, 2026)
+
+- The Site Architecture page is rebuilt on the shared case study layout and renamed "IA and Navigation". Same URL, `/work/site-architecture/`. A blue Sam picked (`--c-card-blue`), chosen to balance with the magenta and indigo cards, replaces the slate, on the page and its home card.
+- The IA work leads: audit, research, migration, and how pages were placed. The navigation follows, then the last-minute rebrand and the device versions.
+- The research shows its work: 2023 page views by site with keep, merge and cut calls, card sort results in six groups, and three versions of the site map. All redrawn as page elements, no slides.
+- Fact fix: 7.85M page views is a 2023 number, not 2024.
+- The three nav levels are interactive (`NavLevels.astro`): pick a level, or open Customer support and Accounts on the mockup itself.
+- Fact fix: the old page said 3,500 of 9,000 pages was 62%. It now says 3,500 pages with viewership, no percentage.
+- Home card: new title, blue, and 7.85M pageviews (was 7M).
+- New `tint` tone in `CaseSection.astro`, a light wash of the page color.
+- The old page and its images are on the `v1-live` branch.
+
 ## Fix: page load in Safari and on iPhone (Dec 25, 2026)
 
 - In Safari the star sat still for 8 seconds, then the page appeared all at once. The intro script could run before the stylesheets loaded, failed on an empty motion token, and only the safety net showed the page. It now waits for the CSS, and if anything fails the page shows right away.
