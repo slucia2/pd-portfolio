@@ -386,6 +386,8 @@ export const contact = {
   /** Shown only once this file exists in site/public/. */
   resume: { label: 'View resume', href: '/resume.pdf' },
   email: 'samuel.d.lucia@gmail.com',
+  /** Email buttons copy the address instead of opening a mail app. */
+  copy: { label: 'Email', action: 'copy', actionLong: 'copy my email', done: 'Copied', doneLong: 'Email copied' },
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/samlucia' },
     { label: 'GitHub', href: 'https://github.com/slucia2' },

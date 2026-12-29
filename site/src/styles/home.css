@@ -789,23 +789,6 @@
   margin-top: var(--sp-2);
 }
 
-.contact__cta {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--sp-2) var(--sp-4);
-  border-radius: var(--radius-pill);
-  background: var(--c-ink);
-  color: var(--c-surface);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  text-decoration: none;
-  transition: background-color var(--dur) var(--ease);
-}
-
-.contact__cta:hover {
-  background: var(--c-brand-ink);
-}
-
 .contact__ext {
   color: var(--c-ink-2);
   font-size: var(--fs-sm);

@@ -11,6 +11,7 @@ import '../styles/base.css';
 import ShareMeta from '../components/ui/ShareMeta.astro';
 import '../styles/reveal.css';
 import Logo from '../components/ui/Logo.astro';
+import CopyEmail from '../components/ui/CopyEmail.astro';
 import { site, navCta, contact } from '../data/home';
 import devOptionsCss from '../styles/dev-options.css?raw';
 
@@ -92,10 +93,7 @@ const STAR =
         </button>
         <ul class="menu__list" id="work-menu" hidden>
           <li>
-            <a href={`mailto:${contact.email}`}>
-              <span class="menu__label">Email</span>
-              <span class="menu__detail">{contact.email}</span>
-            </a>
+            <CopyEmail variant="menu" />
           </li>
           {
             resume && (
