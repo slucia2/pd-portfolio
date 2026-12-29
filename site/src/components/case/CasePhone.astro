@@ -1,0 +1,29 @@
+---
+/** A phone screen with rounded corners and no device frame, with an optional title and note under it. */
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  title?: string;
+  note?: string;
+}
+const { src, alt, width = 402, height = 874, title, note } = Astro.props;
+---
+<figure class="case-phone">
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  {(title || note) && (
+    <figcaption>
+      {title && <strong>{title}</strong>}
+      {note && <span>{note}</span>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .case-phone { min-width: 0; }
+  .case-phone img { display: block; width: 100%; height: auto; border-radius: 10.4% / 4.8%; }
+  .case-phone figcaption { margin-top: var(--sp-3); color: var(--case-meta); font-size: var(--fs-sm); line-height: var(--lh-snug); text-wrap: pretty; }
+  .case-phone strong { display: block; color: var(--case-ink); font-weight: var(--fw-semibold); }
+  .case-phone strong + span { display: block; margin-top: var(--sp-1); }
+</style>

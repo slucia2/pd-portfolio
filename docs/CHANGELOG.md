@@ -2,6 +2,15 @@
 
 Major versions of samlucia.com and the design calls behind them. Newest first.
 
+## v2.4: ScamRanger case study (Dec 29, 2026)
+
+- Rebuilt on the shared case study layout from Figma version C (389:2). Same URL. Purple (`indigo`), matching the home card.
+- The order follows the work: audit, onboarding, design system, iPhone and Android, home, Learning Lab, then what I'd change next.
+- Slides are gone. The scam timeline, onboarding paths, annotated audit screen, token layers and tables are page elements now, with real product screens beside them.
+- New `CasePhone.astro`: a phone screen with rounded corners, no device frame, and a caption.
+- Rows of small screens scroll sideways on phones instead of shrinking.
+- The old page is on the `v1-live` branch.
+
 ## MyIntake on the new case study layout (Dec 29, 2026)
 
 - Rebuilt on `Case.astro` in the app's own green (`--c-card-green`) and cut down: interview findings and what each led to, requirements, what got cut, the visit journey, key screens, the AI build and the result.
