@@ -1,11 +1,13 @@
 ---
 /**
  * MyIntake case study. A short one on purpose: it's a side project, not a lead case study.
- * Screens are captures of the saved app pages in public/live/.
+ * Screens are captures of the saved app pages in public/live/. The hero video is made from the same captures.
  */
 import Case from '../../layouts/Case.astro';
 import CaseSection from '../../components/case/CaseSection.astro';
 import CaseFigure from '../../components/case/CaseFigure.astro';
+import CaseScroll from '../../components/case/CaseScroll.astro';
+import CaseVideo from '../../components/case/CaseVideo.astro';
 
 const img = '/images/myintake';
 
@@ -27,11 +29,38 @@ const quotes = [
 ];
 
 const findings = [
-  { title: 'Basic patient information is the highest-stakes gap', text: 'Providers can’t treat safely without it, and patients can’t recall the details from memory. Staff rebuild it by hand at every visit.' },
-  { title: 'The workaround that works is physical proof', text: 'Written lists, photos, papers from hospitals. When a patient has only their memory to go on, the visit stalls.' },
-  { title: 'Most patients don’t use the portals they have', text: 'They’re fragmented, hard to maintain, English-only in practice, and need tech skills many patients don’t have.' },
-  { title: 'The system fails some people much harder', text: 'People who don’t speak English fluently, don’t have stable housing, or don’t have one regular doctor. Interviewees described them as core users, not edge cases.' },
+  {
+    title: 'Basic patient information is the highest-stakes gap',
+    text: 'Providers can’t treat safely without it, and patients can’t recall the details from memory. Staff rebuild it by hand at every visit.',
+    led: 'A profile with only the fields clinics need: medications, allergies, conditions, insurance, reason for visit.',
+  },
+  {
+    title: 'The workaround that works is physical proof',
+    text: 'Written lists, photos, papers from hospitals. When a patient has only their memory to go on, the visit stalls.',
+    led: 'Photos as input, and a QR code patients can hand over.',
+  },
+  {
+    title: 'Most patients don’t use the portals they have',
+    text: 'They’re fragmented, hard to maintain, English-only in practice, and need tech skills many patients don’t have.',
+    led: 'A link that opens in any browser. The clinic never logs in.',
+  },
+  {
+    title: 'The system fails some people much harder',
+    text: 'People who don’t speak English fluently, don’t have stable housing, or don’t have one regular doctor. Interviewees described them as core users, not edge cases.',
+    led: 'Caregiver profiles, and screens simple enough to hand your phone to someone.',
+  },
 ];
+
+const journey = [
+  { phase: 'Before the visit', text: 'The patient checks the profile and updates anything that changed.' },
+  { phase: 'At check-in', text: 'They show the QR code or text the link.' },
+  { phase: 'During the visit', text: 'Staff read allergies, medications, conditions, and reason for visit.' },
+  { phase: 'After the visit', text: 'One question, “anything changed?”, prompts the patient to add a new diagnosis or prescription.' },
+  { phase: 'Next visit', text: 'The next provider starts with a current record.' },
+];
+
+const shipped = ['Profile builder', 'Family profiles', 'QR code that doesn’t expire', 'Share link, no clinic login', 'Clinic view', 'Updates logged with a timestamp', 'Checklist for screenings and vaccines'];
+const roadmap = ['Hospital record import', 'Updates sent by the clinic after a visit', 'Reminder cards', 'Shared checklist for caregivers'];
 
 const requirements = [
   { area: 'Health profile', detail: 'Medications with active or inactive status, allergies, conditions, prescribed vs. actual dose, photo input', priority: '4 P0, 1 P1' },
@@ -64,10 +93,12 @@ const takeaways = [
   summary="A health profile patients carry and any clinic can scan. I designed and built it solo in 14 days."
   accent="green"
   hero={{
-    image: `${img}/mi-landing.webp`,
-    alt: 'MyIntake landing page: your health record, always with you',
-    width: 2880,
-    height: 1380,
+    video: `${img}/mi-hero.mp4`,
+    image: `${img}/mi-hero-poster.webp`,
+    alt: 'MyIntake from landing page to clinic: a patient opens the app, shows a QR code, and the clinic scrolls through the health record',
+    width: 1920,
+    height: 1080,
+    caption: 'The patient opens MyIntake and shows a QR code. The clinic reads the record.',
   }}
   next={{ href: '/work/enterprise-permissions/', title: 'Enterprise Permissions: access for 150K+ employees' }}
 >
@@ -112,11 +143,13 @@ const takeaways = [
     <ul class="case-quotes">
       {quotes.map((q) => <li>“{q.text}”<span class="mi-who">{q.who}</span></li>)}
     </ul>
+    <h3 class="case-subhead">What I heard, and what it led to</h3>
     <div class="case-grid">
       {findings.map((f) => (
         <div class="case-note">
-          <h3 class="case-note__title">{f.title}</h3>
+          <h4 class="case-note__title">{f.title}</h4>
           <p class="case-note__text">{f.text}</p>
+          <p class="mi-led"><strong>Led to:</strong> {f.led}</p>
         </div>
       ))}
     </div>
@@ -166,27 +199,55 @@ const takeaways = [
     <p class="case-body">
       Patients need clinics to accept the profile, and clinics won’t adopt a tool patients don’t carry. So the clinic side needs no setup: no account, no install, no IT approval. It opens in any browser.
     </p>
-    <div class="case-grid">
+    <ol class="mi-journey">
+      {journey.map((step) => (
+        <li class="case-note">
+          <h3 class="case-note__title">{step.phase}</h3>
+          <p class="case-note__text">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="case-grid mi-screens">
       <CaseFigure src={`${img}/mi-share.webp`} width={1640} height={2096}
         alt="Share With Your Doctor screen: a QR code, a link to copy, and a button to create a new link">
-        <strong>1. The patient shares</strong>
+        <strong>The patient shares</strong>
         <p>The QR code doesn’t expire. A patient can also send the link, or reset it to stop sharing.</p>
       </CaseFigure>
-      <CaseFigure src={`${img}/mi-clinic-view.webp`} width={1640} height={2096}
-        alt="Clinic view of Sarah Chen's record: allergies first, then medications, active conditions, and surgical history">
-        <strong>2. The clinic reads</strong>
+      <CaseScroll
+        main={{ src: `${img}/mi-clinic-full.webp`, width: 1640, height: 4050 }}
+        alt="Clinic view of Sarah Chen's record: allergies first, then medications, conditions, surgeries, vaccinations, care team, and symptom log"
+      >
+        <strong>The clinic reads (scroll it)</strong>
         <p>A read-only view in the order staff need it, with allergies first and the date each item was last updated.</p>
-      </CaseFigure>
+      </CaseScroll>
       <CaseFigure src={`${img}/mi-family.webp`} width={1640} height={2096}
         alt="Home screen with two profiles, Sarah Chen and Rose Thompson. Rose's managed profile is active.">
         <strong>One account, many people</strong>
         <p>Sarah manages her own profile and her mother Rose’s. Caregiver access came straight from the interviews.</p>
       </CaseFigure>
-      <CaseFigure src={`${img}/mi-insurance.webp`} width={1640} height={2096}
-        alt="My Profile screen with a medical insurance card, front and back, above a symptom log">
-        <strong>Photos instead of typing</strong>
-        <p>Patients already bring photos and papers, so insurance cards go in as pictures, front and back.</p>
-      </CaseFigure>
+      <CaseScroll
+        main={{ src: `${img}/mi-profile-full.webp`, width: 1064, height: 9138 }}
+        side={{ src: `${img}/mi-profile-side.webp`, width: 576, height: 2096 }}
+        alt="My Profile screen: personal details, insurance cards, symptoms, medicines, allergies, conditions, surgeries, care team, and vaccinations"
+      >
+        <strong>The full profile (scroll it)</strong>
+        <p>Everything the patient keeps up to date, in one place.</p>
+      </CaseScroll>
+    </div>
+
+    <h3 class="case-subhead">Getting information in without typing it all</h3>
+    <div class="case-grid">
+      <CaseVideo src={`${img}/mi-insurance.mp4`} poster={`${img}/mi-insurance-poster.webp`} width={1280} height={886}
+        alt="Screen recording: adding an insurance card with photos of the front and back, then switching between medical and dental cards">
+        <strong>Shipped: insurance cards by photo</strong>
+        <p>Patients already bring photos and papers, so cards go in as pictures, front and back.</p>
+      </CaseVideo>
+      <CaseVideo src={`${img}/mi-import.mp4`} poster={`${img}/mi-import-poster.webp`} width={1280} height={882}
+        alt="Screen recording of a mockup: importing records from Epic MyChart, with conflicting items flagged and resolved one at a time">
+        <strong>Mockup: hospital record import</strong>
+        <p>Conflicts are flagged, and the patient picks which version to keep, item by item.</p>
+      </CaseVideo>
     </div>
   </CaseSection>
 
@@ -194,9 +255,17 @@ const takeaways = [
     <p class="case-body">
       I used Claude to challenge my research conclusions and to turn findings into traced requirements. Then I built the app with Claude Code and OpenCode on React, Supabase, and Vercel. I checked every output against the interviews and the requirements, and kept a list of what not to build so it stayed on scope.
     </p>
-    <p class="case-body">
-      Importing hospital records isn’t built. I registered for Epic’s sandbox and used a mock version in the demo.
-    </p>
+    <div class="case-grid">
+      <div class="case-note">
+        <h3 class="case-note__title">Shipped in 14 days</h3>
+        <ul class="case-chips">{shipped.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="case-note">
+        <h3 class="case-note__title">Not built yet</h3>
+        <ul class="case-chips">{roadmap.map((x) => <li>{x}</li>)}</ul>
+        <p class="case-note__text mi-epic">For hospital import, I registered for Epic’s sandbox and used a mock version in the demo.</p>
+      </div>
+    </div>
   </CaseSection>
 
   <CaseSection tone="accent" label="The result" heading="1st place, with the whole app working live at the final pitch.">
@@ -228,8 +297,19 @@ const takeaways = [
   .mi-reqs td { font-size: var(--fs-sm); }
   .mi-reqs td:last-child { padding-right: 0; color: var(--case-label); font-weight: var(--fw-semibold); white-space: nowrap; }
 
+  .mi-led { margin-top: var(--sp-3); color: var(--case-ink); font-size: var(--fs-sm); text-wrap: pretty; }
+  .mi-led strong { color: var(--case-label); font-weight: var(--fw-semibold); }
+
+  .mi-journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-6); }
+  .mi-screens { margin-top: var(--sp-7); }
+  .mi-epic { margin-top: var(--sp-4); }
+
   .mi-cuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mi-back { margin-top: var(--sp-6); }
+
+  @media (max-width: 58rem) {
+    .mi-journey { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  }
 
   @media (max-width: 44rem) {
     .mi-cuts { grid-template-columns: minmax(0, 1fr); }
