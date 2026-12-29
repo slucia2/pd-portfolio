@@ -57,11 +57,15 @@
   --c-pot: #b9775a;
   --c-leaf: #6f9a7b;
   --c-leaf-2: #86ab8a;
-  --c-cat-1: #b98350;       /* the cat behind the shelf */
-  --c-cat-2: #3b4147;       /* the cat that walks by */
-  --c-cat-light: #f4ede1;   /* muzzle, bib, paws */
+  --c-cat-1: #b98350;       /* the orange cat, behind the shelf */
+  --c-cat-1-light: #f4ede1; /* muzzle, bib, paws */
+  --c-cat-1-ear: #d79a90;
+  --c-cat-1-nose: #d79a90;
+  --c-cat-2: #22262a;       /* the black cat that walks by, black all over */
+  --c-cat-2-light: #2a2f33; /* a touch lighter, so the muzzle and paws still read */
+  --c-cat-2-ear: #4a4443;
+  --c-cat-2-nose: #0f1113;
   --c-cat-eyes: #c9cf6a;
-  --c-cat-nose: #d79a90;
 
   /* Type roles (the style guide; see /styleguide in dev). Every page uses only these:
      Display   --fs-display-sm / --fw-display / --tracking-display / --lh-tight   home statement, page titles

@@ -536,10 +536,12 @@ export async function createShelf(opts: ShelfOptions) {
 
   const coat = (n: number): Coat => ({
     fur: token(`--c-cat-${n}`),
-    light: token('--c-cat-light'),
+    light: token(`--c-cat-${n}-light`),
+    ear: token(`--c-cat-${n}-ear`),
+    nose: token(`--c-cat-${n}-nose`),
     eyes: token('--c-cat-eyes'),
     dark: DARK,
-    nose: token('--c-cat-nose'),
+    glint: PAPER,
   });
   const peeker = makePeeker(coat(1));
   const PEEK_SPOTS = [LEFT + 0.55 + DECK.w / 2 + platterX + 0.5, 0.62]; // behind the turntable, or beside the record
@@ -691,7 +693,7 @@ export async function createShelf(opts: ShelfOptions) {
       peeker.pose(reduced ? 1 : t, reduced ? 0 : peek.watch);
     }
     if (walk.on) {
-      const stopped = now < walk.stopUntil;
+      const stopped = now < walk.stopUntil || hovered === 'cat-1'; // holds still so you can read the name
       walk.gait = lerp(walk.gait, stopped ? 0 : 1, 1 - Math.exp(-dt * 7));
       walk.dist += dt * 2.7 * walk.gait;
       const u = Math.min(1, walk.dist / PATH_LEN);

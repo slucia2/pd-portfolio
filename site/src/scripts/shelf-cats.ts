@@ -17,7 +17,7 @@ import {
   Vector3,
 } from 'three';
 
-export type Coat = { fur: string; light: string; eyes: string; dark: string; nose: string };
+export type Coat = { fur: string; light: string; eyes: string; ear: string; dark: string; nose: string; glint: string };
 
 const ball = new SphereGeometry(1, 32, 24);
 const material = (color: string, roughness = 0.85) => new MeshStandardMaterial({ color, roughness });
@@ -37,6 +37,7 @@ function makeHead(coat: Coat) {
   const fur = material(coat.fur);
   const light = material(coat.light);
   const dark = material(coat.dark, 0.3);
+  const glint = material(coat.glint, 0.3);
   const iris = material(coat.eyes, 0.25);
   put(g, new Mesh(ball, fur), [0, 0, 0], [0.6, 0.51, 0.5]);
   const ears = [-1, 1].map((side) => {
@@ -45,7 +46,7 @@ function makeHead(coat: Coat) {
     ear.rotation.z = -side * 0.3;
     const cone = new ConeGeometry(0.22, 0.42, 24);
     put(ear, new Mesh(cone, fur), [0, 0.13, 0], [1, 1, 0.55]);
-    put(ear, new Mesh(cone, material(coat.nose)), [0, 0.11, 0.055], [0.62, 0.72, 0.4]);
+    put(ear, new Mesh(cone, material(coat.ear)), [0, 0.11, 0.055], [0.62, 0.72, 0.4]);
     g.add(ear);
     return ear;
   });
@@ -58,7 +59,7 @@ function makeHead(coat: Coat) {
     eye.rotation.y = side * 0.42;
     put(eye, new Mesh(ball, iris), [0, 0, 0], [0.115, 0.125, 0.05]);
     put(eye, new Mesh(ball, dark), [0, 0, 0.03], [0.062, 0.1, 0.03]);
-    put(eye, new Mesh(ball, light), [0.03, 0.045, 0.056], [0.02, 0.02, 0.01]);
+    put(eye, new Mesh(ball, glint), [0.03, 0.045, 0.056], [0.02, 0.02, 0.01]);
     g.add(eye);
     return eye;
   });

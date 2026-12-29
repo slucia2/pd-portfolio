@@ -37,8 +37,8 @@ const at = (key: string) => {
     <canvas class="shelf__canvas" data-shelf-canvas aria-hidden="true"></canvas>
     <button class="shelf__hit" type="button" data-hit="deck" tabindex="-1" aria-hidden="true" style={at('deck')}></button>
     <!-- The cats are an easter egg: buttons only while one is out, and not in the tab order. The plant calls them. -->
-    <button class="shelf__hit" type="button" data-hit="cat-0" tabindex="-1" aria-hidden="true" hidden></button>
-    <button class="shelf__hit" type="button" data-hit="cat-1" tabindex="-1" aria-hidden="true" hidden></button>
+    <button class="shelf__hit" type="button" data-hit="cat-0" tabindex="-1" aria-hidden="true" hidden>{t.cats.orange && <span class="shelf__name">{t.cats.orange}</span>}</button>
+    <button class="shelf__hit" type="button" data-hit="cat-1" tabindex="-1" aria-hidden="true" hidden>{t.cats.black && <span class="shelf__name">{t.cats.black}</span>}</button>
     {
       albums.map((a, i) => (
         <button class="shelf__hit" type="button" data-hit={`album-${i}`} aria-pressed={i === 0 ? 'true' : 'false'} style={at(`album-${i}`)}>
@@ -58,7 +58,6 @@ const at = (key: string) => {
     </button>
   </div>
   <figcaption class="shelf__meta">
-    <p class="shelf__hint">{t.hint}<span class="shelf__drag"> {t.dragHint}</span></p>
     <div class="shelf__col">
       <p class="shelf__label label">{t.shelf.label}</p>
       <div class="shelf__stack">
@@ -194,13 +193,25 @@ const at = (key: string) => {
         if (dragged && e.detail) return;
         if (kind === 'deck') toggle();
         else if (kind === 'plant') scene?.pokePlant();
-        else if (kind === 'cat') scene?.pokeCat(Number(n));
+        else if (kind === 'cat') {
+          scene?.pokeCat(Number(n));
+          // Touch has no hover, so a tap shows the name for a moment.
+          b.classList.add('is-named');
+          window.setTimeout(() => b.matches(':hover') || b.classList.remove('is-named'), 1800);
+        }
         else if (kind === 'book') pickBook(Number(n));
         // The record that's already on: move to the next one.
         else pickAlbum(Number(n) === album && e.detail ? (album + 1) % tracks.length : Number(n));
       });
-      b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && scene?.hover(name));
-      b.addEventListener('pointerleave', () => scene?.hover(''));
+      b.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        scene?.hover(name);
+        if (kind === 'cat') b.classList.add('is-named');
+      });
+      b.addEventListener('pointerleave', (e) => {
+        scene?.hover('');
+        if (e.pointerType === 'mouse') b.classList.remove('is-named');
+      });
       b.addEventListener('focus', () => b.matches(':focus-visible') && scene?.hover(name));
       b.addEventListener('blur', () => scene?.hover(''));
     });
@@ -248,7 +259,7 @@ const at = (key: string) => {
 <style>
   .shelf {
     display: grid;
-    gap: var(--sp-5);
+    gap: var(--sp-7); /* room for a cat to walk past the front */
   }
 
   .shelf__stage {
@@ -321,19 +332,32 @@ const at = (key: string) => {
     gap: var(--sp-5);
   }
 
-  .shelf__hint {
-    grid-column: 1 / -1;
-    color: var(--c-ink-3);
+  /* The cat's name, on a small tag over its head. */
+  .shelf__name {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--radius-pill);
+    background: var(--c-ink);
+    color: var(--c-surface);
     font-size: var(--fs-xs);
-    text-align: center;
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, var(--sp-1));
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+    pointer-events: none;
+  }
+
+  .is-named .shelf__name {
+    opacity: 1;
+    transform: translate(-50%, calc(-1 * var(--sp-1)));
   }
 
   .shelf:not(.is-live) [data-hit='plant'] {
     display: none;
-  }
-
-  .shelf:not(.is-live) .shelf__drag {
-    visibility: hidden;
   }
 
   .shelf__col {

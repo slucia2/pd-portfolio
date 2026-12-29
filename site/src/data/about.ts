@@ -51,8 +51,8 @@ export const aboutPage = {
 
   offClock: {
     label: 'Bookshelf and record player',
-    hint: 'Pick a book or a record.',
-    dragHint: 'Drag to look around.',
+    /** Shown on hover or tap. Left blank, no name shows. */
+    cats: { orange: '', black: '' },
     plant: 'Shake the succulent',
     record: { label: 'Now spinning', play: 'Play', pause: 'Pause' },
     shelf: { label: 'On the shelf' },
